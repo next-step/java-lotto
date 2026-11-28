@@ -13,6 +13,10 @@ public class LottoTicket {
     public List<Lotto> getLottos() {
         return lottos;
     }
+    
+    public int getPrice() {
+        return lottos.size() * Lotto.PRICE;
+    }
 
     public int calculateMatchCount(Lotto lotto, int matchCount) {
         return (int) lottos.stream()

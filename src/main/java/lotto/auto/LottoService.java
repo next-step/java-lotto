@@ -40,6 +40,6 @@ public class LottoService {
             matchCountMap.put(rank, lottoTicket.calculateMatchCount(winningLotto, rank.getMatchCount()));
         }
 
-        return new LottoStatistics(matchCountMap);
+        return new LottoStatistics(matchCountMap, lottoTicket.getPrice());
     }
 }

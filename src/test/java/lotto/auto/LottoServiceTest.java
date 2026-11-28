@@ -40,7 +40,7 @@ public class LottoServiceTest {
 
         LottoStatistics sut = lottoService.calculateWinningStatistics(lottoTicket);
 
-        assertThat(sut.statistics()).isEqualTo(Map.of(
+        assertThat(sut.getStatistics()).isEqualTo(Map.of(
             LottoRank.THREE, 2,
             LottoRank.FOUR, 2,
             LottoRank.FIVE, 2,
