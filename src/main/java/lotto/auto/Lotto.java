@@ -22,4 +22,10 @@ public class Lotto {
 
         this.numbers = numbers;
     }
+
+    public int countMatchingNumbers(Lotto lotto) {
+        return (int) numbers.stream()
+            .filter(lotto.numbers::contains)
+            .count();
+    }
 }
