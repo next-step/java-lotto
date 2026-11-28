@@ -10,7 +10,7 @@ public class WinningLotto {
 	public WinningLotto(String numbers) {
 		List<LottoNumber> lottoNumberList = new ArrayList<>();
 		for (String lottoNumber : numbers.split(",")) {
-			lottoNumberList.add(new LottoNumber(Integer.parseInt(lottoNumber.trim())));
+			lottoNumberList.add(new LottoNumber(lottoNumber));
 		}
 		lotto = new Lotto(lottoNumberList);
 	}

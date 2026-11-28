@@ -13,6 +13,10 @@ public class LottoNumber implements Comparable<LottoNumber>{
 		this.number = number;
 	}
 
+	public LottoNumber(String number) {
+		this(Integer.parseInt(number.trim()));
+	}
+
 	public int getNumber() {
 		return number;
 	}

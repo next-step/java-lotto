@@ -26,4 +26,9 @@ public class LottoNumberTest {
 	void 같은_lottoNumber는_같은_객체다() {
 		assertThat(new LottoNumber(6)).isEqualTo(new LottoNumber(6));
 	}
+
+	@Test
+	void 문자열_로또번호를_파싱한다() {
+		assertThat(new LottoNumber("6")).isEqualTo(new LottoNumber(6));
+	}
 }
