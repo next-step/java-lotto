@@ -13,4 +13,10 @@ public class LottoTicket {
     public List<Lotto> getLottos() {
         return lottos;
     }
+
+    public int calculateMatchCount(Lotto lotto, int matchCount) {
+        return (int) lottos.stream()
+                .filter(l -> l.hasExactMatchCount(lotto, matchCount))
+                .count();
+    }
 }

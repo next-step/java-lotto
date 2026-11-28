@@ -32,9 +32,9 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public int countMatchingNumbers(Lotto lotto) {
+    public boolean hasExactMatchCount(Lotto lotto, int matchCount) {
         return (int) numbers.stream()
             .filter(lotto.numbers::contains)
-            .count();
+            .count() == matchCount;
     }
 }
