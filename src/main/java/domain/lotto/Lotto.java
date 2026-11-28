@@ -12,6 +12,10 @@ public class Lotto {
 
 	private static final int LOTTO_SIZE = 6;
 
+	public Lotto(int... numbers) {
+		this(toLottoNumbers(numbers));
+	}
+
 	public Lotto(List<LottoNumber> lottoNumbers) {
 		if (lottoNumbers.size() != LOTTO_SIZE) {
 			throw new IllegalArgumentException("로또 번호는 6개입니다");
@@ -23,6 +27,14 @@ public class Lotto {
 		List<LottoNumber> sorted = new ArrayList<>(lottoNumbers);
 		sort(sorted);
 		this.lottoNumbers = sorted;
+	}
+
+	private static List<LottoNumber> toLottoNumbers(int... numbers) {
+		List<LottoNumber> lottoNumbers = new ArrayList<>();
+		for (int number : numbers) {
+			lottoNumbers.add(new LottoNumber(number));
+		}
+		return lottoNumbers;
 	}
 
 	public List<LottoNumber> getNumbers() {

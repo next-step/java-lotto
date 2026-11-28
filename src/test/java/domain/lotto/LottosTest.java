@@ -17,12 +17,8 @@ public class LottosTest {
 	@Test
 	void 당첨번호로_결과를_만든다() {
 		Lottos lottos = new Lottos(List.of(
-			new Lotto(List.of(
-				new LottoNumber(1), new LottoNumber(2), new LottoNumber(3),
-				new LottoNumber(7), new LottoNumber(8), new LottoNumber(9))),
-			new Lotto(List.of(
-				new LottoNumber(10), new LottoNumber(11), new LottoNumber(12),
-				new LottoNumber(13), new LottoNumber(14), new LottoNumber(15)))
+			new Lotto(1, 2, 3, 7, 8, 9),
+			new Lotto(10, 11, 12, 13, 14, 15)
 		));
 		WinningLotto winningLotto = new WinningLotto("1, 2, 3, 4, 5, 6");
 
