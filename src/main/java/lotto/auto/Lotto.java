@@ -37,4 +37,12 @@ public class Lotto {
             .filter(lotto.numbers::contains)
             .count() == matchCount;
     }
+
+    @Override
+    public String toString() {
+        return numbers.stream()
+            .sorted()
+            .toList()
+            .toString();
+    }
 }

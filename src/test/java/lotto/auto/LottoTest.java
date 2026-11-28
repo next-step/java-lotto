@@ -36,4 +36,12 @@ public class LottoTest {
         assertThat(Lotto.calculateQuantity(5000)).isEqualTo(5);
         assertThat(Lotto.calculateQuantity(10000)).isEqualTo(10);
     }
+
+    @Test
+    @DisplayName("로또 번호를 오름차순으로 정렬한 문자열을 반환한다.")
+    void 로또_번호_문자열() {
+        Lotto lotto = new Lotto(List.of(44, 8, 30, 3, 35, 27));
+
+        assertThat(lotto.toString()).isEqualTo("[3, 8, 27, 30, 35, 44]");
+    }
 }
