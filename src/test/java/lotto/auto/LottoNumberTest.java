@@ -19,4 +19,11 @@ public class LottoNumberTest {
         assertThatThrownBy(() -> new LottoNumber(46))
             .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("동일한 숫자를 가진 로또 번호는 동일한 객체로 취급한다.")
+    void 로또_번호_동등성() {
+        assertThat(new LottoNumber(1)).isEqualTo(new LottoNumber(1));
+        assertThat(new LottoNumber(1)).isNotEqualTo(new LottoNumber(2));
+    }
 }
