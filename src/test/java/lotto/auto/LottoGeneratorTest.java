@@ -1,4 +1,19 @@
 package lotto.auto;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
 public class LottoGeneratorTest {
+
+    @Test
+    @DisplayName("1부터 45까지의 숫자 중에서 중복되지 않는 6개의 번호를 무작위로 생성한다.")
+    void 로또_번호_생성기() {
+        LottoGenerator sut = new LottoGenerator();
+
+        assertThat(sut.generate()).hasSize(6)
+                .allMatch(number -> number >= 1 && number <= 45)
+                .doesNotHaveDuplicates();
+    }
 }

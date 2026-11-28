@@ -1,10 +1,25 @@
 package lotto.auto;
 
+import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
 
-    public List<Integer> getNumbers() {
-        return List.of(1, 2, 3, 4, 5, 6);
+    private final List<Integer> numbers;
+
+    public Lotto(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(number -> number < 1 || number > 45)) {
+            throw new IllegalArgumentException("로또 번호는 1 이상 45 이하의 숫자만 입력 가능합니다.");
+        }
+
+        if (numbers.size() != 6) {
+            throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
+        }
+
+        if (new HashSet<>(numbers).size() < numbers.size()) {
+            throw new IllegalArgumentException("로또 번호는 중복될 수 없습니다.");
+        }
+
+        this.numbers = numbers;
     }
 }
