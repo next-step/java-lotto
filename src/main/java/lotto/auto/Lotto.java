@@ -7,6 +7,10 @@ public class Lotto {
 
     private final List<Integer> numbers;
 
+    public Lotto(LottoNumberGenerator lottoNumberGenerator) {
+        this(lottoNumberGenerator.generate());
+    }
+
     public Lotto(List<Integer> numbers) {
         if (numbers.stream().anyMatch(number -> number < 1 || number > 45)) {
             throw new IllegalArgumentException("로또 번호는 1 이상 45 이하의 숫자만 입력 가능합니다.");
