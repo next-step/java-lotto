@@ -5,31 +5,24 @@ import java.util.List;
 
 public class LottoService {
 
-    private final List<Lotto> lottos;
     private final LottoNumberGenerator lottoNumberGenerator;
 
     public LottoService() {
-        this(new ArrayList<>(), new LottoNumberGenerator());
+        this(new LottoNumberGenerator());
     }
 
     public LottoService(LottoNumberGenerator lottoNumberGenerator) {
-        this(new ArrayList<>(), lottoNumberGenerator);
-    }
-
-    public LottoService(List<Lotto> lottos, LottoNumberGenerator lottoNumberGenerator) {
-        this.lottos = new ArrayList<>(lottos);
         this.lottoNumberGenerator = lottoNumberGenerator;
     }
 
-    public List<Lotto> generateLottos(int quantity) {
+    public LottoTicket generateLottos(int amount) {
         List<Lotto> generatedLottos = new ArrayList<>();
 
-        for (int i = 0; i < quantity; i++) {
+        for (int i = 0; i < Lotto.calculateQuantity(amount); i++) {
             Lotto lotto = new Lotto(lottoNumberGenerator.generate());
             generatedLottos.add(lotto);
-            lottos.add(lotto);
         }
 
-        return generatedLottos;
+        return new LottoTicket(generatedLottos);
     }
 }

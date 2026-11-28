@@ -4,8 +4,13 @@ import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
+    public static final int PRICE = 1_000;
 
     private final List<Integer> numbers;
+
+    public static int calculateQuantity(int amount) {
+        return amount / PRICE;
+    }
 
     public Lotto(LottoNumberGenerator lottoNumberGenerator) {
         this(lottoNumberGenerator.generate());

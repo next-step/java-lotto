@@ -28,4 +28,12 @@ public class LottoTest {
         assertThat(sut.countMatchingNumbers(new Lotto(List.of(1, 2, 3, 7, 8, 9)))).isEqualTo(3);
         assertThat(sut.countMatchingNumbers(new Lotto(List.of(10, 11, 12, 13, 14, 15)))).isEqualTo(0);
     }
+
+    @Test
+    @DisplayName("가격을 입력받아 해당 금액에 맞는 로또 개수를 반환한다.")
+    void 로또_개수_계산() {
+        assertThat(Lotto.calculateQuantity(1000)).isEqualTo(1);
+        assertThat(Lotto.calculateQuantity(5000)).isEqualTo(5);
+        assertThat(Lotto.calculateQuantity(10000)).isEqualTo(10);
+    }
 }

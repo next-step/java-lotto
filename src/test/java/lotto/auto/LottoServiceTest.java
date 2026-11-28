@@ -8,11 +8,11 @@ import org.junit.jupiter.api.Test;
 public class LottoServiceTest {
 
     @Test
-    @DisplayName("로또를 생성하고 저장한다.")
-    void 로또_생성_저장() {
+    @DisplayName("입력한 가격만큼 로또를 생성한다.")
+    void 로또_생성() {
         LottoService sut = new LottoService();
 
-        assertThat(sut.generateLottos(1)).hasSize(1);
-        assertThat(sut.generateLottos(100)).hasSize(100);
+        assertThat(sut.generateLottos(1000).getLottos()).hasSize(1);
+        assertThat(sut.generateLottos(5500).getLottos()).hasSize(5);
     }
 }
