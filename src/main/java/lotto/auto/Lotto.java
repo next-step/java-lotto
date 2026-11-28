@@ -1,12 +1,13 @@
 package lotto.auto;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
     public static final int PRICE = 1_000;
 
-    private final List<Integer> numbers;
+    private final List<LottoNumber> numbers;
 
     public static int calculateQuantity(int amount) {
         return amount / PRICE;
@@ -16,11 +17,13 @@ public class Lotto {
         this(lottoNumberGenerator.generate());
     }
 
-    public Lotto(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(number -> number < 1 || number > 45)) {
-            throw new IllegalArgumentException("로또 번호는 1 이상 45 이하의 숫자만 입력 가능합니다.");
-        }
+    public Lotto(int... numbers) {
+        this(Arrays.stream(numbers)
+            .mapToObj(LottoNumber::new)
+            .toList());
+    }
 
+    public Lotto(List<LottoNumber> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
         }
@@ -41,6 +44,7 @@ public class Lotto {
     @Override
     public String toString() {
         return numbers.stream()
+            .map(LottoNumber::value)
             .sorted()
             .toList()
             .toString();

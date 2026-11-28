@@ -13,7 +13,7 @@ public class LottoNumberGeneratorTest {
         LottoNumberGenerator sut = new LottoNumberGenerator();
 
         assertThat(sut.generate()).hasSize(6)
-                .allMatch(number -> number >= 1 && number <= 45)
+                .allMatch(number -> number.value() >= 1 && number.value() <= 45)
                 .doesNotHaveDuplicates();
     }
 }

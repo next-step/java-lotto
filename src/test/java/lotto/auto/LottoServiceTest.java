@@ -23,20 +23,20 @@ public class LottoServiceTest {
     void 당청_통계_계산() {
         LottoTicket lottoTicket = new LottoTicket(
             List.of(
-                new Lotto(List.of(1, 2, 3, 4, 5, 6)),
-                new Lotto(List.of(1, 2, 7, 4, 5, 6)),
-                new Lotto(List.of(12, 2, 3, 18, 5, 6)),
-                new Lotto(List.of(1, 14, 3, 24, 5, 32)),
-                new Lotto(List.of(11, 2, 19, 4, 27, 35)),
-                new Lotto(List.of(8, 16, 23, 31, 5, 45)),
-                new Lotto(List.of(9, 17, 25, 33, 41, 44)),
-                new Lotto(List.of(13, 2, 3, 4, 5, 6)),
-                new Lotto(List.of(1, 21, 3, 4, 5, 42)),
-                new Lotto(List.of(10, 2, 20, 4, 30, 6))
+                new Lotto(1, 2, 3, 4, 5, 6),
+                new Lotto(1, 2, 7, 4, 5, 6),
+                new Lotto(12, 2, 3, 18, 5, 6),
+                new Lotto(1, 14, 3, 24, 5, 32),
+                new Lotto(11, 2, 19, 4, 27, 35),
+                new Lotto(8, 16, 23, 31, 5, 45),
+                new Lotto(9, 17, 25, 33, 41, 44),
+                new Lotto(13, 2, 3, 4, 5, 6),
+                new Lotto(1, 21, 3, 4, 5, 42),
+                new Lotto(10, 2, 20, 4, 30, 6)
             )
         );
         LottoService lottoService = new LottoService();
-        lottoService.setWinningLotto(new Lotto(List.of(1, 2, 3, 4, 5, 6)));
+        lottoService.setWinningLotto(new Lotto(1, 2, 3, 4, 5, 6));
 
         LottoStatistics sut = lottoService.calculateWinningStatistics(lottoTicket);
 
