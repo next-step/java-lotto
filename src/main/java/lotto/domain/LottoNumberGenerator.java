@@ -6,18 +6,18 @@ import java.util.List;
 
 public class LottoNumberGenerator {
 
-    public List<Integer> generate() {
-        List<Integer> candidates = createCandidates();
+    public List<LottoNumber> generate() {
+        List<LottoNumber> candidates = createCandidates();
         Collections.shuffle(candidates);
-        List<Integer> numbers = new ArrayList<>(candidates.subList(0, Lotto.NUMBERS_SIZE));
+        List<LottoNumber> numbers = new ArrayList<>(candidates.subList(0, Lotto.NUMBERS_SIZE));
         Collections.sort(numbers);
         return numbers;
     }
 
-    private List<Integer> createCandidates() {
-        List<Integer> candidates = new ArrayList<>();
+    private List<LottoNumber> createCandidates() {
+        List<LottoNumber> candidates = new ArrayList<>();
         for (int number = LottoNumber.MIN_NUMBER; number <= LottoNumber.MAX_NUMBER; number++) {
-            candidates.add(number);
+            candidates.add(new LottoNumber(number));
         }
         return candidates;
     }
