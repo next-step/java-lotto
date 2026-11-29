@@ -22,7 +22,7 @@ public class LottoService {
         winningLotto = lotto;
     }
 
-    public LottoTicket generateLottos(int amount) {
+    public LottoTicket generateLottoTicket(int amount) {
         List<Lotto> generatedLottos = new ArrayList<>();
 
         for (int i = 0; i < Lotto.calculateQuantity(amount); i++) {

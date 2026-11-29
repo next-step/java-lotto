@@ -14,8 +14,8 @@ public class LottoServiceTest {
     void 로또_생성() {
         LottoService sut = new LottoService();
 
-        assertThat(sut.generateLottos(1000).getLottos()).hasSize(1);
-        assertThat(sut.generateLottos(5500).getLottos()).hasSize(5);
+        assertThat(sut.generateLottoTicket(1000).getLottos()).hasSize(1);
+        assertThat(sut.generateLottoTicket(5500).getLottos()).hasSize(5);
     }
 
     @Test
