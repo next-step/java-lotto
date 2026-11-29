@@ -20,6 +20,10 @@ public class Lotto {
         return new Lotto(numberPool.subList(0, SIZE));
     }
 
+    public Lotto(int... numbers) {
+        this(toNumbers(numbers));
+    }
+
     public Lotto(List<Integer> numbers) {
         if (hasInvalidSize(numbers)) {
             throw new IllegalArgumentException("로또 번호는 " + SIZE + "개여야 합니다: " + numbers);
@@ -58,6 +62,14 @@ public class Lotto {
 
     private List<Integer> sort(List<Integer> numbers) {
         return numbers.stream().sorted().toList();
+    }
+
+    private static List<Integer> toNumbers(int... numbers) {
+        List<Integer> boxed = new ArrayList<>();
+        for (int number : numbers) {
+            boxed.add(number);
+        }
+        return boxed;
     }
 
     private static List<Integer> createNumberPool() {

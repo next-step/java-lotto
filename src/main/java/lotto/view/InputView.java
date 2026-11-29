@@ -2,8 +2,7 @@ package lotto.view;
 
 import lotto.domain.Lotto;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class InputView {
@@ -22,12 +21,10 @@ public class InputView {
         return new Lotto(parseNumbers(scanner.nextLine()));
     }
 
-    static List<Integer> parseNumbers(String input) {
-        List<Integer> numbers = new ArrayList<>();
-        for (String token : input.split(DELIMITER)) {
-            numbers.add(parseNumber(token));
-        }
-        return numbers;
+    static int[] parseNumbers(String input) {
+        return Arrays.stream(input.split(DELIMITER))
+                .mapToInt(InputView::parseNumber)
+                .toArray();
     }
 
     private static int parseNumber(String token) {

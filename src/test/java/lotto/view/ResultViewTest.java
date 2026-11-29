@@ -22,7 +22,7 @@ class ResultViewTest {
     @DisplayName("로또 번호를 한 줄로 나타낸다")
     @Test
     void toLottoLine() {
-        assertThat(ResultView.toLottoLine(new Lotto(List.of(8, 21, 23, 41, 42, 43))))
+        assertThat(ResultView.toLottoLine(new Lotto(8, 21, 23, 41, 42, 43)))
                 .isEqualTo("[8, 21, 23, 41, 42, 43]");
     }
 

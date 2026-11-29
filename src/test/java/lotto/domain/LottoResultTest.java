@@ -10,16 +10,16 @@ import static org.assertj.core.api.Assertions.*;
 
 class LottoResultTest {
 
-    private static final Lotto WINNING = new Lotto(List.of(1, 2, 3, 4, 5, 6));
-    private static final List<Integer> MISSED = List.of(40, 41, 42, 43, 44, 45);
+    private static final Lotto WINNING = new Lotto(1, 2, 3, 4, 5, 6);
+    private static final int[] MISSED = new int[] {40, 41, 42, 43, 44, 45};
 
     @DisplayName("상금별로 몇 장이 당첨됐는지 센다")
     @Test
     void countOf() {
         LottoResult result = new LottoResult(List.of(
-                new Lotto(List.of(1, 2, 3, 10, 11, 12)),
-                new Lotto(List.of(1, 2, 3, 20, 21, 22)),
-                new Lotto(List.of(1, 2, 3, 4, 11, 12)),
+                new Lotto(1, 2, 3, 10, 11, 12),
+                new Lotto(1, 2, 3, 20, 21, 22),
+                new Lotto(1, 2, 3, 4, 11, 12),
                 new Lotto(MISSED)), WINNING, 4000);
 
         assertThat(result.countOf(Prize.FOURTH)).isEqualTo(2);
@@ -42,8 +42,8 @@ class LottoResultTest {
     @Test
     void totalPrize() {
         LottoResult result = new LottoResult(List.of(
-                new Lotto(List.of(1, 2, 3, 10, 11, 12)),
-                new Lotto(List.of(1, 2, 3, 4, 11, 12)),
+                new Lotto(1, 2, 3, 10, 11, 12),
+                new Lotto(1, 2, 3, 4, 11, 12),
                 new Lotto(MISSED)), WINNING, 3000);
 
         assertThat(result.totalPrize()).isEqualTo(55_000L);
@@ -53,8 +53,8 @@ class LottoResultTest {
     @Test
     void totalPrizeOverIntRange() {
         LottoResult result = new LottoResult(List.of(
-                new Lotto(List.of(1, 2, 3, 4, 5, 6)),
-                new Lotto(List.of(1, 2, 3, 4, 5, 6))), WINNING, 2000);
+                new Lotto(1, 2, 3, 4, 5, 6),
+                new Lotto(1, 2, 3, 4, 5, 6)), WINNING, 2000);
 
         assertThat(result.totalPrize()).isEqualTo(4_000_000_000L);
     }
@@ -63,7 +63,7 @@ class LottoResultTest {
     @Test
     void profitRate() {
         List<Lotto> lottos = new ArrayList<>();
-        lottos.add(new Lotto(List.of(1, 2, 3, 10, 11, 12)));
+        lottos.add(new Lotto(1, 2, 3, 10, 11, 12));
         for (int i = 0; i < 13; i++) {
             lottos.add(new Lotto(MISSED));
         }
