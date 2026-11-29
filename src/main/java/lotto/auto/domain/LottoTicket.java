@@ -8,13 +8,15 @@ import java.util.Map;
 public class LottoTicket {
 
     private final List<Lotto> lottos;
+    private final int price;
 
     public LottoTicket(int purchaseAmount) {
         this(generateLottos(purchaseAmount));
     }
 
     public LottoTicket(List<Lotto> lottos) {
-        this.lottos = lottos;
+        this.lottos = List.copyOf(lottos);
+        this.price = this.lottos.size() * Lotto.PRICE;
     }
 
     private static List<Lotto> generateLottos(int purchaseAmount) {
@@ -43,10 +45,6 @@ public class LottoTicket {
             matchCountMap.merge(rank, 1, Integer::sum);
         }
 
-        return new LottoStatistics(matchCountMap, getPrice());
-    }
-
-    private int getPrice() {
-        return lottos.size() * Lotto.PRICE;
+        return new LottoStatistics(matchCountMap, price);
     }
 }
