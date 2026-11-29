@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -9,14 +10,18 @@ public class Lotto {
 
     private final List<LottoNumber> numbers;
 
-    public Lotto(List<Integer> numbers) {
+    public Lotto(int... numbers) {
+        this(Arrays.stream(numbers)
+                .mapToObj(LottoNumber::new)
+                .toList());
+    }
+
+    public Lotto(List<LottoNumber> numbers) {
         validateSize(numbers);
-        List<LottoNumber> lottoNumbers = numbers.stream()
-                .map(LottoNumber::new)
+        validateDuplicate(numbers);
+        this.numbers = numbers.stream()
                 .sorted()
                 .toList();
-        validateDuplicate(lottoNumbers);
-        this.numbers = lottoNumbers;
     }
 
     public List<Integer> getNumbers() {
@@ -31,7 +36,7 @@ public class Lotto {
                 .count();
     }
 
-    private void validateSize(List<Integer> numbers) {
+    private void validateSize(List<LottoNumber> numbers) {
         if (numbers.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException("Lotto must have " + LOTTO_SIZE + " numbers.");
         }

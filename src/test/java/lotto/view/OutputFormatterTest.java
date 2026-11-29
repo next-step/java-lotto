@@ -22,7 +22,7 @@ class OutputFormatterTest {
 
     @Test
     void 로또_번호_목록을_출력한다() {
-        Lotto lotto = new Lotto(List.of(8, 21, 23, 41, 42, 43));
+        Lotto lotto = new Lotto(8, 21, 23, 41, 42, 43);
 
         assertThat(OutputFormatter.formatLotto(lotto)).isEqualTo("[8, 21, 23, 41, 42, 43]");
     }

@@ -7,12 +7,12 @@ import java.util.stream.IntStream;
 
 public class RandomLottoGenerator implements LottoGenerator {
 
-    private static final List<Integer> CANDIDATES =
-            IntStream.rangeClosed(LottoNumber.MIN, LottoNumber.MAX).boxed().toList();
+    private static final List<LottoNumber> CANDIDATES =
+            IntStream.rangeClosed(LottoNumber.MIN, LottoNumber.MAX).mapToObj(LottoNumber::new).toList();
 
     @Override
     public Lotto generate() {
-        List<Integer> shuffled = new ArrayList<>(CANDIDATES);
+        List<LottoNumber> shuffled = new ArrayList<>(CANDIDATES);
         Collections.shuffle(shuffled);
         return new Lotto(shuffled.subList(0, Lotto.LOTTO_SIZE));
     }

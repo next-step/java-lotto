@@ -13,10 +13,22 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class LottoTest {
 
+    @Test
+    void 로또_번호_목록으로_생성한다() {
+        List<LottoNumber> numbers = IntStream.rangeClosed(1, 6).mapToObj(LottoNumber::new).toList();
+
+        assertThat(new Lotto(numbers).getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+    }
+
+    @Test
+    void 숫자들을_전달받아_생성할_수_있다() {
+        assertThat(new Lotto(1, 2, 3, 4, 5, 6).getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+    }
+
     @ParameterizedTest
     @ValueSource(ints = {0, 5, 7})
     void 숫자가_6개가_아니면_예외가_발생한다(int size) {
-        List<Integer> numbers = IntStream.rangeClosed(1, size).boxed().toList();
+        int[] numbers = IntStream.rangeClosed(1, size).toArray();
 
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> new Lotto(numbers));
@@ -24,15 +36,13 @@ class LottoTest {
 
     @Test
     void 중복된_숫자가_있으면_예외가_발생한다() {
-        List<Integer> numbers = List.of(1, 1, 2, 3, 4, 5);
-
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new Lotto(numbers));
+                .isThrownBy(() -> new Lotto(1, 1, 2, 3, 4, 5));
     }
 
     @Test
     void 숫자들을_오름차순으로_정렬해서_가진다() {
-        Lotto lotto = new Lotto(List.of(45, 3, 21, 8, 1, 30));
+        Lotto lotto = new Lotto(45, 3, 21, 8, 1, 30);
 
         assertThat(lotto.getNumbers()).containsExactly(1, 3, 8, 21, 30, 45);
     }
@@ -44,16 +54,16 @@ class LottoTest {
             "6, 5, 4, 3, 2, 1    | 6"
     })
     void 다른_로또와_일치하는_숫자의_개수를_반환한다(String otherNumbers, int expected) {
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
         Lotto other = new Lotto(toNumbers(otherNumbers));
 
         assertThat(lotto.countMatches(other)).isEqualTo(expected);
     }
 
-    private List<Integer> toNumbers(String numbers) {
+    private int[] toNumbers(String numbers) {
         return Arrays.stream(numbers.split(","))
                 .map(String::trim)
-                .map(Integer::parseInt)
-                .toList();
+                .mapToInt(Integer::parseInt)
+                .toArray();
     }
 }
