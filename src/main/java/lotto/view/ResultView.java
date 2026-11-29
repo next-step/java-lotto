@@ -11,7 +11,7 @@ public class ResultView {
     private static final double BREAK_EVEN = 1;
     private static final String LOSS_NOTICE = "(기준이 1이기 때문에 결과적으로 손해라는 의미임)";
     private static final List<Prize> PRIZES_IN_ORDER =
-            List.of(Prize.FOURTH, Prize.THIRD, Prize.SECOND, Prize.FIRST);
+            List.of(Prize.FOURTH, Prize.THIRD, Prize.SECOND, Prize.SECOND_WITH_BONUS, Prize.FIRST);
 
     private ResultView() {
     }
@@ -43,6 +43,9 @@ public class ResultView {
     }
 
     static String toPrizeLine(Prize prize, int count) {
+        if (prize == Prize.SECOND_WITH_BONUS) {
+            return prize.getCount() + "개 일치, 보너스 볼 일치(" + prize.getMoney() + "원) - " + count + "개";
+        }
         return prize.getCount() + "개 일치 (" + prize.getMoney() + "원)- " + count + "개";
     }
 
