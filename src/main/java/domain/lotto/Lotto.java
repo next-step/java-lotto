@@ -10,7 +10,7 @@ public class Lotto {
 
 	private final List<LottoNumber> lottoNumbers;
 
-	private static final int LOTTO_SIZE = 6;
+	public static final int LOTTO_SIZE = 6;
 
 	public Lotto(int... numbers) {
 		this(toLottoNumbers(numbers));
