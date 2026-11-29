@@ -11,7 +11,7 @@ public class LottosTest {
 	@Test
 	void 금액만큼_로또를_구입한다() {
 		Lottos lottos = new Lottos(14000);
-		assertThat(lottos.getLottos()).hasSize(14);
+		assertThat(lottos.size()).isEqualTo(14);
 	}
 
 	@Test

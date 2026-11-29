@@ -38,4 +38,8 @@ public class Lottos {
 		}
 		return new LottoResult(ranks);
 	}
+
+	public int size() {
+		return lottos.size();
+	}
 }
