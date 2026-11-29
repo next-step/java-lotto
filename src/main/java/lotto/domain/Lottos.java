@@ -7,10 +7,14 @@ public class Lottos {
 
     private final List<Lotto> lottos;
 
-    public Lottos(int count, LottoGenerator lottoGenerator) {
-        this.lottos = Stream.generate(lottoGenerator::generate)
-                .limit(count)
-                .toList();
+    public Lottos(PurchaseAmount purchaseAmount, LottoGenerator lottoGenerator) {
+        this(Stream.generate(lottoGenerator::generate)
+                .limit(purchaseAmount.getLottoCount())
+                .toList());
+    }
+
+    public Lottos(List<Lotto> lottos) {
+        this.lottos = List.copyOf(lottos);
     }
 
     public List<Lotto> getLottos() {
