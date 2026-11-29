@@ -27,6 +27,9 @@ public final class ResultView {
         System.out.println("---------");
 
         for (LottoRank rank : LottoRank.values()) {
+            if (rank == LottoRank.NONE) {
+                continue;
+            }
             int count = statistics.getStatistics().getOrDefault(rank, 0);
             System.out.printf("%d개 일치 (%d원)- %d개%n", rank.getMatchCount(), rank.getWinningPrice(), count);
         }

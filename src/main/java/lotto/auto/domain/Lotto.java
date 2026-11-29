@@ -35,10 +35,14 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public boolean hasExactMatchCount(Lotto lotto, int matchCount) {
+    public LottoRank rank(Lotto winningLotto) {
+        return LottoRank.fromMatchCount(countMatchingNumbers(winningLotto));
+    }
+
+    private int countMatchingNumbers(Lotto lotto) {
         return (int) numbers.stream()
             .filter(lotto.numbers::contains)
-            .count() == matchCount;
+            .count();
     }
 
     @Override

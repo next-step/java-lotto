@@ -19,13 +19,13 @@ public class LottoTest {
     }
 
     @Test
-    @DisplayName("당첨 번호와 비교하여 일치하는 번호와 개수를 반환한다.")
+    @DisplayName("당첨 번호와 비교해 일치 개수에 따른 등수를 반환한다.")
     void 당첨_번호_비교() {
         Lotto sut = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(sut.hasExactMatchCount(new Lotto(1, 2, 3, 4, 5, 6), 6)).isTrue();
-        assertThat(sut.hasExactMatchCount(new Lotto(1, 2, 3, 7, 8, 9), 3)).isTrue();
-        assertThat(sut.hasExactMatchCount(new Lotto(10, 11, 12, 13, 14, 15), 0)).isTrue();
+        assertThat(sut.rank(new Lotto(1, 2, 3, 4, 5, 6))).isEqualTo(LottoRank.FIRST);
+        assertThat(sut.rank(new Lotto(1, 2, 3, 7, 8, 9))).isEqualTo(LottoRank.FOURTH);
+        assertThat(sut.rank(new Lotto(10, 11, 12, 13, 14, 15))).isEqualTo(LottoRank.NONE);
     }
 
     @Test

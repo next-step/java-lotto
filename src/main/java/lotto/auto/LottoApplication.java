@@ -19,9 +19,8 @@ public class LottoApplication {
             ResultView.printLottoTicket(lottoTicket);
 
             int[] winningNumbers = InputView.readWinningNumbers(scanner);
-            lottoService.setWinningLotto(new Lotto(winningNumbers));
-
-            LottoStatistics statistics = lottoService.calculateWinningStatistics(lottoTicket);
+            Lotto winningLotto = new Lotto(winningNumbers);
+            LottoStatistics statistics = lottoTicket.match(winningLotto);
             ResultView.printWinningStatistics(statistics);
         }
     }
