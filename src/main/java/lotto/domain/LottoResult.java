@@ -1,7 +1,5 @@
 package lotto.domain;
 
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class LottoResult {
@@ -11,17 +9,13 @@ public class LottoResult {
     private final Map<Prize, Integer> counts;
     private final Money purchaseAmount;
 
-    public LottoResult(List<Lotto> lottos, Lotto winningLotto, Money purchaseAmount) {
-        this.counts = initializeCounts();
+    public LottoResult(Map<Prize, Integer> counts, Money purchaseAmount) {
+        this.counts = Map.copyOf(counts);
         this.purchaseAmount = purchaseAmount;
-        for (Lotto lotto : lottos) {
-            Prize prize = Prize.fromCount(winningLotto.matchCount(lotto));
-            counts.put(prize, counts.get(prize) + 1);
-        }
     }
 
     public int countOf(Prize prize) {
-        return counts.get(prize);
+        return counts.getOrDefault(prize, 0);
     }
 
     public Money totalPrize() {
@@ -35,13 +29,5 @@ public class LottoResult {
     public double profitRate() {
         double rate = totalPrize().ratio(purchaseAmount);
         return Math.floor(rate * RATE_SCALE) / RATE_SCALE;
-    }
-
-    private Map<Prize, Integer> initializeCounts() {
-        Map<Prize, Integer> counts = new HashMap<>();
-        for (Prize prize : Prize.values()) {
-            counts.put(prize, 0);
-        }
-        return counts;
     }
 }
