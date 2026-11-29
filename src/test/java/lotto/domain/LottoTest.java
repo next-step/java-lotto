@@ -68,10 +68,10 @@ class LottoTest {
 
     @DisplayName("자동 생성한 로또는 매번 같은 번호가 아니다")
     @Test
-    void create() {
+    void createAuto() {
         Set<List<LottoNumber>> results = new HashSet<>();
         for (int i = 0; i < 10; i++) {
-            results.add(Lotto.create().getNumbers());
+            results.add(Lotto.createAuto().getNumbers());
         }
 
         assertThat(results).hasSizeGreaterThan(1);

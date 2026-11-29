@@ -11,7 +11,7 @@ public class Lotto {
 
     private final List<LottoNumber> numbers;
 
-    public static Lotto create() {
+    public static Lotto createAuto() {
         List<LottoNumber> numberPool = LottoNumber.all();
         Collections.shuffle(numberPool);
         return new Lotto(numberPool.subList(0, SIZE));

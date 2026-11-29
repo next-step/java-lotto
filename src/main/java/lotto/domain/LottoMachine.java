@@ -26,7 +26,7 @@ public class LottoMachine {
     private static Lottos issue(int count) {
         List<Lotto> issued = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            issued.add(Lotto.create());
+            issued.add(Lotto.createAuto());
         }
         return new Lottos(issued);
     }
