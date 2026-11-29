@@ -1,4 +1,4 @@
-package lotto.auto;
+package lotto.auto.domain;
 
 import java.util.ArrayList;
 import java.util.HashMap;

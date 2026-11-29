@@ -1,6 +1,10 @@
 package lotto.auto;
 
 import java.util.Scanner;
+import lotto.auto.domain.Lotto;
+import lotto.auto.domain.LottoService;
+import lotto.auto.domain.LottoStatistics;
+import lotto.auto.domain.LottoTicket;
 import lotto.auto.view.InputView;
 import lotto.auto.view.ResultView;
 

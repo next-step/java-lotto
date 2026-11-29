@@ -1,4 +1,4 @@
-package lotto.auto;
+package lotto.auto.domain;
 
 public enum LottoRank {
     THREE(3, 5000),

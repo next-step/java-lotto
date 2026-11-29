@@ -3,10 +3,10 @@ package lotto.auto.view;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-import lotto.auto.Lotto;
-import lotto.auto.LottoRank;
-import lotto.auto.LottoStatistics;
-import lotto.auto.LottoTicket;
+import lotto.auto.domain.Lotto;
+import lotto.auto.domain.LottoRank;
+import lotto.auto.domain.LottoStatistics;
+import lotto.auto.domain.LottoTicket;
 
 public final class ResultView {
 

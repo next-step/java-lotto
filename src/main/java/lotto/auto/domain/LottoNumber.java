@@ -1,4 +1,4 @@
-package lotto.auto;
+package lotto.auto.domain;
 
 public record LottoNumber(int value) {
 
