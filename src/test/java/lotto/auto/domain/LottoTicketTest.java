@@ -10,6 +10,14 @@ import org.junit.jupiter.api.Test;
 public class LottoTicketTest {
 
     @Test
+    @DisplayName("구입 금액으로 살 수 있는 장수만큼 로또를 발급한다.")
+    void 구입_금액으로_로또_발급() {
+        LottoTicket lottoTicket = new LottoTicket(5_500);
+
+        assertThat(lottoTicket.getLottos()).hasSize(5);
+    }
+
+    @Test
     @DisplayName("당첨 번호를 입력받아 당첨 통계를 계산한다.")
     void 등수별_당첨_장수_집계() {
         LottoTicket lottoTicket = new LottoTicket(

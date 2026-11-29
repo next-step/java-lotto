@@ -1,5 +1,6 @@
 package lotto.auto.domain;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -8,8 +9,22 @@ public class LottoTicket {
 
     private final List<Lotto> lottos;
 
+    public LottoTicket(int purchaseAmount) {
+        this(generateLottos(purchaseAmount));
+    }
+
     public LottoTicket(List<Lotto> lottos) {
         this.lottos = lottos;
+    }
+
+    private static List<Lotto> generateLottos(int purchaseAmount) {
+        int quantity = Lotto.calculateQuantity(purchaseAmount);
+        LottoNumberGenerator lottoNumberGenerator = new LottoNumberGenerator();
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < quantity; i++) {
+            lottos.add(new Lotto(lottoNumberGenerator));
+        }
+        return lottos;
     }
 
     public List<Lotto> getLottos() {
