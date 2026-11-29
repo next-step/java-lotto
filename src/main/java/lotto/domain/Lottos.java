@@ -21,9 +21,9 @@ public class Lottos {
         return lottos;
     }
 
-    public LottoResult getResult(WinningLotto winningLotto) {
+    public LottoResult getResult(Lotto winningLotto) {
         List<Rank> ranks = lottos.stream()
-                .map(winningLotto::match)
+                .map(lotto -> lotto.match(winningLotto))
                 .toList();
         return new LottoResult(ranks);
     }

@@ -30,6 +30,10 @@ public class Lotto {
                 .toList();
     }
 
+    public Rank match(Lotto winningLotto) {
+        return Rank.from(countMatches(winningLotto));
+    }
+
     public int countMatches(Lotto other) {
         return (int) numbers.stream()
                 .filter(other.numbers::contains)

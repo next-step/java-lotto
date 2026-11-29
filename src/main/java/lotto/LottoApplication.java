@@ -5,7 +5,6 @@ import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.RandomLottoGenerator;
-import lotto.domain.WinningLotto;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -16,7 +15,7 @@ public class LottoApplication {
         Lottos lottos = new Lottos(purchaseAmount, new RandomLottoGenerator());
         OutputView.printLottos(lottos.getLottos());
 
-        WinningLotto winningLotto = new WinningLotto(new Lotto(InputView.readWinningNumbers()));
+        Lotto winningLotto = new Lotto(InputView.readWinningNumbers());
         LottoResult result = lottos.getResult(winningLotto);
         OutputView.printResult(result, purchaseAmount);
     }
