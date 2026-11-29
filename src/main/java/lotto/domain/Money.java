@@ -13,6 +13,10 @@ public class Money {
         this.amount = amount;
     }
 
+    public Money plus(Money money) {
+        return new Money(amount + money.amount);
+    }
+
     public int divideBy(Money unit) {
         return (int) (amount / unit.amount);
     }

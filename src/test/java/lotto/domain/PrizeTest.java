@@ -13,7 +13,7 @@ class PrizeTest {
     @CsvSource(value = {"6:2000000000", "5:1500000", "4:50000", "3:5000"}, delimiter = ':')
     void fromCount(int count, int money) {
         Prize prize = Prize.fromCount(count);
-        assertThat(prize.getMoney()).isEqualTo(money);
+        assertThat(prize.getMoney()).isEqualTo(new Money(money));
     }
 
     @DisplayName("3개 미만이면 당첨되지 않는다")

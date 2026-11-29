@@ -25,11 +25,11 @@ public class LottoResult {
     }
 
     public Money totalPrize() {
-        long total = 0;
+        Money total = new Money(0);
         for (Prize prize : Prize.values()) {
-            total += (long) prize.getMoney() * countOf(prize);
+            total = total.plus(prize.getMoney().multiplyBy(countOf(prize)));
         }
-        return new Money(total);
+        return total;
     }
 
     public double profitRate() {
