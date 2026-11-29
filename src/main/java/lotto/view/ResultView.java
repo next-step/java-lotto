@@ -13,7 +13,10 @@ public class ResultView {
     private static final List<Prize> PRIZES_IN_ORDER =
             List.of(Prize.FOURTH, Prize.THIRD, Prize.SECOND, Prize.FIRST);
 
-    public void printLottos(List<Lotto> lottos) {
+    private ResultView() {
+    }
+
+    public static void printLottos(List<Lotto> lottos) {
         System.out.println(toPurchaseMessage(lottos.size()));
         for (Lotto lotto : lottos) {
             System.out.println(toLottoLine(lotto));
@@ -21,7 +24,7 @@ public class ResultView {
         System.out.println();
     }
 
-    public void printStatistics(LottoResult result) {
+    public static void printStatistics(LottoResult result) {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---------");

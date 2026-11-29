@@ -11,16 +11,19 @@ public class InputView {
 
     private static final String DELIMITER = ",";
 
-    private final Scanner scanner = new Scanner(System.in);
+    private static final Scanner SCANNER = new Scanner(System.in);
 
-    public int readPurchaseAmount() {
-        System.out.println("구입금액을 입력해 주세요.");
-        return parseNumber(scanner.nextLine());
+    private InputView() {
     }
 
-    public Lotto readWinningLotto() {
+    public static int readPurchaseAmount() {
+        System.out.println("구입금액을 입력해 주세요.");
+        return parseNumber(SCANNER.nextLine());
+    }
+
+    public static Lotto readWinningLotto() {
         System.out.println("지난 주 당첨 번호를 입력해 주세요.");
-        return new Lotto(parseNumbers(scanner.nextLine()));
+        return new Lotto(parseNumbers(SCANNER.nextLine()));
     }
 
     static int[] parseNumbers(String input) {

@@ -9,17 +9,14 @@ import lotto.view.ResultView;
 
 public class LottoGame {
 
-    private final InputView inputView = new InputView();
-    private final ResultView resultView = new ResultView();
-
     public void run() {
-        Money money = new Money(inputView.readPurchaseAmount());
+        Money money = new Money(InputView.readPurchaseAmount());
         LottoMachine machine = new LottoMachine(money);
-        resultView.printLottos(machine.getLottos());
+        ResultView.printLottos(machine.getLottos());
 
-        Lotto winningLotto = inputView.readWinningLotto();
+        Lotto winningLotto = InputView.readWinningLotto();
         LottoResult result = machine.resultOf(winningLotto);
 
-        resultView.printStatistics(result);
+        ResultView.printStatistics(result);
     }
 }
