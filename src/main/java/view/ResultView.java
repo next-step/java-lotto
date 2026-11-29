@@ -11,14 +11,14 @@ import domain.lotto.Rank;
 
 public class ResultView {
 
-	public void printLottos(Lottos lottos) {
-		System.out.println(lottos.getLottos().size() + "개를 구매했습니다.");
+	public static void printLottos(Lottos lottos) {
+		System.out.println(lottos.size() + "개를 구매했습니다.");
 		for (Lotto lotto : lottos.getLottos()) {
 			printLotto(lotto);
 		}
 	}
 
-	private void printLotto(Lotto lotto) {
+	private static void printLotto(Lotto lotto) {
 		List<Integer> numbers = new ArrayList<>();
 		for (LottoNumber number : lotto.getNumbers()) {
 			numbers.add(number.getNumber());
@@ -26,7 +26,7 @@ public class ResultView {
 		System.out.println(numbers);
 	}
 
-	public void printResult(LottoResult result, int money) {
+	public static void printResult(LottoResult result, int money) {
 		System.out.println();
 		System.out.println("당첨 통계");
 		System.out.println("---------");
@@ -37,7 +37,7 @@ public class ResultView {
 		printProfitRate(result.profitRate(money));
 	}
 
-	private void printProfitRate(double profitRate) {
+	private static void printProfitRate(double profitRate) {
 		String message = "총 수익률은 " + profitRate + "입니다.";
 		if (profitRate < 1) {
 			message += "(기준이 1이기 때문에 결과적으로 손해라는 의미임)";

@@ -7,16 +7,13 @@ import view.ResultView;
 public class LottoApplication {
 
 	public static void main(String[] args) {
-		InputView inputView = new InputView();
-		ResultView resultView = new ResultView();
-
-		int money = inputView.inputMoney();
+		int money = InputView.inputMoney();
 		Lottos lottos = new Lottos(money);
-		resultView.printLottos(lottos);
+		ResultView.printLottos(lottos);
 
-		Lotto winningLotto = new Lotto(inputView.inputWinningNumbers());
+		Lotto winningLotto = new Lotto(InputView.inputWinningNumbers());
 		LottoResult result = lottos.result(winningLotto);
-		resultView.printResult(result, money);
+		ResultView.printResult(result, money);
 	}
 }
 
