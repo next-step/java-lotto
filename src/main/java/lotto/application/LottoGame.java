@@ -1,9 +1,6 @@
 package lotto.application;
 
-import lotto.domain.Lotto;
-import lotto.domain.LottoMachine;
-import lotto.domain.LottoResult;
-import lotto.domain.Money;
+import lotto.domain.*;
 import lotto.view.InputView;
 import lotto.view.ResultView;
 
@@ -15,7 +12,8 @@ public class LottoGame {
         ResultView.printLottos(machine.getLottos());
 
         Lotto winningLotto = InputView.readWinningLotto();
-        LottoResult result = machine.resultOf(winningLotto);
+        LottoNumber bonusBallNumber = InputView.readBonusBallNumber();
+        LottoResult result = machine.resultOf(winningLotto, bonusBallNumber);
 
         ResultView.printStatistics(result);
     }

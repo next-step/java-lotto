@@ -15,8 +15,10 @@ public class LottoMachine {
         this.lottos = issue(calculateNumberOfLotto(money));
     }
 
-    public LottoResult resultOf(Lotto winningLotto) {
-        return new LottoResult(lottos.match(winningLotto), purchaseAmount());
+
+
+    public LottoResult resultOf(Lotto winningLotto, LottoNumber bonusBallNumber) {
+        return new LottoResult(lottos.match(winningLotto, bonusBallNumber), purchaseAmount());
     }
 
     public List<Lotto> getLottos() {
