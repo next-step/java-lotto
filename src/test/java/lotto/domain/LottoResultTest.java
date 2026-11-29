@@ -20,7 +20,7 @@ class LottoResultTest {
                 new Lotto(1, 2, 3, 10, 11, 12),
                 new Lotto(1, 2, 3, 20, 21, 22),
                 new Lotto(1, 2, 3, 4, 11, 12),
-                new Lotto(MISSED)), WINNING, 4000);
+                new Lotto(MISSED)), WINNING, new Money(4000));
 
         assertThat(result.countOf(Prize.FOURTH)).isEqualTo(2);
         assertThat(result.countOf(Prize.THIRD)).isEqualTo(1);
@@ -30,7 +30,7 @@ class LottoResultTest {
     @DisplayName("당첨된 로또가 없는 상금은 0이다")
     @Test
     void countOfNotWonPrize() {
-        LottoResult result = new LottoResult(List.of(new Lotto(MISSED)), WINNING, 1000);
+        LottoResult result = new LottoResult(List.of(new Lotto(MISSED)), WINNING, new Money(1000));
 
         assertThat(result.countOf(Prize.FIRST)).isZero();
         assertThat(result.countOf(Prize.SECOND)).isZero();
@@ -44,9 +44,9 @@ class LottoResultTest {
         LottoResult result = new LottoResult(List.of(
                 new Lotto(1, 2, 3, 10, 11, 12),
                 new Lotto(1, 2, 3, 4, 11, 12),
-                new Lotto(MISSED)), WINNING, 3000);
+                new Lotto(MISSED)), WINNING, new Money(3000));
 
-        assertThat(result.totalPrize()).isEqualTo(55_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(55_000));
     }
 
     @DisplayName("1등이 두 장이어도 상금 합이 넘치지 않는다")
@@ -54,9 +54,9 @@ class LottoResultTest {
     void totalPrizeOverIntRange() {
         LottoResult result = new LottoResult(List.of(
                 new Lotto(1, 2, 3, 4, 5, 6),
-                new Lotto(1, 2, 3, 4, 5, 6)), WINNING, 2000);
+                new Lotto(1, 2, 3, 4, 5, 6)), WINNING, new Money(2000));
 
-        assertThat(result.totalPrize()).isEqualTo(4_000_000_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(4_000_000_000L));
     }
 
     @DisplayName("수익률은 소수점 셋째 자리에서 버린다")
@@ -68,7 +68,7 @@ class LottoResultTest {
             lottos.add(new Lotto(MISSED));
         }
 
-        LottoResult result = new LottoResult(lottos, WINNING, 14000);
+        LottoResult result = new LottoResult(lottos, WINNING, new Money(14000));
 
         assertThat(result.profitRate()).isEqualTo(0.35);
     }
@@ -76,7 +76,7 @@ class LottoResultTest {
     @DisplayName("당첨이 없으면 수익률은 0이다")
     @Test
     void profitRateWithoutPrize() {
-        LottoResult result = new LottoResult(List.of(new Lotto(MISSED)), WINNING, 1000);
+        LottoResult result = new LottoResult(List.of(new Lotto(MISSED)), WINNING, new Money(1000));
 
         assertThat(result.profitRate()).isZero();
     }

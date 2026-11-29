@@ -9,9 +9,9 @@ public class LottoResult {
     private static final int RATE_SCALE = 100;
 
     private final Map<Prize, Integer> counts;
-    private final int purchaseAmount;
+    private final Money purchaseAmount;
 
-    public LottoResult(List<Lotto> lottos, Lotto winningLotto, int purchaseAmount) {
+    public LottoResult(List<Lotto> lottos, Lotto winningLotto, Money purchaseAmount) {
         this.counts = initializeCounts();
         this.purchaseAmount = purchaseAmount;
         for (Lotto lotto : lottos) {
@@ -24,16 +24,16 @@ public class LottoResult {
         return counts.get(prize);
     }
 
-    public long totalPrize() {
+    public Money totalPrize() {
         long total = 0;
         for (Prize prize : Prize.values()) {
             total += (long) prize.getMoney() * countOf(prize);
         }
-        return total;
+        return new Money(total);
     }
 
     public double profitRate() {
-        double rate = (double) totalPrize() / purchaseAmount;
+        double rate = totalPrize().ratio(purchaseAmount);
         return Math.floor(rate * RATE_SCALE) / RATE_SCALE;
     }
 
