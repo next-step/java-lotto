@@ -22,7 +22,9 @@ class LottoTest {
     void createLotto() {
         Lotto lotto = new Lotto(1, 2, 3, 4, 5, 45);
 
-        assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 45);
+        assertThat(lotto.getNumbers())
+                .extracting(LottoNumber::getNumber)
+                .containsExactly(1, 2, 3, 4, 5, 45);
     }
 
     @DisplayName("번호가 6개가 아니면 예외가 발생한다")
@@ -59,13 +61,15 @@ class LottoTest {
     void sortsNumbers() {
         Lotto lotto = new Lotto(6, 5, 4, 3, 2, 1);
 
-        assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+        assertThat(lotto.getNumbers())
+                .extracting(LottoNumber::getNumber)
+                .containsExactly(1, 2, 3, 4, 5, 6);
     }
 
     @DisplayName("자동 생성한 로또는 매번 같은 번호가 아니다")
     @Test
     void create() {
-        Set<List<Integer>> results = new HashSet<>();
+        Set<List<LottoNumber>> results = new HashSet<>();
         for (int i = 0; i < 10; i++) {
             results.add(Lotto.create().getNumbers());
         }
@@ -93,4 +97,5 @@ class LottoTest {
     private int[] numbersOf(int size) {
         return IntStream.rangeClosed(1, size).toArray();
     }
+
 }
