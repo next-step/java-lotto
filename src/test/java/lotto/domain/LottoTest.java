@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -75,6 +76,15 @@ class LottoTest {
         }
 
         assertThat(results).hasSizeGreaterThan(1);
+    }
+
+    @DisplayName("특정 번호를 가지고 있는지 확인한다")
+    @ParameterizedTest(name = "{0}번을 가지고 있으면 {1}")
+    @CsvSource({"1, true", "6, true", "7, false", "45, false"})
+    void contains(int number, boolean expected) {
+        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
+
+        assertThat(lotto.contains(new LottoNumber(number))).isEqualTo(expected);
     }
 
     @DisplayName("로또와 당첨 번호가 몇 개 일치하는지 센다")
