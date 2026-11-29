@@ -22,15 +22,6 @@ class LottoTest {
                 .isThrownBy(() -> new Lotto(numbers));
     }
 
-    @ParameterizedTest
-    @ValueSource(ints = {-1, 0, 46})
-    void 범위를_벗어난_숫자가_있으면_예외가_발생한다(int outOfRangeNumber) {
-        List<Integer> numbers = List.of(1, 2, 3, 4, 5, outOfRangeNumber);
-
-        assertThatIllegalArgumentException()
-                .isThrownBy(() -> new Lotto(numbers));
-    }
-
     @Test
     void 중복된_숫자가_있으면_예외가_발생한다() {
         List<Integer> numbers = List.of(1, 1, 2, 3, 4, 5);
