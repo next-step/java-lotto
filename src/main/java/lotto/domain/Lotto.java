@@ -38,6 +38,12 @@ public class Lotto {
         return numbers;
     }
 
+    public int matchCount(Lotto other) {
+        List<Integer> matched = new ArrayList<>(numbers);
+        matched.retainAll(other.numbers);
+        return matched.size();
+    }
+
     private boolean hasInvalidSize(List<Integer> numbers) {
         return numbers.size() != SIZE;
     }

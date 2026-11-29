@@ -19,7 +19,7 @@ public class LottoMachine {
         }
     }
 
-    public LottoResult resultOf(WinningLotto winningLotto) {
+    public LottoResult resultOf(Lotto winningLotto) {
         return new LottoResult(lottos, winningLotto, purchaseAmount());
     }
 

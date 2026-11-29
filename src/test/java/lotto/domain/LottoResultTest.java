@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.*;
 
 class LottoResultTest {
 
-    private static final WinningLotto WINNING = new WinningLotto(List.of(1, 2, 3, 4, 5, 6));
+    private static final Lotto WINNING = new Lotto(List.of(1, 2, 3, 4, 5, 6));
     private static final List<Integer> MISSED = List.of(40, 41, 42, 43, 44, 45);
 
     @DisplayName("상금별로 몇 장이 당첨됐는지 센다")

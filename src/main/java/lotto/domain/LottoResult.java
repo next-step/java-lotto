@@ -11,7 +11,7 @@ public class LottoResult {
     private final Map<Prize, Integer> counts;
     private final int purchaseAmount;
 
-    public LottoResult(List<Lotto> lottos, WinningLotto winningLotto, int purchaseAmount) {
+    public LottoResult(List<Lotto> lottos, Lotto winningLotto, int purchaseAmount) {
         this.counts = initializeCounts();
         this.purchaseAmount = purchaseAmount;
         for (Lotto lotto : lottos) {
