@@ -20,7 +20,7 @@ public class LottosTest {
 			new Lotto(1, 2, 3, 7, 8, 9),
 			new Lotto(10, 11, 12, 13, 14, 15)
 		));
-		WinningLotto winningLotto = new WinningLotto("1, 2, 3, 4, 5, 6");
+		Lotto winningLotto = new Lotto("1, 2, 3, 4, 5, 6");
 
 		LottoResult result = lottos.result(winningLotto);
 

@@ -29,6 +29,18 @@ public class Lotto {
 		this.lottoNumbers = sorted;
 	}
 
+	public Lotto(String numbers) {
+		this(parse(numbers));
+	}
+
+	private static List<LottoNumber> parse(String numbers) {
+		List<LottoNumber> lottoNumberList = new ArrayList<>();
+		for (String lottoNumber : numbers.split(",")) {
+			lottoNumberList.add(new LottoNumber(lottoNumber));
+		}
+		return lottoNumberList;
+	}
+
 	private static List<LottoNumber> toLottoNumbers(int... numbers) {
 		List<LottoNumber> lottoNumbers = new ArrayList<>();
 		for (int number : numbers) {
@@ -58,6 +70,10 @@ public class Lotto {
 
 	private boolean contains(LottoNumber number) {
 		return lottoNumbers.contains(number);
+	}
+
+	public Rank rank(Lotto lotto) {
+		return Rank.from(countMatch(lotto));
 	}
 
 }

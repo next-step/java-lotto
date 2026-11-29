@@ -1,6 +1,6 @@
+import domain.lotto.Lotto;
 import domain.lotto.LottoResult;
 import domain.lotto.Lottos;
-import domain.lotto.WinningLotto;
 import view.InputView;
 import view.ResultView;
 
@@ -14,7 +14,7 @@ public class LottoApplication {
 		Lottos lottos = new Lottos(money);
 		resultView.printLottos(lottos);
 
-		WinningLotto winningLotto = new WinningLotto(inputView.inputWinningNumbers());
+		Lotto winningLotto = new Lotto(inputView.inputWinningNumbers());
 		LottoResult result = lottos.result(winningLotto);
 		resultView.printResult(result, money);
 	}

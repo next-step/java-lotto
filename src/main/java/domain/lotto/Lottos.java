@@ -31,7 +31,7 @@ public class Lottos {
 		return lottos;
 	}
 
-	public LottoResult result(WinningLotto winningLotto) {
+	public LottoResult result(Lotto winningLotto) {
 		List<Rank> ranks = new ArrayList<>();
 		for (Lotto lotto : lottos) {
 			ranks.add(winningLotto.rank(lotto));
