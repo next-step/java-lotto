@@ -13,12 +13,10 @@ public class LottoResult {
     private static final int PROFIT_RATE_SCALE = 2;
 
     private final Map<Rank, Long> rankCounts;
-    private final PurchaseAmount purchaseAmount;
 
-    public LottoResult(List<Rank> ranks, PurchaseAmount purchaseAmount) {
+    public LottoResult(List<Rank> ranks) {
         this.rankCounts = ranks.stream()
                 .collect(groupingBy(rank -> rank, counting()));
-        this.purchaseAmount = purchaseAmount;
     }
 
     public int getCount(Rank rank) {
@@ -31,7 +29,7 @@ public class LottoResult {
                 .sum();
     }
 
-    public double getProfitRate() {
+    public double getProfitRate(PurchaseAmount purchaseAmount) {
         return BigDecimal.valueOf(getTotalPrize())
                 .divide(BigDecimal.valueOf(purchaseAmount.getSpentAmount()), PROFIT_RATE_SCALE, RoundingMode.DOWN)
                 .doubleValue();

@@ -27,7 +27,7 @@ class LottosTest {
     }
 
     @Test
-    void 당첨_번호와_구입_금액을_입력받아_로또_결과를_반환한다() {
+    void 당첨_번호를_입력받아_로또_결과를_반환한다() {
         Lottos lottos = new Lottos(List.of(
                 new Lotto(1, 2, 3, 4, 5, 6),
                 new Lotto(1, 2, 3, 7, 8, 9),
@@ -35,9 +35,8 @@ class LottosTest {
         ));
         WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 10, 11, 12));
 
-        LottoResult result = lottos.getResult(winningLotto, new PurchaseAmount(3000));
+        LottoResult result = lottos.getResult(winningLotto);
 
         assertThat(result.getCount(Rank.FOURTH)).isEqualTo(3);
-        assertThat(result.getProfitRate()).isEqualTo(5.0);
     }
 }

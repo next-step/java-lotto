@@ -7,7 +7,6 @@ import java.util.Collections;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
-import lotto.domain.PurchaseAmount;
 import lotto.domain.Rank;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,7 +30,7 @@ class OutputFormatterTest {
     void 당첨_통계를_3개_일치부터_6개_일치까지_순서대로_출력하고_낙첨은_제외한다() {
         List<Rank> ranks = new ArrayList<>(Collections.nCopies(13, Rank.MISS));
         ranks.add(Rank.FOURTH);
-        LottoResult result = new LottoResult(ranks, new PurchaseAmount(14000));
+        LottoResult result = new LottoResult(ranks);
 
         assertThat(OutputFormatter.formatStatistics(result)).containsExactly(
                 "3개 일치 (5000원)- 1개",

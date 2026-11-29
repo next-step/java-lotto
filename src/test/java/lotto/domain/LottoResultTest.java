@@ -13,7 +13,7 @@ class LottoResultTest {
     void 등수별_당첨_개수를_집계한다() {
         List<Rank> ranks = List.of(Rank.FOURTH, Rank.FOURTH, Rank.FIRST, Rank.MISS);
 
-        LottoResult result = new LottoResult(ranks, new PurchaseAmount(4000));
+        LottoResult result = new LottoResult(ranks);
 
         assertThat(result.getCount(Rank.FOURTH)).isEqualTo(2);
         assertThat(result.getCount(Rank.FIRST)).isEqualTo(1);
@@ -21,7 +21,7 @@ class LottoResultTest {
 
     @Test
     void 당첨되지_않은_등수는_0개로_반환한다() {
-        LottoResult result = new LottoResult(List.of(Rank.FOURTH), new PurchaseAmount(1000));
+        LottoResult result = new LottoResult(List.of(Rank.FOURTH));
 
         assertThat(result.getCount(Rank.SECOND)).isZero();
     }
@@ -30,7 +30,7 @@ class LottoResultTest {
     void 총_당첨_금액을_계산한다() {
         List<Rank> ranks = List.of(Rank.FOURTH, Rank.FOURTH, Rank.THIRD, Rank.MISS);
 
-        LottoResult result = new LottoResult(ranks, new PurchaseAmount(4000));
+        LottoResult result = new LottoResult(ranks);
 
         assertThat(result.getTotalPrize()).isEqualTo(60_000L);
     }
@@ -39,9 +39,9 @@ class LottoResultTest {
     void 수익률은_총_당첨_금액을_실제_사용_금액으로_나눈_값이다() {
         List<Rank> ranks = List.of(Rank.THIRD, Rank.FOURTH, Rank.FOURTH, Rank.MISS);
 
-        LottoResult result = new LottoResult(ranks, new PurchaseAmount(4500));
+        LottoResult result = new LottoResult(ranks);
 
-        assertThat(result.getProfitRate()).isEqualTo(15.0);
+        assertThat(result.getProfitRate(new PurchaseAmount(4500))).isEqualTo(15.0);
     }
 
     @Test
@@ -49,8 +49,8 @@ class LottoResultTest {
         List<Rank> ranks = new ArrayList<>(Collections.nCopies(13, Rank.MISS));
         ranks.add(Rank.FOURTH);
 
-        LottoResult result = new LottoResult(ranks, new PurchaseAmount(14000));
+        LottoResult result = new LottoResult(ranks);
 
-        assertThat(result.getProfitRate()).isEqualTo(0.35);
+        assertThat(result.getProfitRate(new PurchaseAmount(14000))).isEqualTo(0.35);
     }
 }

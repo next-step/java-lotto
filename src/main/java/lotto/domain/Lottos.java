@@ -21,10 +21,10 @@ public class Lottos {
         return lottos;
     }
 
-    public LottoResult getResult(WinningLotto winningLotto, PurchaseAmount purchaseAmount) {
+    public LottoResult getResult(WinningLotto winningLotto) {
         List<Rank> ranks = lottos.stream()
                 .map(winningLotto::match)
                 .toList();
-        return new LottoResult(ranks, purchaseAmount);
+        return new LottoResult(ranks);
     }
 }
