@@ -38,6 +38,10 @@ public class Lotto {
         return matched.size();
     }
 
+    public boolean contains(LottoNumber number) {
+        return numbers.contains(number);
+    }
+
     public List<LottoNumber> getNumbers() {
         return numbers;
     }

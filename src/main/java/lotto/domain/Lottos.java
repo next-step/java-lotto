@@ -20,12 +20,13 @@ public class Lottos {
         return lottos.size();
     }
 
-    public Map<Prize, Integer> match(Lotto winningLotto) {
+    public Map<Prize, Integer> match(WinningLotto winningLotto) {
         Map<Prize, Integer> counts = initializeCounts();
         for (Lotto lotto : lottos) {
-            Prize prize = Prize.fromCount(winningLotto.matchCount(lotto));
+            Prize prize = winningLotto.matchPrize(lotto);
             counts.put(prize, counts.get(prize) + 1);
         }
+
         return counts;
     }
 

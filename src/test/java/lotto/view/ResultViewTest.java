@@ -32,6 +32,7 @@ class ResultViewTest {
             "FOURTH, 1, '3개 일치 (5000원)- 1개'",
             "THIRD, 0, '4개 일치 (50000원)- 0개'",
             "SECOND, 0, '5개 일치 (1500000원)- 0개'",
+            "SECOND_WITH_BONUS, 0, '5개 일치, 보너스 볼 일치(30000000원) - 0개'",
             "FIRST, 0, '6개 일치 (2000000000원)- 0개'"})
     void toPrizeLine(Prize prize, int count, String expected) {
         assertThat(ResultView.toPrizeLine(prize, count)).isEqualTo(expected);
