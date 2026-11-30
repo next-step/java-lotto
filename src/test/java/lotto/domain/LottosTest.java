@@ -75,13 +75,14 @@ public class LottosTest {
                 .isInstanceOf(RuntimeException.class);
     }
 
-    @DisplayName("당첨 로또와 맞춰 본 결과를 만든다. ([1,2,3,7,8,9] vs [1~6] → 3개 일치 1장, 수익률 5.0)")
+    @DisplayName("당첨 로또(보너스 볼 포함)와 맞춰 본 결과를 만든다. ([1,2,3,4,5,7] vs [1~6] + 7 → 2등 1장)")
     @Test
     public void test_8() {
-        Lottos lottos = new Lottos(List.of(new Lotto(1, 2, 3, 7, 8, 9)));
-        LottoResult result = lottos.match(new Lotto(1, 2, 3, 4, 5, 6));
+        Lottos lottos = new Lottos(List.of(new Lotto(1, 2, 3, 4, 5, 7)));
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), new LottoNumber(7));
 
-        assertThat(result.countOf(Rank.FIFTH)).isEqualTo(1);
-        assertThat(result.profitRate()).isEqualTo(5.0);
+        LottoResult result = lottos.match(winningLotto);
+
+        assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
     }
 }
