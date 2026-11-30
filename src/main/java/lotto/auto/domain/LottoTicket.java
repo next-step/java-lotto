@@ -33,7 +33,7 @@ public class LottoTicket {
         return lottos;
     }
 
-    public LottoStatistics match(Lotto winningLotto) {
+    public LottoStatistics match(LottoDrawResult lottoDrawResult) {
         Map<LottoRank, Integer> matchCountMap = new EnumMap<>(LottoRank.class);
 
         for (LottoRank rank : LottoRank.values()) {
@@ -41,7 +41,7 @@ public class LottoTicket {
         }
 
         for (Lotto lotto : lottos) {
-            LottoRank rank = lotto.rank(winningLotto);
+            LottoRank rank = lotto.rank(lottoDrawResult);
             matchCountMap.merge(rank, 1, Integer::sum);
         }
 

@@ -34,16 +34,17 @@ public class LottoTicketTest {
                 new Lotto(10, 2, 20, 4, 30, 6)
             )
         );
-        Lotto winningLotto = new Lotto(1, 2, 3, 4, 5, 6);
+        LottoDrawResult drawResult = new LottoDrawResult(List.of(1, 2, 3, 4, 5, 6), 7);
 
-        LottoStatistics sut = lottoTicket.match(winningLotto);
+        LottoStatistics sut = lottoTicket.match(drawResult);
 
         assertThat(sut.getStatistics()).isEqualTo(Map.of(
+            LottoRank.FIFTH, 2,
             LottoRank.FOURTH, 2,
-            LottoRank.THIRD, 2,
-            LottoRank.SECOND, 2,
+            LottoRank.THIRD, 1,
+            LottoRank.SECOND, 1,
             LottoRank.FIRST, 1,
-            LottoRank.NONE, 3
+            LottoRank.MISS, 3
         ));
     }
 }

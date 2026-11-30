@@ -35,13 +35,20 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public LottoRank rank(Lotto winningLotto) {
-        return LottoRank.fromMatchCount(countMatchingNumbers(winningLotto));
+    public LottoRank rank(LottoDrawResult lottoDrawResult) {
+        return LottoRank.valueOf(
+            countMatchingNumbers(lottoDrawResult.getWinningLotto()),
+            isContain(lottoDrawResult.getBonusNumber())
+        );
+    }
+
+    public boolean isContain(LottoNumber number) {
+        return numbers.contains(number);
     }
 
     private int countMatchingNumbers(Lotto lotto) {
         return (int) numbers.stream()
-            .filter(lotto.numbers::contains)
+            .filter(lotto::isContain)
             .count();
     }
 

@@ -1,7 +1,8 @@
 package lotto.auto;
 
+import java.util.List;
 import java.util.Scanner;
-import lotto.auto.domain.Lotto;
+import lotto.auto.domain.LottoDrawResult;
 import lotto.auto.domain.LottoStatistics;
 import lotto.auto.domain.LottoTicket;
 import lotto.auto.view.InputView;
@@ -15,9 +16,10 @@ public class LottoApplication {
             LottoTicket lottoTicket = new LottoTicket(purchaseAmount);
             ResultView.printLottoTicket(lottoTicket);
 
-            int[] winningNumbers = InputView.readWinningNumbers(scanner);
-            Lotto winningLotto = new Lotto(winningNumbers);
-            LottoStatistics statistics = lottoTicket.match(winningLotto);
+            List<Integer> winningNumbers = InputView.readWinningNumbers(scanner);
+            int bonusNumber = InputView.readBonusNumber(scanner);
+            LottoDrawResult drawResult = new LottoDrawResult(winningNumbers, bonusNumber);
+            LottoStatistics statistics = lottoTicket.match(drawResult);
             ResultView.printWinningStatistics(statistics);
         }
     }
