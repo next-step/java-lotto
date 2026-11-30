@@ -41,11 +41,6 @@ public class Lotto {
                 .count();
     }
 
-    public Rank rank(Lotto other) {
-        //TODO Rank 위치 리팩토링
-        return Rank.from(matchCount(other), false);
-    }
-
     public boolean contains(LottoNumber number) {
         return numbers.contains(number);
     }

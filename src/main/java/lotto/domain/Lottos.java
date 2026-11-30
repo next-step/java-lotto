@@ -49,16 +49,6 @@ public class Lottos {
         return new LottoResult(calculateRanks(winningLotto));
     }
 
-    public LottoResult match(Lotto winningLotto) {
-        return new LottoResult(calculateRanks(winningLotto));
-    }
-
-    private List<Rank> calculateRanks(Lotto winningLotto) {
-        return lottos.stream()
-                .map(winningLotto::rank)
-                .toList();
-    }
-
     private List<Rank> calculateRanks(WinningLotto winningLotto) {
         return lottos.stream()
                 .map(winningLotto::rank)
