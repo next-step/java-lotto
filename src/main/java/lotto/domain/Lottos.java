@@ -10,6 +10,10 @@ public class Lottos {
     private final List<Lotto> lottos;
 
     public Lottos(int purchaseAmount) {
+        this(new PurchaseAmount(purchaseAmount));
+    }
+
+    public Lottos(PurchaseAmount purchaseAmount) {
         this(createLottos(purchaseAmount));
     }
 
@@ -18,17 +22,10 @@ public class Lottos {
         this.lottos = List.copyOf(lottos);
     }
 
-    private static List<Lotto> createLottos(int purchaseAmount) {
-        validatePurchaseAmount(purchaseAmount);
+    private static List<Lotto> createLottos(PurchaseAmount purchaseAmount) {
         return Stream.generate(() -> new Lotto(GENERATOR.generate()))
-                .limit(purchaseAmount / Lotto.PRICE)
+                .limit(purchaseAmount.lottoCount())
                 .toList();
-    }
-
-    private static void validatePurchaseAmount(int purchaseAmount) {
-        if (purchaseAmount <= 0 || purchaseAmount % Lotto.PRICE != 0) {
-            throw new RuntimeException("구입 금액 단위 오류");
-        }
     }
 
     private static void validateNotEmpty(List<Lotto> lottos) {
@@ -41,15 +38,11 @@ public class Lottos {
         return lottos.size();
     }
 
-    public int purchaseAmount() {
-        return count() * Lotto.PRICE;
+    public LottoResult match(WinningLotto winningLotto) {
+        return new LottoResult(calculateRanks(winningLotto));
     }
 
-    public LottoResult match(Lotto winningLotto) {
-        return new LottoResult(calculatePrizes(winningLotto));
-    }
-
-    private List<Prize> calculatePrizes(Lotto winningLotto) {
+    private List<Rank> calculateRanks(WinningLotto winningLotto) {
         return lottos.stream()
                 .map(winningLotto::rank)
                 .toList();

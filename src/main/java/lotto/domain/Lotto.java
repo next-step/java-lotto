@@ -12,20 +12,15 @@ public class Lotto {
     private final List<LottoNumber> numbers;
 
     public Lotto(int... numbers) {
-        this(Arrays.stream(numbers).boxed().toList());
+        this(Arrays.stream(numbers)
+                .mapToObj(LottoNumber::new)
+                .toList());
     }
 
-    public Lotto(List<Integer> numbers) {
-        this.numbers = toLottoNumbers(numbers);
-    }
-
-    private static List<LottoNumber> toLottoNumbers(List<Integer> numbers) {
-        List<LottoNumber> lottoNumbers = numbers.stream()
-                .map(LottoNumber::new)
-                .toList();
-        validateNumbersCount(lottoNumbers);
-        validateNoDuplicates(lottoNumbers);
-        return lottoNumbers;
+    public Lotto(List<LottoNumber> numbers) {
+        validateNumbersCount(numbers);
+        validateNoDuplicates(numbers);
+        this.numbers = List.copyOf(numbers);
     }
 
     private static void validateNumbersCount(List<LottoNumber> numbers) {
@@ -46,8 +41,8 @@ public class Lotto {
                 .count();
     }
 
-    public Prize rank(Lotto other) {
-        return Prize.from(matchCount(other));
+    public boolean contains(LottoNumber number) {
+        return numbers.contains(number);
     }
 
     public List<LottoNumber> getNumbers() {

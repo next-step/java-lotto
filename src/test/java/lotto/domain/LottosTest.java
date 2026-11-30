@@ -6,7 +6,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -60,28 +59,21 @@ public class LottosTest {
         assertThat(lottos.count()).isEqualTo(2);
     }
 
-    @DisplayName("구입 금액은 로또 장수 x 1000 원이다. (14장 → 14000원)")
-    @Test
-    public void test_6() {
-        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
-        Lottos lottos = new Lottos(Collections.nCopies(14, lotto));
-        assertThat(lottos.purchaseAmount()).isEqualTo(14000);
-    }
-
     @DisplayName("로또 목록이 비어 있으면 예외 ([] → 실패)")
     @Test
-    public void test_7() {
+    public void test_6() {
         assertThatThrownBy(() -> new Lottos(List.of()))
                 .isInstanceOf(RuntimeException.class);
     }
 
-    @DisplayName("당첨 로또와 맞춰 본 결과를 만든다. ([1,2,3,7,8,9] vs [1~6] → 3개 일치 1장, 수익률 5.0)")
+    @DisplayName("당첨 로또(보너스 볼 포함)와 맞춰 본 결과를 만든다. ([1,2,3,4,5,7] vs [1~6] + 7 → 2등 1장)")
     @Test
-    public void test_8() {
-        Lottos lottos = new Lottos(List.of(new Lotto(1, 2, 3, 7, 8, 9)));
-        LottoResult result = lottos.match(new Lotto(1, 2, 3, 4, 5, 6));
+    public void test_7() {
+        Lottos lottos = new Lottos(List.of(new Lotto(1, 2, 3, 4, 5, 7)));
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), 7);
 
-        assertThat(result.countOf(Prize.THREE)).isEqualTo(1);
-        assertThat(result.profitRate()).isEqualTo(5.0);
+        LottoResult result = lottos.match(winningLotto);
+
+        assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
     }
 }

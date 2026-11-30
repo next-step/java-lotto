@@ -12,27 +12,27 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class LottoResultTest {
 
-    @DisplayName("일치 개수별 로또 장수를 알 수 있다. (3개 일치 1장 → 1, 4개 일치 없음 → 0)")
+    @DisplayName("등수별 로또 장수를 알 수 있다. (5등 1장 → 1, 4등 없음 → 0)")
     @Test
     public void test_1() {
-        LottoResult result = new LottoResult(List.of(Prize.THREE));
+        LottoResult result = new LottoResult(List.of(Rank.FIFTH));
 
-        assertThat(result.countOf(Prize.THREE)).isEqualTo(1);
-        assertThat(result.countOf(Prize.FOUR)).isEqualTo(0);
+        assertThat(result.countOf(Rank.FIFTH)).isEqualTo(1);
+        assertThat(result.countOf(Rank.FOURTH)).isEqualTo(0);
     }
 
-    @DisplayName("총 상금을 알 수 있다. (3개 일치 1장 → 5000원)")
+    @DisplayName("총 상금을 알 수 있다. (5등 1장 → 5000원)")
     @Test
     public void test_2() {
-        LottoResult result = new LottoResult(List.of(Prize.THREE));
+        LottoResult result = new LottoResult(List.of(Rank.FIFTH));
 
         assertThat(result.totalPrize()).isEqualTo(5_000L);
     }
 
-    @DisplayName("총 상금은 long으로 계산한다. (6개 일치 2장 → 4000000000원)")
+    @DisplayName("총 상금은 long으로 계산한다. (1등 2장 → 4000000000원)")
     @Test
     public void test_3() {
-        LottoResult result = new LottoResult(List.of(Prize.SIX, Prize.SIX));
+        LottoResult result = new LottoResult(List.of(Rank.FIRST, Rank.FIRST));
 
         assertThat(result.totalPrize()).isEqualTo(4_000_000_000L);
     }
@@ -40,9 +40,9 @@ public class LottoResultTest {
     @DisplayName("수익률은 총 상금 / (구입 장수 × 1000) (5000 / 14000 → 0.35, 버림)")
     @Test
     public void test_4() {
-        List<Prize> prizes = new ArrayList<>(Collections.nCopies(13, Prize.NONE));
-        prizes.add(Prize.THREE);
-        LottoResult result = new LottoResult(prizes);
+        List<Rank> ranks = new ArrayList<>(Collections.nCopies(13, Rank.MISS));
+        ranks.add(Rank.FIFTH);
+        LottoResult result = new LottoResult(ranks);
 
         assertThat(result.profitRate()).isEqualTo(0.35);
     }
@@ -50,7 +50,7 @@ public class LottoResultTest {
     @DisplayName("당첨이 없을 때 수익률 (0원 → 0.0)")
     @Test
     public void test_5() {
-        LottoResult result = new LottoResult(List.of(Prize.NONE));
+        LottoResult result = new LottoResult(List.of(Rank.MISS));
 
         assertThat(result.profitRate()).isEqualTo(0.0);
     }
@@ -60,5 +60,14 @@ public class LottoResultTest {
     public void test_6() {
         assertThatThrownBy(() -> new LottoResult(List.of()))
                 .isInstanceOf(RuntimeException.class);
+    }
+
+    @DisplayName("2등도 총 상금에 포함된다. (2등 1장 → 30000000원)")
+    @Test
+    public void test_7() {
+        LottoResult result = new LottoResult(List.of(Rank.SECOND));
+
+        assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
+        assertThat(result.totalPrize()).isEqualTo(30_000_000L);
     }
 }

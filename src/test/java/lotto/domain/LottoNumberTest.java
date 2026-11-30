@@ -40,4 +40,10 @@ public class LottoNumberTest {
     public void test_4() {
         assertThat(new LottoNumber(7)).hasToString("7");
     }
+
+    @DisplayName("번호끼리 크기를 비교할 수 있다. (3 < 4)")
+    @Test
+    public void test_5() {
+        assertThat(new LottoNumber(3)).isLessThan(new LottoNumber(4));
+    }
 }

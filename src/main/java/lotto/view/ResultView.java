@@ -2,7 +2,7 @@ package lotto.view;
 
 import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
-import lotto.domain.Prize;
+import lotto.domain.Rank;
 
 import java.util.Arrays;
 
@@ -19,14 +19,18 @@ public class ResultView {
         System.out.println();
         System.out.println("당첨 통계");
         System.out.println("---------");
-        Arrays.stream(Prize.values())
-                .filter(prize -> prize != Prize.NONE)
-                .forEach(prize -> viewPrize(prize, result.countOf(prize)));
+        Arrays.stream(Rank.values())
+                .filter(rank -> rank != Rank.MISS)
+                .forEach(rank -> viewRank(rank, result.countOf(rank)));
         viewProfitRate(result.profitRate());
     }
 
-    private static void viewPrize(Prize prize, int count) {
-        System.out.println(prize.getMatchCount() + "개 일치 (" + prize.getMoney() + "원)- " + count + "개");
+    private static void viewRank(Rank rank, int count) {
+        if (rank == Rank.SECOND) {
+            System.out.println(rank.getMatchCount() + "개 일치, 보너스 볼 일치(" + rank.getMoney() + "원) - " + count + "개");
+            return;
+        }
+        System.out.println(rank.getMatchCount() + "개 일치 (" + rank.getMoney() + "원)- " + count + "개");
     }
 
     private static void viewProfitRate(double profitRate) {

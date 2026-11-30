@@ -49,12 +49,12 @@ public class LottoTest {
         assertThat(myLotto.matchCount(winningLotto)).isEqualTo(3);
     }
 
-    @DisplayName("당첨 로또가 내 로또의 등수를 알려준다. ([1,2,3,4,5,6] vs [1,2,3,7,8,9] → 3개 일치)")
+    @DisplayName("로또 번호를 포함하는지 알 수 있다. ([1~6], 3 → true / 7 → false)")
     @Test
     public void test_6() {
-        Lotto winningLotto = new Lotto(1, 2, 3, 4, 5, 6);
-        Lotto myLotto = new Lotto(1, 2, 3, 7, 8, 9);
+        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(winningLotto.rank(myLotto)).isEqualTo(Prize.THREE);
+        assertThat(lotto.contains(new LottoNumber(3))).isTrue();
+        assertThat(lotto.contains(new LottoNumber(7))).isFalse();
     }
 }
