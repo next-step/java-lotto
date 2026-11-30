@@ -10,6 +10,10 @@ import lotto.auto.domain.LottoTicket;
 
 public final class ResultView {
 
+    private static final List<LottoRank> DISPLAY_RANKS = List.of(
+        LottoRank.FIFTH, LottoRank.FOURTH, LottoRank.THIRD, LottoRank.SECOND, LottoRank.FIRST
+    );
+
     private ResultView() {
     }
 
@@ -26,12 +30,12 @@ public final class ResultView {
         System.out.println("당첨 통계");
         System.out.println("---------");
 
-        for (LottoRank rank : LottoRank.values()) {
-            if (rank == LottoRank.NONE) {
-                continue;
-            }
+        for (LottoRank rank : DISPLAY_RANKS) {
             int count = statistics.getStatistics().getOrDefault(rank, 0);
-            System.out.printf("%d개 일치 (%d원)- %d개%n", rank.getMatchCount(), rank.getWinningPrice(), count);
+            String format = rank == LottoRank.SECOND
+                ? "%d개 일치, 보너스 볼 일치(%d원) - %d개%n"
+                : "%d개 일치 (%d원)- %d개%n";
+            System.out.printf(format, rank.getMatchCount(), rank.getWinningPrice(), count);
         }
 
         double returnRate = statistics.returnRate();
