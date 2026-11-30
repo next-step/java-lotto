@@ -20,7 +20,7 @@ public class ResultView {
         System.out.println("당첨 통계");
         System.out.println("---------");
         Arrays.stream(Rank.values())
-                .filter(rank -> rank != Rank.NONE)
+                .filter(rank -> rank != Rank.MISS)
                 .forEach(rank -> viewRank(rank, result.countOf(rank)));
         viewProfitRate(result.profitRate());
     }

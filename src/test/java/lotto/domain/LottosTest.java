@@ -81,7 +81,7 @@ public class LottosTest {
         Lottos lottos = new Lottos(List.of(new Lotto(1, 2, 3, 7, 8, 9)));
         LottoResult result = lottos.match(new Lotto(1, 2, 3, 4, 5, 6));
 
-        assertThat(result.countOf(Rank.THREE)).isEqualTo(1);
+        assertThat(result.countOf(Rank.FIFTH)).isEqualTo(1);
         assertThat(result.profitRate()).isEqualTo(5.0);
     }
 }

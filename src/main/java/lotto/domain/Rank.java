@@ -3,11 +3,12 @@ package lotto.domain;
 import java.util.Arrays;
 
 public enum Rank {
-    NONE(0, 0),
-    THREE(3, 5_000),
-    FOUR(4, 50_000),
-    FIVE(5, 1_500_000),
-    SIX(6, 2_000_000_000);
+    MISS(0, 0),
+    FIFTH(3, 5_000),
+    FOURTH(4, 50_000),
+    THIRD(5, 1_500_000),
+    SECOND(5, 30_000_000),
+    FIRST(6, 2_000_000_000);
 
     private final int matchCount;
     private final int money;
@@ -17,11 +18,19 @@ public enum Rank {
         this.money = money;
     }
 
-    public static Rank from(int matchCount) {
+    public static Rank from(int matchCount, boolean matchBonus) {
+        if (isSecond(matchCount, matchBonus)) {
+            return SECOND;
+        }
         return Arrays.stream(values())
+                .filter(rank -> rank != SECOND)
                 .filter(rank -> rank.matchCount == matchCount)
                 .findFirst()
-                .orElse(NONE);
+                .orElse(MISS);
+    }
+
+    private static boolean isSecond(int matchCount, boolean matchBonus) {
+        return matchBonus && matchCount == SECOND.matchCount;
     }
 
     public int getMatchCount() {

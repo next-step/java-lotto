@@ -42,7 +42,8 @@ public class Lotto {
     }
 
     public Rank rank(Lotto other) {
-        return Rank.from(matchCount(other));
+        //TODO Rank 위치 리팩토링
+        return Rank.from(matchCount(other), false);
     }
 
     public List<LottoNumber> getNumbers() {
