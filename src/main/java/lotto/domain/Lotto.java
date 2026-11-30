@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
@@ -44,6 +45,10 @@ public class Lotto {
     public Rank rank(Lotto other) {
         //TODO Rank 위치 리팩토링
         return Rank.from(matchCount(other), false);
+    }
+
+    public boolean contains(LottoNumber number) {
+        return numbers.contains(number);
     }
 
     public List<LottoNumber> getNumbers() {

@@ -57,4 +57,13 @@ public class LottoTest {
 
         assertThat(winningLotto.rank(myLotto)).isEqualTo(Rank.FIFTH);
     }
+
+    @DisplayName("로또 번호를 포함하는지 알 수 있다. ([1~6], 3 → true / 7 → false)")
+    @Test
+    public void test_7() {
+        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
+
+        assertThat(lotto.contains(new LottoNumber(3))).isTrue();
+        assertThat(lotto.contains(new LottoNumber(7))).isFalse();
+    }
 }
