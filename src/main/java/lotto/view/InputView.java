@@ -22,6 +22,11 @@ public class InputView {
                 .toArray();
     }
 
+    public static int readBonusNumber() {
+        System.out.println("보너스 볼을 입력해 주세요.");
+        return toNumber(SCANNER.nextLine());
+    }
+
     private static int toNumber(String input) {
         try {
             return Integer.parseInt(input.trim());
