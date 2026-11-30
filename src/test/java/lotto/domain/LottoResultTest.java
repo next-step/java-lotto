@@ -12,8 +12,7 @@ class LottoResultTest {
     @DisplayName("상금별로 몇 장이 당첨됐는지 센다")
     @Test
     void countOf() {
-        LottoResult result = new LottoResult(
-                Map.of(Prize.FOURTH, 2, Prize.THIRD, 1, Prize.NONE, 1), new Money(4000));
+        LottoResult result = new LottoResult(Map.of(Prize.FOURTH, 2, Prize.THIRD, 1, Prize.NONE, 1), new Money(4000));
 
         assertThat(result.countOf(Prize.FOURTH)).isEqualTo(2);
         assertThat(result.countOf(Prize.THIRD)).isEqualTo(1);
@@ -34,8 +33,7 @@ class LottoResultTest {
     @DisplayName("당첨 금액의 합을 구한다")
     @Test
     void totalPrize() {
-        LottoResult result = new LottoResult(
-                Map.of(Prize.FOURTH, 1, Prize.THIRD, 1), new Money(3000));
+        LottoResult result = new LottoResult(Map.of(Prize.FOURTH, 1, Prize.THIRD, 1), new Money(3000));
 
         assertThat(result.totalPrize()).isEqualTo(new Money(55_000));
     }

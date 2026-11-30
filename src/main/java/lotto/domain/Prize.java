@@ -28,7 +28,7 @@ public enum Prize {
         return money;
     }
 
-    public static Prize fromCount(int count, boolean matchBonus) {
+    public static Prize of(int count, boolean matchBonus) {
         return Arrays.stream(values())
                 .filter(prize -> prize.count == count)
                 .filter(prize -> !prize.bonusBall || matchBonus)

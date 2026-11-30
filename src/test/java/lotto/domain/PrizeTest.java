@@ -19,7 +19,7 @@ class PrizeTest {
             "3:true:5000",
             "3:false:5000"}, delimiter = ':')
     void fromCount(int count, boolean matchBonus, int money) {
-        Prize prize = Prize.fromCount(count, matchBonus);
+        Prize prize = Prize.of(count, matchBonus);
         assertThat(prize.getMoney()).isEqualTo(new Money(money));
     }
 
@@ -27,7 +27,7 @@ class PrizeTest {
     @ParameterizedTest(name = "{0}개 일치, 보너스 {1}")
     @CsvSource(value = {"0:false", "1:false", "2:false", "0:true", "1:true", "2:true"}, delimiter = ':')
     void noPrize(int count, boolean matchBonus) {
-        Prize prize = Prize.fromCount(count, matchBonus);
+        Prize prize = Prize.of(count, matchBonus);
         assertThat(prize).isEqualTo(Prize.NONE);
     }
 }

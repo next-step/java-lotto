@@ -10,10 +10,8 @@ public class LottoGame {
         Money money = new Money(InputView.readPurchaseAmount());
         LottoMachine machine = new LottoMachine(money);
         ResultView.printLottos(machine.getLottos());
-
-        Lotto winningLotto = InputView.readWinningLotto();
-        LottoNumber bonusBallNumber = InputView.readBonusBallNumber();
-        LottoResult result = machine.resultOf(winningLotto, bonusBallNumber);
+        WinningLotto winningLotto = new WinningLotto(InputView.readWinningLotto(), InputView.readBonusBallNumber());
+        LottoResult result = machine.resultOf(winningLotto);
 
         ResultView.printStatistics(result);
     }
