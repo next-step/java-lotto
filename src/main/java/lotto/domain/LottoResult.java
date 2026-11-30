@@ -19,7 +19,7 @@ public class LottoResult {
 
     public int countOf(Rank rank) {
         return (int) ranks.stream()
-                .filter(p -> p == rank)
+                .filter(rank::equals)
                 .count();
     }
 
