@@ -79,7 +79,7 @@ public class LottosTest {
     @Test
     public void test_8() {
         Lottos lottos = new Lottos(List.of(new Lotto(1, 2, 3, 4, 5, 7)));
-        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), new LottoNumber(7));
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), 7);
 
         LottoResult result = lottos.match(winningLotto);
 

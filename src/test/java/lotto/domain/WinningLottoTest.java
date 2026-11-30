@@ -33,7 +33,7 @@ public class WinningLottoTest {
     @DisplayName("내 로또의 등수를 알려준다. ([1~6] + 7 기준: [1,2,3,4,5,7] → 2등 / [1,2,3,4,5,8] → 3등 / [1~6] → 1등)")
     @Test
     public void test_3() {
-        WinningLotto winningLotto = new WinningLotto(WINNING_NUMBERS, new LottoNumber(7));
+        WinningLotto winningLotto = new WinningLotto(WINNING_NUMBERS, 7);
 
         assertThat(winningLotto.rank(new Lotto(1, 2, 3, 4, 5, 7))).isEqualTo(Rank.SECOND);
         assertThat(winningLotto.rank(new Lotto(1, 2, 3, 4, 5, 8))).isEqualTo(Rank.THIRD);
