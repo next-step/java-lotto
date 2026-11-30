@@ -41,8 +41,8 @@ public class Lotto {
                 .count();
     }
 
-    public Prize rank(Lotto other) {
-        return Prize.from(matchCount(other));
+    public Rank rank(Lotto other) {
+        return Rank.from(matchCount(other));
     }
 
     public List<LottoNumber> getNumbers() {

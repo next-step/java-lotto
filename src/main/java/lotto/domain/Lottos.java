@@ -46,10 +46,10 @@ public class Lottos {
     }
 
     public LottoResult match(Lotto winningLotto) {
-        return new LottoResult(calculatePrizes(winningLotto));
+        return new LottoResult(calculateRanks(winningLotto));
     }
 
-    private List<Prize> calculatePrizes(Lotto winningLotto) {
+    private List<Rank> calculateRanks(Lotto winningLotto) {
         return lottos.stream()
                 .map(winningLotto::rank)
                 .toList();

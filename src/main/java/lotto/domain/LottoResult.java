@@ -4,28 +4,28 @@ import java.util.List;
 
 public class LottoResult {
 
-    private final List<Prize> prizes;
+    private final List<Rank> ranks;
 
-    public LottoResult(List<Prize> prizes) {
-        validateNotEmpty(prizes);
-        this.prizes = List.copyOf(prizes);
+    public LottoResult(List<Rank> ranks) {
+        validateNotEmpty(ranks);
+        this.ranks = List.copyOf(ranks);
     }
 
-    private static void validateNotEmpty(List<Prize> prizes) {
-        if (prizes.isEmpty()) {
+    private static void validateNotEmpty(List<Rank> ranks) {
+        if (ranks.isEmpty()) {
             throw new RuntimeException("등수 목록이 비어 있습니다.");
         }
     }
 
-    public int countOf(Prize prize) {
-        return (int) prizes.stream()
-                .filter(p -> p == prize)
+    public int countOf(Rank rank) {
+        return (int) ranks.stream()
+                .filter(p -> p == rank)
                 .count();
     }
 
     public long totalPrize() {
-        return prizes.stream()
-                .mapToLong(Prize::getMoney)
+        return ranks.stream()
+                .mapToLong(Rank::getMoney)
                 .sum();
     }
 
@@ -35,6 +35,6 @@ public class LottoResult {
     }
 
     private int purchaseAmount() {
-        return prizes.size() * Lotto.PRICE;
+        return ranks.size() * Lotto.PRICE;
     }
 }

@@ -2,7 +2,7 @@ package lotto.domain;
 
 import java.util.Arrays;
 
-public enum Prize {
+public enum Rank {
     NONE(0, 0),
     THREE(3, 5_000),
     FOUR(4, 50_000),
@@ -12,14 +12,14 @@ public enum Prize {
     private final int matchCount;
     private final int money;
 
-    Prize(int matchCount, int money) {
+    Rank(int matchCount, int money) {
         this.matchCount = matchCount;
         this.money = money;
     }
 
-    public static Prize from(int matchCount) {
+    public static Rank from(int matchCount) {
         return Arrays.stream(values())
-                .filter(prize -> prize.matchCount == matchCount)
+                .filter(rank -> rank.matchCount == matchCount)
                 .findFirst()
                 .orElse(NONE);
     }
