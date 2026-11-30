@@ -79,3 +79,51 @@
 - [x] 당첨 통계를 5등 → 1등 순서로 출력한다. 0장인 등수도 출력한다. ("4개 일치 (50000원)- 0개") (UI, 단위 테스트 제외)
 - [x] 2등은 보너스 볼 일치를 함께 출력한다. ("5개 일치, 보너스 볼 일치(30000000원) - 0개") (UI, 단위 테스트 제외)
 - [x] 총 수익률을 출력한다. ("총 수익률은 0.35입니다.") (UI, 단위 테스트 제외)
+
+## 객체 관계
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Lottos {
+        -List~Lotto~ lottos
+        +match(WinningLotto) LottoResult
+    }
+    class Lotto {
+        -List~LottoNumber~ numbers
+        +matchCount(Lotto) int
+        +contains(LottoNumber) boolean
+    }
+    class LottoNumber {
+        -int number
+    }
+    class WinningLotto {
+        -Lotto winningNumbers
+        -LottoNumber bonusNumber
+        +rank(Lotto) Rank
+    }
+    class Rank {
+        <<enumeration>>
+        MISS, FIFTH, FOURTH, THIRD, SECOND, FIRST
+        +from(int, boolean) Rank
+    }
+    class LottoResult {
+        -List~Rank~ ranks
+        +countOf(Rank) int
+        +profitRate() double
+    }
+    class LottoNumberGenerator {
+        +generate() List~LottoNumber~
+    }
+
+    Lottos "1" *-- "1..*" Lotto
+    Lotto "1" *-- "6" LottoNumber
+    WinningLotto --> Lotto : 당첨 번호
+    WinningLotto --> LottoNumber : 보너스 볼
+    WinningLotto ..> Rank : 판정
+    Lottos ..> WinningLotto : 맞춰 봄
+    Lottos ..> LottoResult : 생성
+    LottoResult --> Rank : 집계
+    Lottos ..> LottoNumberGenerator : 자동 생성
+```
