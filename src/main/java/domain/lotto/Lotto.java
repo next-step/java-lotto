@@ -68,7 +68,7 @@ public class Lotto {
 		return 0;
 	}
 
-	private boolean contains(LottoNumber number) {
+	public boolean contains(LottoNumber number) {
 		return lottoNumbers.contains(number);
 	}
 
