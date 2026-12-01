@@ -58,6 +58,6 @@ public class LottoTest {
 		Lotto winningLotto = new Lotto("1, 2, 3, 4, 5, 6");
 		Lotto lotto = new Lotto(1, 2, 3, 7, 8, 9);
 
-		assertThat(winningLotto.rank(lotto)).isEqualTo(Rank.FOURTH);
+		assertThat(winningLotto.rank(lotto)).isEqualTo(Rank.FIFTH);
 	}
 }

@@ -30,7 +30,7 @@ public class ResultView {
 		System.out.println();
 		System.out.println("당첨 통계");
 		System.out.println("---------");
-		for (Rank rank : List.of(Rank.FOURTH, Rank.THIRD, Rank.SECOND, Rank.FIRST)) {
+		for (Rank rank : List.of(Rank.FIFTH, Rank.FOURTH, Rank.THIRD, Rank.FIRST)) {
 			System.out.println(rank.getMatchCount() + "개 일치 (" + rank.getPrize() + "원)- "
 				+ result.countOf(rank) + "개");
 		}
