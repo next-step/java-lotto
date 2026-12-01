@@ -21,4 +21,12 @@ public class RankTest {
 		assertThat(rank).isEqualTo(Rank.FIFTH);
 		assertThat(rank.getPrize()).isEqualTo(5_000);
 	}
+
+	@Test
+	void 다섯개_일치하고_보너스가_일치하면_2등이다() {
+		Rank rank = Rank.valueOf(5, true);
+
+		assertThat(rank).isEqualTo(Rank.SECOND);
+		assertThat(rank.getPrize()).isEqualTo(30_000_000);
+	}
 }

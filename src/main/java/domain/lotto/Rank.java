@@ -19,6 +19,7 @@ public enum Rank {
 		for (Rank rank : values()) {
 			RANKS.put(rank.matchCount, rank);
 		}
+		RANKS.put(THIRD.matchCount, THIRD);
 	}
 
 	Rank(int matchCount, int prize) {
@@ -35,6 +36,9 @@ public enum Rank {
 	}
 
 	public static Rank valueOf(int matchCount, boolean matchBonus) {
+		if (matchCount == SECOND.matchCount && matchBonus) {
+			return SECOND;
+		}
 		return from(matchCount);
 	}
 
