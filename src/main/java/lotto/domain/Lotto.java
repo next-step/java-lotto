@@ -13,7 +13,7 @@ public class Lotto {
 
     public Lotto(int... numbers) {
         this(Arrays.stream(numbers)
-                .mapToObj(LottoNumber::new)
+                .mapToObj(LottoNumber::valueOf)
                 .toList());
     }
 

@@ -17,7 +17,7 @@ public class LottoNumberGenerator {
     private List<LottoNumber> createCandidates() {
         List<LottoNumber> candidates = new ArrayList<>();
         for (int number = LottoNumber.MIN_NUMBER; number <= LottoNumber.MAX_NUMBER; number++) {
-            candidates.add(new LottoNumber(number));
+            candidates.add(LottoNumber.valueOf(number));
         }
         return candidates;
     }

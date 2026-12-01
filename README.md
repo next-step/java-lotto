@@ -102,6 +102,7 @@ classDiagram
     }
     class LottoNumber {
         -int number
+        +valueOf(int)$ LottoNumber
     }
     class WinningLotto {
         -Lotto winningNumbers
