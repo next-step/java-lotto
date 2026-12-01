@@ -5,9 +5,10 @@ import java.util.Map;
 
 public enum Rank {
 	FIRST(6, 2_000_000_000),
-	SECOND(5, 1_500_000),
-	THIRD(4, 50_000),
-	FOURTH(3, 5_000),
+	SECOND(5, 30_000_000),
+	THIRD(5, 1_500_000),
+	FOURTH(4, 50_000),
+	FIFTH(3, 5_000),
 	MISS(0, 0);
 
 	private final int matchCount;
@@ -18,6 +19,7 @@ public enum Rank {
 		for (Rank rank : values()) {
 			RANKS.put(rank.matchCount, rank);
 		}
+		RANKS.put(THIRD.matchCount, THIRD);
 	}
 
 	Rank(int matchCount, int prize) {
@@ -29,8 +31,15 @@ public enum Rank {
 		return prize;
 	}
 
-	public static Rank from(int matchCount) {
+	private static Rank from(int matchCount) {
 		return RANKS.getOrDefault(matchCount, MISS);
+	}
+
+	public static Rank valueOf(int matchCount, boolean matchBonus) {
+		if (matchCount == SECOND.matchCount && matchBonus) {
+			return SECOND;
+		}
+		return from(matchCount);
 	}
 
 	public int matchRank(Rank other) {

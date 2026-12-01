@@ -30,11 +30,18 @@ public class ResultView {
 		System.out.println();
 		System.out.println("당첨 통계");
 		System.out.println("---------");
-		for (Rank rank : List.of(Rank.FOURTH, Rank.THIRD, Rank.SECOND, Rank.FIRST)) {
-			System.out.println(rank.getMatchCount() + "개 일치 (" + rank.getPrize() + "원)- "
-				+ result.countOf(rank) + "개");
+		for (Rank rank : List.of(Rank.FIFTH, Rank.FOURTH, Rank.THIRD, Rank.SECOND, Rank.FIRST)) {
+			printRank(rank, result.countOf(rank));
 		}
 		printProfitRate(result.profitRate(money));
+	}
+
+	private static void printRank(Rank rank, int count) {
+		if (rank == Rank.SECOND) {
+			System.out.println(rank.getMatchCount() + "개 일치, 보너스 볼 일치(" + rank.getPrize() + "원) - " + count + "개");
+			return;
+		}
+		System.out.println(rank.getMatchCount() + "개 일치 (" + rank.getPrize() + "원)- " + count + "개");
 	}
 
 	private static void printProfitRate(double profitRate) {

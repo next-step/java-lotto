@@ -15,15 +15,16 @@ public class LottosTest {
 	}
 
 	@Test
-	void 당첨번호로_결과를_만든다() {
+	void 당첨번호와_보너스_볼로_결과를_만든다() {
 		Lottos lottos = new Lottos(List.of(
-			new Lotto(1, 2, 3, 7, 8, 9),
+			new Lotto(1, 2, 3, 4, 5, 7),
 			new Lotto(10, 11, 12, 13, 14, 15)
 		));
-		Lotto winningLotto = new Lotto("1, 2, 3, 4, 5, 6");
+		WinningLotto winningLotto = new WinningLotto(new Lotto("1, 2, 3, 4, 5, 6"), new LottoNumber(7));
 
 		LottoResult result = lottos.result(winningLotto);
 
-		assertThat(result.profitRate(2000)).isEqualTo(2.5);
+		assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
+		assertThat(result.profitRate(2000)).isEqualTo(15000.0);
 	}
 }
