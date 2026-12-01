@@ -12,4 +12,8 @@ public class WinningLotto {
 		this.lotto = lotto;
 		this.bonusNumber = bonusNumber;
 	}
+
+	public Rank rank(Lotto other) {
+		return Rank.valueOf(lotto.countMatch(other), other.contains(bonusNumber));
+	}
 }
