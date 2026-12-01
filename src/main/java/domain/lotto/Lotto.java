@@ -72,8 +72,4 @@ public class Lotto {
 		return lottoNumbers.contains(number);
 	}
 
-	public Rank rank(Lotto lotto) {
-		return Rank.from(countMatch(lotto));
-	}
-
 }

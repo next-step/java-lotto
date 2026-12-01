@@ -31,7 +31,7 @@ public enum Rank {
 		return prize;
 	}
 
-	public static Rank from(int matchCount) {
+	private static Rank from(int matchCount) {
 		return RANKS.getOrDefault(matchCount, MISS);
 	}
 
