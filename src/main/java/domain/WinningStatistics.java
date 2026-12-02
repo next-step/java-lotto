@@ -45,4 +45,8 @@ public class WinningStatistics {
     public double profitRate(int amount) {
         return (double) totalPrize() / amount;
     }
+
+    public double profitRate(PurchaseAmount amount) {
+        return amount.profitRate(totalPrize());
+    }
 }

@@ -18,6 +18,10 @@ public class PurchaseAmount {
     public int ticketCount() {
         return value / Lotto.PRICE;
     }
+
+    public double profitRate(long totalPrize) {
+        return (double) totalPrize / value;
+    }
 }
 
 
