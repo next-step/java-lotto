@@ -28,6 +28,10 @@ public class PurchaseAmount {
         return amount / Lotto.PRICE;
     }
 
+    public int manualCount() {
+        return manualCount;
+    }
+
     public int autoCount() {
         return lottoCount() - manualCount;
     }

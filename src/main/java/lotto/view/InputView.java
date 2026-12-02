@@ -1,6 +1,8 @@
 package lotto.view;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class InputView {
@@ -14,17 +16,37 @@ public class InputView {
         return toNumber(SCANNER.nextLine());
     }
 
+    public static int readManualCount() {
+        System.out.println();
+        System.out.println("수동으로 구매할 로또 수를 입력해 주세요.");
+        return toNumber(SCANNER.nextLine());
+    }
+
+    public static List<int[]> readManualNumbers(int manualCount) {
+        System.out.println();
+        System.out.println("수동으로 구매할 번호를 입력해 주세요.");
+        List<int[]> manualNumbers = new ArrayList<>();
+        for (int count = 0; count < manualCount; count++) {
+            manualNumbers.add(toNumbers(SCANNER.nextLine()));
+        }
+        return manualNumbers;
+    }
+
     public static int[] readWinningNumbers() {
         System.out.println();
         System.out.println("지난 주 당첨 번호를 입력해 주세요.");
-        return Arrays.stream(SCANNER.nextLine().split(NUMBER_SPLIT))
-                .mapToInt(InputView::toNumber)
-                .toArray();
+        return toNumbers(SCANNER.nextLine());
     }
 
     public static int readBonusNumber() {
         System.out.println("보너스 볼을 입력해 주세요.");
         return toNumber(SCANNER.nextLine());
+    }
+
+    private static int[] toNumbers(String input) {
+        return Arrays.stream(input.split(NUMBER_SPLIT))
+                .mapToInt(InputView::toNumber)
+                .toArray();
     }
 
     private static int toNumber(String input) {
