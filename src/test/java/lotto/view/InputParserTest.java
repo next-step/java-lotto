@@ -33,4 +33,16 @@ class InputParserTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> InputParser.parseNumbers(input));
     }
+
+    @Test
+    void 보너스_볼을_숫자로_변환한다() {
+        assertThat(InputParser.parseBonusBall(" 7 ")).isEqualTo(7);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"a", "", "7번"})
+    void 보너스_볼이_숫자가_아니면_예외가_발생한다(String input) {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> InputParser.parseBonusBall(input));
+    }
 }

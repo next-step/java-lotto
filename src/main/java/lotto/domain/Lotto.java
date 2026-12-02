@@ -30,10 +30,6 @@ public class Lotto {
                 .toList();
     }
 
-    public Rank match(Lotto winningLotto) {
-        return Rank.from(countMatches(winningLotto), false);
-    }
-
     public Rank match(Lotto winningLotto, LottoNumber bonusBall) {
         return Rank.from(countMatches(winningLotto), contains(bonusBall));
     }

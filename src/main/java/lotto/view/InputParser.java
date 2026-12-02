@@ -19,6 +19,10 @@ public class InputParser {
                 .toArray();
     }
 
+    public static int parseBonusBall(String input) {
+        return toInt(input);
+    }
+
     private static int toInt(String value) {
         try {
             return Integer.parseInt(value.trim());
