@@ -34,6 +34,10 @@ public class Lotto {
         return Rank.from(countMatches(winningLotto), false);
     }
 
+    public Rank match(Lotto winningLotto, LottoNumber bonusBall) {
+        return Rank.from(countMatches(winningLotto), contains(bonusBall));
+    }
+
     public int countMatches(Lotto other) {
         return (int) numbers.stream()
                 .filter(other::contains)

@@ -75,14 +75,17 @@ class LottoTest {
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
             "1, 2, 3, 4, 5, 6       | FIRST",
-            "1, 2, 3, 4, 10, 11     | FOURTH",
+            "1, 2, 3, 4, 5, 7       | SECOND",
+            "1, 2, 3, 4, 5, 8       | THIRD",
+            "1, 2, 3, 4, 7, 8       | FOURTH",
             "1, 2, 10, 11, 12, 13   | MISS"
     })
-    void 당첨_로또를_입력받아_등수를_반환한다(String userNumbers, Rank expected) {
+    void 당첨_로또와_보너스_볼을_입력받아_등수를_반환한다(String userNumbers, Rank expected) {
         Lotto winningLotto = new Lotto(1, 2, 3, 4, 5, 6);
+        LottoNumber bonusBall = new LottoNumber(7);
         Lotto userLotto = new Lotto(toNumbers(userNumbers));
 
-        assertThat(userLotto.match(winningLotto)).isEqualTo(expected);
+        assertThat(userLotto.match(winningLotto, bonusBall)).isEqualTo(expected);
     }
 
     private int[] toNumbers(String numbers) {
