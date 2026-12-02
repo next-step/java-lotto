@@ -48,9 +48,12 @@
 - [x] 구입 금액이 1000원 미만이면 예외 (500 → 실패, 0 → 실패) (직접 정한 부분)
 - [x] 구입 금액이 1000원 단위가 아니면 예외 (14500 → 실패) (직접 정한 부분)
 - [x] 살 수 있는 로또 장수를 알 수 있다. (14000 → 14장, 1000 → 1장)
-- [x] 수동 장수가 0 미만이면 예외 (14000원에 수동 -1장 → 실패)
-- [x] 수동 장수가 전체 장수보다 많으면 예외 (14000원에 수동 15장 → 실패)
-- [x] 자동 장수를 알 수 있다. (14000원에 수동 3장 → 자동 11장 / 수동 0장 → 14장 / 수동 14장 → 0장)
+
+### LottoCount
+#### PurchaseAmount가 수동 장수까지 맡던 것을 분리 (금액은 PurchaseAmount, 장수는 LottoCount)
+- [x] 수동 장수가 0 미만이면 예외 (14장 중 수동 -1장 → 실패)
+- [x] 수동 장수가 전체 장수보다 많으면 예외 (14장 중 수동 15장 → 실패)
+- [x] 자동 장수를 알 수 있다. (14장 중 수동 3장 → 자동 11장 / 수동 0장 → 14장 / 수동 14장 → 0장)
 
 ### Lottos
 #### 고민요소 : LottoNumberGenerator 를 주입 받는 식으로 미리 바꿔둬야 할지: 현재 요구사항으론 큰 이점이 없어보임
@@ -61,7 +64,7 @@
 - [x] 6개 숫자가 모두 같은 로또도 중복으로 가질 수 있다. ([1~6], [1~6] → 2장) (직접 정한 부분)
 - [x] 로또 목록이 비어 있으면 예외 ([] → 실패) (직접 정한 부분)
 - [x] 당첨 로또(보너스 볼 포함)와 맞춰 본 결과를 만든다. ([1,2,3,4,5,7] vs [1~6] + 7 → 2등 1장)
-- [x] 수동 로또와 자동 로또를 합쳐서 로또를 만든다. (수동 [1~6] 1장 + 5000원 → 5장 생성, 첫 장은 [1~6])
+- [x] 수동 로또와 자동 로또를 합쳐서 로또를 만든다. (5장 중 수동 [1~6] 1장 → 5장 생성, 첫 장은 [1~6])
 
 ### LottoResult
 #### 장마다 등수 판정은 WinningLotto, LottoResult는 등수 집계만 담당
@@ -133,6 +136,12 @@ classDiagram
         -int amount
         +lottoCount() int
     }
+    class LottoCount {
+        -int totalCount
+        -int manualCount
+        +manualCount() int
+        +autoCount() int
+    }
 
     Lottos "1" *-- "1..*" Lotto
     Lotto "1" *-- "6" LottoNumber
@@ -143,5 +152,6 @@ classDiagram
     Lottos ..> LottoResult : 생성
     LottoResult --> Rank : 집계
     Lottos ..> LottoNumberGenerator : 자동 생성
-    Lottos ..> PurchaseAmount : 장수 계산
+    Lottos ..> LottoCount : 자동 장수
+    LottoCount ..> PurchaseAmount : 전체 장수
 ```

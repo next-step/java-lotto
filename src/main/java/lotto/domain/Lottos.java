@@ -15,11 +15,11 @@ public class Lottos {
     }
 
     public Lottos(PurchaseAmount purchaseAmount) {
-        this(List.of(), purchaseAmount);
+        this(List.of(), new LottoCount(purchaseAmount, 0));
     }
 
-    public Lottos(List<Lotto> manualLottos, PurchaseAmount purchaseAmount) {
-        this(combine(manualLottos, createLottos(purchaseAmount.autoCount())));
+    public Lottos(List<Lotto> manualLottos, LottoCount lottoCount) {
+        this(combine(manualLottos, createLottos(lottoCount.autoCount())));
     }
 
     public Lottos(List<Lotto> lottos) {

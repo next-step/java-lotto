@@ -1,6 +1,7 @@
 package lotto;
 
 import lotto.domain.Lotto;
+import lotto.domain.LottoCount;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningLotto;
@@ -13,8 +14,9 @@ public class LottoApplication {
 
     public static void main(String[] args) {
         PurchaseAmount purchaseAmount = readPurchaseAmount();
-        Lottos lottos = readLottos(purchaseAmount);
-        ResultView.viewLottos(purchaseAmount, lottos);
+        LottoCount lottoCount = readLottoCount(purchaseAmount);
+        Lottos lottos = readLottos(lottoCount);
+        ResultView.viewLottos(lottoCount, lottos);
 
         Lotto winningNumbers = readWinningNumbers();
         WinningLotto winningLotto = readWinningLotto(winningNumbers);
@@ -23,24 +25,33 @@ public class LottoApplication {
 
     private static PurchaseAmount readPurchaseAmount() {
         try {
-            return new PurchaseAmount(InputView.readPurchaseAmount(), InputView.readManualCount());
+            return new PurchaseAmount(InputView.readPurchaseAmount());
         } catch (RuntimeException exception) {
             ResultView.viewError(exception.getMessage());
             return readPurchaseAmount();
         }
     }
 
-    private static Lottos readLottos(PurchaseAmount purchaseAmount) {
+    private static LottoCount readLottoCount(PurchaseAmount purchaseAmount) {
         try {
-            return new Lottos(readManualLottos(purchaseAmount), purchaseAmount);
+            return new LottoCount(purchaseAmount, InputView.readManualCount());
         } catch (RuntimeException exception) {
             ResultView.viewError(exception.getMessage());
-            return readLottos(purchaseAmount);
+            return readLottoCount(purchaseAmount);
         }
     }
 
-    private static List<Lotto> readManualLottos(PurchaseAmount purchaseAmount) {
-        return InputView.readManualNumbers(purchaseAmount.manualCount()).stream()
+    private static Lottos readLottos(LottoCount lottoCount) {
+        try {
+            return new Lottos(readManualLottos(lottoCount), lottoCount);
+        } catch (RuntimeException exception) {
+            ResultView.viewError(exception.getMessage());
+            return readLottos(lottoCount);
+        }
+    }
+
+    private static List<Lotto> readManualLottos(LottoCount lottoCount) {
+        return InputView.readManualNumbers(lottoCount.manualCount()).stream()
                 .map(Lotto::new)
                 .toList();
     }

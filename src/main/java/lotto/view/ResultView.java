@@ -1,8 +1,8 @@
 package lotto.view;
 
+import lotto.domain.LottoCount;
 import lotto.domain.LottoResult;
 import lotto.domain.Lottos;
-import lotto.domain.PurchaseAmount;
 import lotto.domain.Rank;
 
 import java.util.Arrays;
@@ -11,9 +11,9 @@ public class ResultView {
 
     private static final double BREAK_EVEN_RATE = 1;
 
-    public static void viewLottos(PurchaseAmount purchaseAmount, Lottos lottos) {
+    public static void viewLottos(LottoCount lottoCount, Lottos lottos) {
         System.out.println();
-        System.out.println("수동으로 " + purchaseAmount.manualCount() + "장, 자동으로 " + purchaseAmount.autoCount() + "개를 구매했습니다.");
+        System.out.println("수동으로 " + lottoCount.manualCount() + "장, 자동으로 " + lottoCount.autoCount() + "개를 구매했습니다.");
         lottos.getLottos().forEach(lotto -> System.out.println(lotto.getNumbers()));
     }
 
