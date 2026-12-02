@@ -24,7 +24,7 @@ public class LottoResultTest {
     public void test_2() {
         LottoResult result = new LottoResult(List.of(Rank.FIFTH));
 
-        assertThat(result.totalPrize()).isEqualTo(5_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(5_000L));
     }
 
     @DisplayName("총 상금은 long으로 계산한다. (1등 2장 → 4000000000원)")
@@ -32,7 +32,7 @@ public class LottoResultTest {
     public void test_3() {
         LottoResult result = new LottoResult(List.of(Rank.FIRST, Rank.FIRST));
 
-        assertThat(result.totalPrize()).isEqualTo(4_000_000_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(4_000_000_000L));
     }
 
     @DisplayName("구입 장수로 구입 금액을 계산해 수익률을 만든다. (5등 1장 → 1000원 기준 5.0)")
@@ -56,6 +56,6 @@ public class LottoResultTest {
         LottoResult result = new LottoResult(List.of(Rank.SECOND));
 
         assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
-        assertThat(result.totalPrize()).isEqualTo(30_000_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(30_000_000L));
     }
 }

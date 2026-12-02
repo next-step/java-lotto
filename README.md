@@ -30,6 +30,13 @@
 - [x] 생성한 숫자에는 중복이 없다.
 - [x] 생성한 숫자는 오름차순이다.
 
+### Money
+#### 금액(상금, 총 상금, 구입 금액)을 int/long 대신 하나의 타입으로 포장
+- [x] 금액은 0 이상이다. (0 → 성공 / -1 → 실패)
+- [x] 금액끼리 더할 수 있다. (5000 + 50000 → 55000)
+- [x] 금액끼리 나눌 수 있다. (5000 / 1000 → 5.0)
+- [x] 같은 금액이면 같은 Money다. (5000 과 5000 → 같음)
+
 ### Rank
 - [x] 당첨 번호 0~2개 일치 꽝 (0, false → 꽝 / 2, false → 꽝 / 2, true → 꽝)
 - [x] 당첨 번호 3개 일치 5등, 5_000원 당첨 (3, false → 5등 / 3, true → 5등)
@@ -71,7 +78,7 @@
 - [x] 등수별 로또 장수를 알 수 있다. (5등 1장 → 1, 4등 없음 → 0)
 - [x] 총 상금을 알 수 있다. (5등 1장 → 5000원)
 - [x] 2등도 총 상금에 포함된다. (2등 1장 → 30000000원)
-- [x] 총 상금은 long으로 계산한다. (1등 2장 → 4000000000원) (직접 정한 부분)
+- [x] 총 상금은 long으로 계산한다. (1등 2장 → 4000000000원) (직접 정한 부분) (Money가 담당)
 - [x] 구입 장수로 구입 금액을 계산해 수익률을 만든다. (5등 1장 → 1000원 기준 5.0)
 - [x] 등수 목록이 비어 있으면 예외 ([] → 실패) (직접 정한 부분)
 
@@ -134,6 +141,11 @@ classDiagram
         +countOf(Rank) int
         +profitRate() ProfitRate
     }
+    class Money {
+        -long value
+        +plus(Money) Money
+        +divide(Money) double
+    }
     class ProfitRate {
         -double rate
         +isLoss() boolean
@@ -161,6 +173,8 @@ classDiagram
     Lottos ..> LottoResult : 생성
     LottoResult --> Rank : 집계
     LottoResult ..> ProfitRate : 생성
+    Rank --> Money : 상금
+    LottoResult ..> Money : 총 상금 합계
     Lottos ..> LottoNumberGenerator : 자동 생성
     Lottos ..> LottoCount : 자동 장수
     LottoCount ..> PurchaseAmount : 전체 장수

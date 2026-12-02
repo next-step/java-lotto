@@ -7,8 +7,8 @@ public class ProfitRate {
 
     private final double rate;
 
-    public ProfitRate(long totalPrize, int purchaseAmount) {
-        this.rate = floorToTwoDecimals((double) totalPrize / purchaseAmount);
+    public ProfitRate(Money totalPrize, Money purchaseAmount) {
+        this.rate = floorToTwoDecimals(totalPrize.divide(purchaseAmount));
     }
 
     private static double floorToTwoDecimals(double rate) {

@@ -11,11 +11,11 @@ public enum Rank {
     FIRST(6, 2_000_000_000);
 
     private final int matchCount;
-    private final int money;
+    private final Money money;
 
-    Rank(int matchCount, int money) {
+    Rank(int matchCount, long money) {
         this.matchCount = matchCount;
-        this.money = money;
+        this.money = new Money(money);
     }
 
     public static Rank from(int matchCount, boolean matchBonus) {
@@ -37,7 +37,7 @@ public enum Rank {
         return matchCount;
     }
 
-    public int getMoney() {
+    public Money getMoney() {
         return money;
     }
 }
