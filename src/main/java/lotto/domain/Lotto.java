@@ -30,14 +30,18 @@ public class Lotto {
                 .toList();
     }
 
-    public Rank match(Lotto winningLotto) {
-        return Rank.from(countMatches(winningLotto));
+    public Rank match(Lotto winningLotto, LottoNumber bonusBall) {
+        return Rank.valueOf(countMatches(winningLotto), contains(bonusBall));
     }
 
     public int countMatches(Lotto other) {
         return (int) numbers.stream()
-                .filter(other.numbers::contains)
+                .filter(other::contains)
                 .count();
+    }
+
+    public boolean contains(LottoNumber number) {
+        return numbers.contains(number);
     }
 
     private void validateSize(List<LottoNumber> numbers) {

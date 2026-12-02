@@ -8,6 +8,7 @@ import lotto.domain.Rank;
 public class OutputFormatter {
 
     private static final String STATISTICS_FORMAT = "%d개 일치 (%d원)- %d개";
+    private static final String BONUS_STATISTICS_FORMAT = "%d개 일치, 보너스 볼 일치(%d원) - %d개";
     private static final String PROFIT_RATE_FORMAT = "총 수익률은 %.2f입니다.";
     private static final String LOSS_NOTICE = "(기준이 1이기 때문에 결과적으로 손해라는 의미임)";
     private static final double BREAK_EVEN_RATE = 1.0;
@@ -25,9 +26,16 @@ public class OutputFormatter {
 
     public static List<String> formatStatistics(LottoResult result) {
         return Rank.winningRanks().stream()
-                .map(rank -> String.format(STATISTICS_FORMAT,
+                .map(rank -> String.format(statisticsFormat(rank),
                         rank.getMatchCount(), rank.getPrize(), result.getCount(rank)))
                 .toList();
+    }
+
+    private static String statisticsFormat(Rank rank) {
+        if (rank == Rank.SECOND) {
+            return BONUS_STATISTICS_FORMAT;
+        }
+        return STATISTICS_FORMAT;
     }
 
     public static String formatProfitRate(double profitRate) {
