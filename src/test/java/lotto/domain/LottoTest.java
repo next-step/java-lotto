@@ -61,6 +61,18 @@ class LottoTest {
     }
 
     @ParameterizedTest
+    @CsvSource({
+            "1,  true",
+            "6,  true",
+            "7,  false"
+    })
+    void 특정_로또_번호를_포함하는지_반환한다(int number, boolean expected) {
+        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
+
+        assertThat(lotto.contains(new LottoNumber(number))).isEqualTo(expected);
+    }
+
+    @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
             "1, 2, 3, 4, 5, 6       | FIRST",
             "1, 2, 3, 4, 10, 11     | THIRD",
