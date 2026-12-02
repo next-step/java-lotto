@@ -154,7 +154,7 @@ classDiagram
         +generate() List~LottoNumber~
     }
     class PurchaseAmount {
-        -int amount
+        -Money amount
         +lottoCount() int
     }
     class LottoCount {
@@ -175,6 +175,7 @@ classDiagram
     LottoResult ..> ProfitRate : 생성
     Rank --> Money : 상금
     LottoResult ..> Money : 총 상금 합계
+    PurchaseAmount --> Money : 구입 금액
     Lottos ..> LottoNumberGenerator : 자동 생성
     Lottos ..> LottoCount : 자동 장수
     LottoCount ..> PurchaseAmount : 전체 장수

@@ -2,11 +2,13 @@ package lotto.domain;
 
 public class PurchaseAmount {
 
-    private final int amount;
+    private static final Money LOTTO_PRICE = new Money(Lotto.PRICE);
+
+    private final Money amount;
 
     public PurchaseAmount(int amount) {
         validateAmount(amount);
-        this.amount = amount;
+        this.amount = new Money(amount);
     }
 
     private static void validateAmount(int amount) {
@@ -16,6 +18,6 @@ public class PurchaseAmount {
     }
 
     public int lottoCount() {
-        return amount / Lotto.PRICE;
+        return (int) amount.divide(LOTTO_PRICE);
     }
 }
