@@ -17,7 +17,7 @@ public class LottoApplication {
         OutputView.printLottos(lottos.getLottos());
 
         Lotto winningLotto = new Lotto(InputView.readWinningNumbers());
-        LottoNumber bonusBall = new LottoNumber(InputView.readBonusBall());
+        LottoNumber bonusBall = new LottoNumber(InputView.readBonusBall(winningLotto));
         LottoResult result = lottos.getResult(winningLotto, bonusBall);
         OutputView.printResult(result, purchaseAmount);
     }
