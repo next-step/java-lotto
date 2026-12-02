@@ -8,26 +8,33 @@ public class LottoApplication {
 
     public static void main(String[] args) {
 
+        PurchaseAmount purchaseAmount = new PurchaseAmount(InputView.inputAmount());
+        int manualCount = InputView.inputManualCount();
+        List<String> manualNumbers = InputView.inputManualNumbers(manualCount);
 
-        int amount = InputView.inputAmount();
-        Lottos lottos = new Lottos(amount);
+        Lottos lottos = purchase(purchaseAmount, manualNumbers);
 
-        ResultView.printPurchaseCount(lottos.size());
-        ResultView.printLottos(lottos.getLottoList());
-
-
-        Lotto winningLotto1 = new Lotto(InputView.inputWinningNumbers());
+        Lotto winningNumbers = new Lotto(InputView.inputWinningNumbers());
         LottoNumber bonusNumber = new LottoNumber(InputView.inputBonusNumber());
+        WinningLotto winningLotto = new WinningLotto(winningNumbers, bonusNumber);
 
+        printResult(lottos, winningLotto, purchaseAmount);
+    }
 
-        WinningLotto winningLotto = new WinningLotto(winningLotto1, bonusNumber);
+    private static Lottos purchase(PurchaseAmount purchaseAmount, List<String> manualNumbers) {
+        Lottos manual = Lottos.manual(manualNumbers);
+        Lottos auto = Lottos.auto(purchaseAmount.ticketCount() - manual.size());
+        Lottos lottos = manual.merge(auto);
 
-        List<Rank> ranks = lottos.checkResult(winningLotto);
+        ResultView.printPurchaseCount(manual.size(), auto.size());
+        ResultView.printLottos(lottos.getLottoList());
+        return lottos;
+    }
 
-        WinningStatistics winningStatistics = new WinningStatistics(ranks);
+    private static void printResult(Lottos lottos, WinningLotto winningLotto, PurchaseAmount purchaseAmount) {
+        WinningStatistics winningStatistics = new WinningStatistics(lottos.checkResult(winningLotto));
 
         ResultView.printStatistics(winningStatistics);
-        ResultView.printProfitRate(winningStatistics.profitRate(amount));
-
+        ResultView.printProfitRate(winningStatistics.profitRate(purchaseAmount));
     }
 }
