@@ -31,7 +31,7 @@ class RankTest {
             "3, false, FIFTH"
     })
     void 일치_개수와_보너스_볼_일치_여부에_맞는_등수를_반환한다(int matchCount, boolean matchBonus, Rank expected) {
-        assertThat(Rank.from(matchCount, matchBonus)).isEqualTo(expected);
+        assertThat(Rank.valueOf(matchCount, matchBonus)).isEqualTo(expected);
     }
 
     @ParameterizedTest
@@ -42,13 +42,13 @@ class RankTest {
             "2, MISS"
     })
     void 일치_개수가_5개가_아니면_보너스_볼_일치_여부는_등수에_영향을_주지_않는다(int matchCount, Rank expected) {
-        assertThat(Rank.from(matchCount, true)).isEqualTo(expected);
+        assertThat(Rank.valueOf(matchCount, true)).isEqualTo(expected);
     }
 
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 2})
     void 일치_개수가_3개_미만이면_낙첨이다(int matchCount) {
-        Rank rank = Rank.from(matchCount, false);
+        Rank rank = Rank.valueOf(matchCount, false);
 
         assertThat(rank).isEqualTo(Rank.MISS);
         assertThat(rank.getPrize()).isZero();

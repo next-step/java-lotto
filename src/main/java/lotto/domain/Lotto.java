@@ -31,7 +31,7 @@ public class Lotto {
     }
 
     public Rank match(Lotto winningLotto, LottoNumber bonusBall) {
-        return Rank.from(countMatches(winningLotto), contains(bonusBall));
+        return Rank.valueOf(countMatches(winningLotto), contains(bonusBall));
     }
 
     public int countMatches(Lotto other) {

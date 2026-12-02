@@ -21,7 +21,7 @@ public enum Rank {
         this.prize = prize;
     }
 
-    public static Rank from(int matchCount, boolean matchBonus) {
+    public static Rank valueOf(int matchCount, boolean matchBonus) {
         if (matchCount == SECOND.matchCount && matchBonus) {
             return SECOND;
         }
