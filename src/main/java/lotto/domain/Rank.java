@@ -11,7 +11,7 @@ public enum Rank {
     FIFTH(3, 5_000L),
     MISS(0, 0L);
 
-    private static final List<Rank> WINNING_RANKS_FROM_LOWEST = List.of(FIFTH, FOURTH, THIRD, FIRST);
+    private static final List<Rank> WINNING_RANKS_FROM_LOWEST = List.of(FIFTH, FOURTH, THIRD, SECOND, FIRST);
 
     private final int matchCount;
     private final long prize;

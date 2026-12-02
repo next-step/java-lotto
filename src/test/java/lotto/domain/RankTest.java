@@ -56,6 +56,6 @@ class RankTest {
 
     @Test
     void 당첨_등수_목록을_낮은_등수부터_반환하고_낙첨은_포함하지_않는다() {
-        assertThat(Rank.winningRanks()).containsExactly(Rank.FIFTH, Rank.FOURTH, Rank.THIRD, Rank.FIRST);
+        assertThat(Rank.winningRanks()).containsExactly(Rank.FIFTH, Rank.FOURTH, Rank.THIRD, Rank.SECOND, Rank.FIRST);
     }
 }
