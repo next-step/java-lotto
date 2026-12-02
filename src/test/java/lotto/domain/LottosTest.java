@@ -37,6 +37,6 @@ class LottosTest {
 
         LottoResult result = lottos.getResult(winningLotto);
 
-        assertThat(result.getCount(Rank.FOURTH)).isEqualTo(3);
+        assertThat(result.getCount(Rank.FIFTH)).isEqualTo(3);
     }
 }

@@ -75,7 +75,7 @@ class LottoTest {
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
             "1, 2, 3, 4, 5, 6       | FIRST",
-            "1, 2, 3, 4, 10, 11     | THIRD",
+            "1, 2, 3, 4, 10, 11     | FOURTH",
             "1, 2, 10, 11, 12, 13   | MISS"
     })
     void 당첨_로또를_입력받아_등수를_반환한다(String userNumbers, Rank expected) {

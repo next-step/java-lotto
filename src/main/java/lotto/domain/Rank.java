@@ -5,12 +5,12 @@ import java.util.List;
 
 public enum Rank {
     FIRST(6, 2_000_000_000L),
-    SECOND(5, 1_500_000L),
-    THIRD(4, 50_000L),
-    FOURTH(3, 5_000L),
+    THIRD(5, 1_500_000L),
+    FOURTH(4, 50_000L),
+    FIFTH(3, 5_000L),
     MISS(0, 0L);
 
-    private static final List<Rank> WINNING_RANKS_FROM_LOWEST = List.of(FOURTH, THIRD, SECOND, FIRST);
+    private static final List<Rank> WINNING_RANKS_FROM_LOWEST = List.of(FIFTH, FOURTH, THIRD, FIRST);
 
     private final int matchCount;
     private final long prize;
