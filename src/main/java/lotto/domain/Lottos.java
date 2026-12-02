@@ -27,4 +27,11 @@ public class Lottos {
                 .toList();
         return new LottoResult(ranks);
     }
+
+    public LottoResult getResult(Lotto winningLotto, LottoNumber bonusBall) {
+        List<Rank> ranks = lottos.stream()
+                .map(lotto -> lotto.match(winningLotto, bonusBall))
+                .toList();
+        return new LottoResult(ranks);
+    }
 }

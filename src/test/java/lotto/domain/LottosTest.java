@@ -27,16 +27,19 @@ class LottosTest {
     }
 
     @Test
-    void 당첨_번호를_입력받아_로또_결과를_반환한다() {
+    void 당첨_번호와_보너스_볼을_입력받아_로또_결과를_반환한다() {
         Lottos lottos = new Lottos(List.of(
-                new Lotto(1, 2, 3, 4, 5, 6),
-                new Lotto(1, 2, 3, 7, 8, 9),
+                new Lotto(1, 2, 3, 4, 5, 7),
+                new Lotto(1, 2, 3, 4, 5, 8),
                 new Lotto(1, 2, 3, 13, 14, 15)
         ));
-        Lotto winningLotto = new Lotto(1, 2, 3, 10, 11, 12);
+        Lotto winningLotto = new Lotto(1, 2, 3, 4, 5, 6);
+        LottoNumber bonusBall = new LottoNumber(7);
 
-        LottoResult result = lottos.getResult(winningLotto);
+        LottoResult result = lottos.getResult(winningLotto, bonusBall);
 
-        assertThat(result.getCount(Rank.FIFTH)).isEqualTo(3);
+        assertThat(result.getCount(Rank.SECOND)).isEqualTo(1);
+        assertThat(result.getCount(Rank.THIRD)).isEqualTo(1);
+        assertThat(result.getCount(Rank.FIFTH)).isEqualTo(1);
     }
 }
