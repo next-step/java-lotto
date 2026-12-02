@@ -5,6 +5,7 @@ import java.util.List;
 
 public enum Rank {
     FIRST(6, 2_000_000_000L),
+    SECOND(5, 30_000_000L),
     THIRD(5, 1_500_000L),
     FOURTH(4, 50_000L),
     FIFTH(3, 5_000L),
@@ -20,8 +21,12 @@ public enum Rank {
         this.prize = prize;
     }
 
-    public static Rank from(int matchCount) {
+    public static Rank from(int matchCount, boolean matchBonus) {
+        if (matchCount == SECOND.matchCount && matchBonus) {
+            return SECOND;
+        }
         return Arrays.stream(values())
+                .filter(rank -> rank != SECOND)
                 .filter(rank -> rank.matchCount == matchCount)
                 .findFirst()
                 .orElse(MISS);
