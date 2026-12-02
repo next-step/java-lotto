@@ -45,7 +45,7 @@ public class InputView {
     }
 
     private static String readLine() {
-        return Optional.ofNullable(SCANNER.nextLine())
+        return Optional.of(SCANNER.nextLine())
                 .filter(line -> !line.isBlank())
                 .orElseThrow(() -> new RuntimeException("값을 입력해 주세요."));
     }
