@@ -59,7 +59,7 @@ public class InputView {
     private static int toNumber(String input) {
         try {
             return Integer.parseInt(input.trim());
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException exception) {
             throw new RuntimeException("숫자만 입력할 수 있습니다.");
         }
     }

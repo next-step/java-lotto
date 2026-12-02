@@ -39,11 +39,11 @@ public class LottoNumber implements Comparable<LottoNumber> {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) {
+    public boolean equals(Object other) {
+        if (other == null || getClass() != other.getClass()) {
             return false;
         }
-        LottoNumber that = (LottoNumber) o;
+        LottoNumber that = (LottoNumber) other;
         return number == that.number;
     }
 

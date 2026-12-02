@@ -24,8 +24,8 @@ public class LottoApplication {
     private static PurchaseAmount readPurchaseAmount() {
         try {
             return new PurchaseAmount(InputView.readPurchaseAmount(), InputView.readManualCount());
-        } catch (RuntimeException e) {
-            ResultView.viewError(e.getMessage());
+        } catch (RuntimeException exception) {
+            ResultView.viewError(exception.getMessage());
             return readPurchaseAmount();
         }
     }
@@ -33,8 +33,8 @@ public class LottoApplication {
     private static Lottos readLottos(PurchaseAmount purchaseAmount) {
         try {
             return new Lottos(readManualLottos(purchaseAmount), purchaseAmount);
-        } catch (RuntimeException e) {
-            ResultView.viewError(e.getMessage());
+        } catch (RuntimeException exception) {
+            ResultView.viewError(exception.getMessage());
             return readLottos(purchaseAmount);
         }
     }
@@ -48,8 +48,8 @@ public class LottoApplication {
     private static Lotto readWinningNumbers() {
         try {
             return new Lotto(InputView.readWinningNumbers());
-        } catch (RuntimeException e) {
-            ResultView.viewError(e.getMessage());
+        } catch (RuntimeException exception) {
+            ResultView.viewError(exception.getMessage());
             return readWinningNumbers();
         }
     }
@@ -57,8 +57,8 @@ public class LottoApplication {
     private static WinningLotto readWinningLotto(Lotto winningNumbers) {
         try {
             return new WinningLotto(winningNumbers, InputView.readBonusNumber());
-        } catch (RuntimeException e) {
-            ResultView.viewError(e.getMessage());
+        } catch (RuntimeException exception) {
+            ResultView.viewError(exception.getMessage());
             return readWinningLotto(winningNumbers);
         }
     }
