@@ -13,23 +13,24 @@ public class Lottos {
         this(Arrays.stream(lottos).toList());
     }
 
-    public Lottos(int amount) {
-        this(create(amount));
-    }
-
-
-    public Lottos(PurchaseAmount amount) {
-        this(generate(amount.ticketCount()));
-    }
-
     public Lottos(List<Lotto> lottoList) {
         this.lottoList = lottoList;
     }
 
-    private static List<Lotto> create(int amount) {
-        PurchaseAmount purchaseAmount = new PurchaseAmount(amount);
-        int ticketSize = purchaseAmount.ticketCount();
-        return generate(ticketSize);
+    public static Lottos manual(List<String> numbers) {
+        return new Lottos(numbers.stream()
+                .map(Lotto::new)
+                .toList());
+    }
+
+    public static Lottos auto(int count) {
+        return new Lottos(generate(count));
+    }
+
+    public Lottos merge(Lottos other) {
+        List<Lotto> merged = new ArrayList<>(this.lottoList);
+        merged.addAll(other.lottoList);
+        return new Lottos(merged);
     }
 
     private static List<Lotto> generate(int ticketSize) {
