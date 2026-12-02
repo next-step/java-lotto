@@ -17,6 +17,10 @@ public class ResultView {
         lottos.getLottos().forEach(lotto -> System.out.println(lotto.getNumbers()));
     }
 
+    public static void viewError(String message) {
+        System.out.println("[ERROR] " + message);
+    }
+
     public static void viewResult(LottoResult result) {
         System.out.println();
         System.out.println("당첨 통계");

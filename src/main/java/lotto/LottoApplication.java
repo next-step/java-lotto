@@ -12,15 +12,54 @@ import java.util.List;
 public class LottoApplication {
 
     public static void main(String[] args) {
-        PurchaseAmount purchaseAmount = new PurchaseAmount(InputView.readPurchaseAmount(), InputView.readManualCount());
-        List<Lotto> manualLottos = InputView.readManualNumbers(purchaseAmount.manualCount()).stream()
-                .map(Lotto::new)
-                .toList();
-        Lottos lottos = new Lottos(manualLottos, purchaseAmount);
+        PurchaseAmount purchaseAmount = readPurchaseAmount();
+        Lottos lottos = readLottos(purchaseAmount);
         ResultView.viewLottos(purchaseAmount, lottos);
 
-        Lotto winningNumbers = new Lotto(InputView.readWinningNumbers());
-        WinningLotto winningLotto = new WinningLotto(winningNumbers, InputView.readBonusNumber());
+        Lotto winningNumbers = readWinningNumbers();
+        WinningLotto winningLotto = readWinningLotto(winningNumbers);
         ResultView.viewResult(lottos.match(winningLotto));
+    }
+
+    private static PurchaseAmount readPurchaseAmount() {
+        try {
+            return new PurchaseAmount(InputView.readPurchaseAmount(), InputView.readManualCount());
+        } catch (RuntimeException e) {
+            ResultView.viewError(e.getMessage());
+            return readPurchaseAmount();
+        }
+    }
+
+    private static Lottos readLottos(PurchaseAmount purchaseAmount) {
+        try {
+            return new Lottos(readManualLottos(purchaseAmount), purchaseAmount);
+        } catch (RuntimeException e) {
+            ResultView.viewError(e.getMessage());
+            return readLottos(purchaseAmount);
+        }
+    }
+
+    private static List<Lotto> readManualLottos(PurchaseAmount purchaseAmount) {
+        return InputView.readManualNumbers(purchaseAmount.manualCount()).stream()
+                .map(Lotto::new)
+                .toList();
+    }
+
+    private static Lotto readWinningNumbers() {
+        try {
+            return new Lotto(InputView.readWinningNumbers());
+        } catch (RuntimeException e) {
+            ResultView.viewError(e.getMessage());
+            return readWinningNumbers();
+        }
+    }
+
+    private static WinningLotto readWinningLotto(Lotto winningNumbers) {
+        try {
+            return new WinningLotto(winningNumbers, InputView.readBonusNumber());
+        } catch (RuntimeException e) {
+            ResultView.viewError(e.getMessage());
+            return readWinningLotto(winningNumbers);
+        }
     }
 }
