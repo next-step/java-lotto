@@ -72,9 +72,14 @@
 - [x] 총 상금을 알 수 있다. (5등 1장 → 5000원)
 - [x] 2등도 총 상금에 포함된다. (2등 1장 → 30000000원)
 - [x] 총 상금은 long으로 계산한다. (1등 2장 → 4000000000원) (직접 정한 부분)
-- [x] 수익률은 "총 상금 / (구입 장수 × 1000)" (5000 / 14000 → 0.35, 버림)
-- [x] 당첨이 없을 때 수익률 (0원 → 0.0)
+- [x] 구입 장수로 구입 금액을 계산해 수익률을 만든다. (5등 1장 → 1000원 기준 5.0)
 - [x] 등수 목록이 비어 있으면 예외 ([] → 실패) (직접 정한 부분)
+
+### ProfitRate
+#### 수익률 계산(버림)과 손해 판단을 ResultView에서 도메인으로 이동
+- [x] 수익률은 총 상금 / 구입 금액이고, 소수 둘째 자리 아래는 버린다. (5000 / 14000 → 0.35)
+- [x] 당첨 금액이 없으면 수익률은 0이다. (0 / 14000 → 0.0)
+- [x] 수익률이 1 미만이면 손해다. (5000 / 14000 → 손해 / 14000 / 14000 → 손해 아님)
 
 ### LottoApplication
 - [x] 입력(보너스 볼 포함) → 도메인 → 출력을 연결한다. (로직 없이 호출만, 단위 테스트 제외)
@@ -127,7 +132,11 @@ classDiagram
     class LottoResult {
         -List~Rank~ ranks
         +countOf(Rank) int
-        +profitRate() double
+        +profitRate() ProfitRate
+    }
+    class ProfitRate {
+        -double rate
+        +isLoss() boolean
     }
     class LottoNumberGenerator {
         +generate() List~LottoNumber~
@@ -151,6 +160,7 @@ classDiagram
     Lottos ..> WinningLotto : 맞춰 봄
     Lottos ..> LottoResult : 생성
     LottoResult --> Rank : 집계
+    LottoResult ..> ProfitRate : 생성
     Lottos ..> LottoNumberGenerator : 자동 생성
     Lottos ..> LottoCount : 자동 장수
     LottoCount ..> PurchaseAmount : 전체 장수

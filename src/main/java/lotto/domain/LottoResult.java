@@ -29,9 +29,8 @@ public class LottoResult {
                 .sum();
     }
 
-    public double profitRate() {
-        double profitRate = (double) totalPrize() / purchaseAmount();
-        return Math.floor(profitRate * 100) / 100;
+    public ProfitRate profitRate() {
+        return new ProfitRate(totalPrize(), purchaseAmount());
     }
 
     private int purchaseAmount() {
