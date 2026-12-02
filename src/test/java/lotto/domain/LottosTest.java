@@ -76,4 +76,15 @@ public class LottosTest {
 
         assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
     }
+
+    @DisplayName("수동 로또와 자동 로또를 합쳐서 로또를 만든다. (수동 [1~6] 1장 + 5000원 → 5장 생성, 첫 장은 [1~6])")
+    @Test
+    public void test_8() {
+        Lotto manualLotto = new Lotto(1, 2, 3, 4, 5, 6);
+
+        Lottos lottos = new Lottos(List.of(manualLotto), new PurchaseAmount(5000, 1));
+
+        assertThat(lottos.count()).isEqualTo(5);
+        assertThat(lottos.getLottos().get(0).matchCount(manualLotto)).isEqualTo(Lotto.NUMBERS_SIZE);
+    }
 }

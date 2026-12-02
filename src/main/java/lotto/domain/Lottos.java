@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -14,7 +15,11 @@ public class Lottos {
     }
 
     public Lottos(PurchaseAmount purchaseAmount) {
-        this(createLottos(purchaseAmount));
+        this(List.of(), purchaseAmount);
+    }
+
+    public Lottos(List<Lotto> manualLottos, PurchaseAmount purchaseAmount) {
+        this(combine(manualLottos, createLottos(purchaseAmount.autoCount())));
     }
 
     public Lottos(List<Lotto> lottos) {
@@ -22,9 +27,15 @@ public class Lottos {
         this.lottos = List.copyOf(lottos);
     }
 
-    private static List<Lotto> createLottos(PurchaseAmount purchaseAmount) {
+    private static List<Lotto> combine(List<Lotto> manualLottos, List<Lotto> autoLottos) {
+        List<Lotto> lottos = new ArrayList<>(manualLottos);
+        lottos.addAll(autoLottos);
+        return lottos;
+    }
+
+    private static List<Lotto> createLottos(int count) {
         return Stream.generate(() -> new Lotto(GENERATOR.generate()))
-                .limit(purchaseAmount.lottoCount())
+                .limit(count)
                 .toList();
     }
 
