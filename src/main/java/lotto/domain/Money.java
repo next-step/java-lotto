@@ -25,6 +25,18 @@ public class Money {
         return (double) value / other.value;
     }
 
+    public Money times(int count) {
+        return new Money(value * count);
+    }
+
+    public boolean isLessThan(Money other) {
+        return value < other.value;
+    }
+
+    public boolean isDivisibleBy(Money other) {
+        return value % other.value == 0;
+    }
+
     @Override
     public boolean equals(Object other) {
         if (other == null || getClass() != other.getClass()) {

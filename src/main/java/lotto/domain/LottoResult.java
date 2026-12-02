@@ -34,6 +34,6 @@ public class LottoResult {
     }
 
     private Money purchaseAmount() {
-        return new Money((long) ranks.size() * Lotto.PRICE);
+        return Lotto.PRICE.times(ranks.size());
     }
 }

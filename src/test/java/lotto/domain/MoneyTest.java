@@ -2,6 +2,8 @@ package lotto.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
@@ -34,5 +36,25 @@ public class MoneyTest {
     public void test_4() {
         assertThat(new Money(5_000)).isEqualTo(new Money(5_000));
         assertThat(new Money(5_000)).hasSameHashCodeAs(new Money(5_000));
+    }
+
+    @DisplayName("금액에 장수를 곱할 수 있다. (1000 × 14 → 14000)")
+    @Test
+    public void test_5() {
+        assertThat(new Money(1_000).times(14)).isEqualTo(new Money(14_000));
+    }
+
+    @DisplayName("다른 금액보다 적은지 알 수 있다. (500 < 1000 → true / 1000 < 1000 → false)")
+    @ParameterizedTest(name = "{0} < 1000 → {1}")
+    @CsvSource({"500, true", "1000, false"})
+    public void test_6(long value, boolean expected) {
+        assertThat(new Money(value).isLessThan(new Money(1_000))).isEqualTo(expected);
+    }
+
+    @DisplayName("다른 금액으로 나누어떨어지는지 알 수 있다. (14000 / 1000 → true / 14500 / 1000 → false)")
+    @ParameterizedTest(name = "{0} / 1000 → {1}")
+    @CsvSource({"14000, true", "14500, false"})
+    public void test_7(long value, boolean expected) {
+        assertThat(new Money(value).isDivisibleBy(new Money(1_000))).isEqualTo(expected);
     }
 }
