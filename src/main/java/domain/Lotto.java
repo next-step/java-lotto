@@ -34,14 +34,14 @@ public class Lotto {
 
     private static List<LottoNumber> toLottoNumbers(int[] values) {
         return Arrays.stream(values)
-                .mapToObj(LottoNumber::new)
+                .mapToObj(LottoNumber::valueOf)
                 .toList();
     }
     
     private static List<LottoNumber> parseNumbers(String numbers) {
         return Arrays.stream(numbers.split(",", -1))
                 .map(String::trim)
-                .map(LottoNumber::new)
+                .map(LottoNumber::valueOf)
                 .toList();
     }
 
@@ -62,7 +62,7 @@ public class Lotto {
         Collections.shuffle(candidates);
         return candidates.subList(0, SIZE).stream()
                 .sorted()
-                .map(LottoNumber::new)
+                .map(LottoNumber::valueOf)
                 .toList();
     }
 

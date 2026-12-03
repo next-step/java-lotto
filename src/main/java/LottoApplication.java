@@ -64,7 +64,7 @@ public class LottoApplication {
     private static WinningLotto inputWinningLotto(Lotto winningNumbers) {
         while (true) {
             try {
-                return new WinningLotto(winningNumbers, new LottoNumber(InputView.inputBonusNumber()));
+                return new WinningLotto(winningNumbers, LottoNumber.valueOf(InputView.inputBonusNumber()));
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }

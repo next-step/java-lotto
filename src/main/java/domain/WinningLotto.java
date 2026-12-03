@@ -6,7 +6,7 @@ public class WinningLotto {
     private final LottoNumber bonusNumber;
 
     public WinningLotto(int bonusNumber, int... winningNumber) {
-        this(new Lotto(winningNumber), new LottoNumber(bonusNumber));
+        this(new Lotto(winningNumber), LottoNumber.valueOf(bonusNumber));
     }
 
     public WinningLotto(Lotto winningNumber, LottoNumber bonusNumber) {
