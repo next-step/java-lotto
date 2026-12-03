@@ -15,8 +15,8 @@ public class PurchaseAmount {
         }
     }
 
-    public int ticketCount() {
-        return value / Lotto.PRICE;
+    public LottoCount ticketCount() {
+        return new LottoCount(value / Lotto.PRICE);
     }
 
     public double profitRate(long totalPrize) {

@@ -1,3 +1,4 @@
+import domain.LottoCount;
 import domain.PurchaseAmount;
 import org.junit.jupiter.api.Test;
 
@@ -16,6 +17,6 @@ public class PurchaseAmountTest {
     @Test
     void 구매_가능한_로또_개수를_반환한다() {
         PurchaseAmount amount = new PurchaseAmount(14000);
-        assertThat(amount.ticketCount()).isEqualTo(14);
+        assertThat(amount.ticketCount()).isEqualTo(new LottoCount(14));
     }
 }

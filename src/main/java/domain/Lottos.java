@@ -23,8 +23,8 @@ public class Lottos {
                 .toList());
     }
 
-    public static Lottos auto(int count) {
-        return new Lottos(generate(count));
+    public static Lottos auto(LottoCount count) {
+        return new Lottos(generate(count.value()));
     }
 
     public Lottos merge(Lottos other) {
