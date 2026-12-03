@@ -1,4 +1,5 @@
 import domain.Lotto;
+import domain.LottoNumber;
 import domain.Lottos;
 import domain.PurchaseAmount;
 import domain.Rank;
@@ -50,7 +51,7 @@ public class LottosTest {
                 new Lotto("1,2,3,10,11,12"),
                 new Lotto("40,41,42,43,44,45")
         );
-        WinningLotto winningLotto = new WinningLotto(7, 1, 2, 3, 4, 5, 6);
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.valueOf(7));
 
         assertThat(lottos.checkResult(winningLotto)).containsExactly(Rank.FIRST, Rank.FIFTH, Rank.MISS);
     }

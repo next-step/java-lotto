@@ -5,10 +5,6 @@ public class WinningLotto {
     private final Lotto winningNumber;
     private final LottoNumber bonusNumber;
 
-    public WinningLotto(int bonusNumber, int... winningNumber) {
-        this(new Lotto(winningNumber), LottoNumber.valueOf(bonusNumber));
-    }
-
     public WinningLotto(Lotto winningNumber, LottoNumber bonusNumber) {
         validate(winningNumber, bonusNumber);
         this.winningNumber = winningNumber;
