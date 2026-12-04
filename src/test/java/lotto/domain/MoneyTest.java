@@ -57,4 +57,12 @@ public class MoneyTest {
     public void test_7(long value, boolean expected) {
         assertThat(new Money(value).isDivisibleBy(new Money(1_000))).isEqualTo(expected);
     }
+
+    @DisplayName("금액끼리 뺄 수 있다. (14000 - 3000 → 11000 / 3000 - 5000 → 실패)")
+    @Test
+    public void test_8() {
+        assertThat(new Money(14_000).minus(new Money(3_000))).isEqualTo(new Money(11_000));
+        assertThatThrownBy(() -> new Money(3_000).minus(new Money(5_000)))
+                .isInstanceOf(RuntimeException.class);
+    }
 }

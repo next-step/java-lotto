@@ -39,6 +39,7 @@
 - [x] 금액에 장수를 곱할 수 있다. (1000 × 14 → 14000)
 - [x] 다른 금액보다 적은지 알 수 있다. (500 < 1000 → true / 1000 < 1000 → false)
 - [x] 다른 금액으로 나누어떨어지는지 알 수 있다. (14000 / 1000 → true / 14500 / 1000 → false)
+- [x] 금액끼리 뺄 수 있다. (14000 - 3000 → 11000 / 3000 - 5000 → 실패)
 
 ### Rank
 - [x] 당첨 번호 0~2개 일치 꽝 (0, false → 꽝 / 2, false → 꽝 / 2, true → 꽝)
@@ -66,15 +67,26 @@
 - [x] 자동 장수를 알 수 있다. (14장 중 수동 3장 → 자동 11장 / 수동 0장 → 14장 / 수동 14장 → 0장)
 
 ### Lottos
-#### 고민요소 : LottoNumberGenerator 를 주입 받는 식으로 미리 바꿔둬야 할지: 현재 요구사항으론 큰 이점이 없어보임
-- [x] 구입 금액만큼 로또가 만들어진다. (14000 → 14장, 1000 → 1장)
-- [x] 구입 금액이 1000원 미만이면 예외 (500 → 실패, 0 → 실패) (PurchaseAmount가 검증)
-- [x] 구입 금액이 1000원 단위가 아니면 예외 (14500 → 실패) (PurchaseAmount가 검증)
-- [x] 생성기가 아닌 로또 목록으로도 만들 수 있다. ([1~6], [7~12] → 2장)
+#### 생성 책임은 LottosGenerator로 분리하고, Lottos는 만들어진 로또 목록만 담당 (리뷰 반영)
+- [x] 로또 목록으로 만들 수 있다. ([1~6], [7~12] → 2장)
 - [x] 6개 숫자가 모두 같은 로또도 중복으로 가질 수 있다. ([1~6], [1~6] → 2장) (직접 정한 부분)
 - [x] 로또 목록이 비어 있으면 예외 ([] → 실패) (직접 정한 부분)
 - [x] 당첨 로또(보너스 볼 포함)와 맞춰 본 결과를 만든다. ([1,2,3,4,5,7] vs [1~6] + 7 → 2등 1장)
-- [x] 수동 로또와 자동 로또를 합쳐서 로또를 만든다. (5장 중 수동 [1~6] 1장 → 5장 생성, 첫 장은 [1~6])
+
+### LottosGenerator
+#### 로또 생성 방식을 인터페이스로 분리: 생성 방식이 바뀌어도 사용하는 쪽은 generate(금액)만 호출
+
+#### AutoLottosGenerator
+- [x] 받은 금액만큼 자동 로또를 만든다. (14000원 → 14장 / 1000원 → 1장)
+- [x] 받은 금액이 0원이면 만들지 않는다. (0원 → 0장)
+
+#### ManualLottosGenerator
+- [x] 입력받은 수동 로또를 순서대로 돌려준다. ([1~6], [7~12] → 2장, 첫 장은 [1~6])
+- [x] 수동 구매 비용이 받은 금액보다 크면 예외 (1000원에 수동 2장 → 실패)
+
+#### CompositeLottosGenerator
+- [x] 생성기를 순서대로 실행하고 남은 금액을 다음 생성기에 넘긴다. (5000원, 수동 [1~6] 1장 → 자동: 5장, 첫 장은 [1~6])
+- [x] 자동을 먼저 실행하면 남은 금액이 없어 수동 생성에서 예외 (5000원, 자동 → 수동 1장: 실패)
 
 ### LottoResult
 #### 장마다 등수 판정은 WinningLotto, LottoResult는 등수 집계만 담당
@@ -148,6 +160,7 @@ classDiagram
         -long value
         +plus(Money) Money
         +divide(Money) double
+        +minus(Money) Money
     }
     class ProfitRate {
         -double rate
@@ -159,6 +172,17 @@ classDiagram
     class PurchaseAmount {
         -Money amount
         +lottoCount() int
+    }
+    class LottosGenerator {
+        <<interface>>
+        +generate(Money) List~Lotto~
+    }
+    class AutoLottosGenerator
+    class ManualLottosGenerator {
+        -List~Lotto~ manualLottos
+    }
+    class CompositeLottosGenerator {
+        -List~LottosGenerator~ generators
     }
     class LottoCount {
         -int totalCount
@@ -179,7 +203,11 @@ classDiagram
     Rank --> Money : 상금
     LottoResult ..> Money : 총 상금 합계
     PurchaseAmount --> Money : 구입 금액
-    Lottos ..> LottoNumberGenerator : 자동 생성
-    Lottos ..> LottoCount : 자동 장수
+    LottosGenerator <|.. AutoLottosGenerator
+    LottosGenerator <|.. ManualLottosGenerator
+    LottosGenerator <|.. CompositeLottosGenerator
+    CompositeLottosGenerator o-- LottosGenerator : 순서대로 실행
+    AutoLottosGenerator ..> LottoNumberGenerator : 번호 생성
+    LottosGenerator ..> Lotto : 생성
     LottoCount ..> PurchaseAmount : 전체 장수
 ```

@@ -21,6 +21,10 @@ public class Money {
         return new Money(value + other.value);
     }
 
+    public Money minus(Money other) {
+        return new Money(value - other.value);
+    }
+
     public double divide(Money other) {
         return (double) value / other.value;
     }

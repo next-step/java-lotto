@@ -19,6 +19,10 @@ public class PurchaseAmount {
         }
     }
 
+    public Money getAmount() {
+        return amount;
+    }
+
     public int lottoCount() {
         return (int) amount.divide(Lotto.PRICE);
     }

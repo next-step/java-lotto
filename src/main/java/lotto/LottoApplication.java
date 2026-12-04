@@ -5,6 +5,10 @@ import lotto.domain.LottoCount;
 import lotto.domain.Lottos;
 import lotto.domain.PurchaseAmount;
 import lotto.domain.WinningLotto;
+import lotto.domain.generator.AutoLottosGenerator;
+import lotto.domain.generator.CompositeLottosGenerator;
+import lotto.domain.generator.LottosGenerator;
+import lotto.domain.generator.ManualLottosGenerator;
 import lotto.view.InputView;
 import lotto.view.ResultView;
 
@@ -15,7 +19,7 @@ public class LottoApplication {
     public static void main(String[] args) {
         PurchaseAmount purchaseAmount = readPurchaseAmount();
         LottoCount lottoCount = readLottoCount(purchaseAmount);
-        Lottos lottos = readLottos(lottoCount);
+        Lottos lottos = readLottos(purchaseAmount, lottoCount);
         ResultView.viewLottos(lottoCount, lottos);
 
         Lotto winningNumbers = readWinningNumbers();
@@ -41,12 +45,15 @@ public class LottoApplication {
         }
     }
 
-    private static Lottos readLottos(LottoCount lottoCount) {
+    private static Lottos readLottos(PurchaseAmount purchaseAmount, LottoCount lottoCount) {
         try {
-            return new Lottos(readManualLottos(lottoCount), lottoCount);
+            LottosGenerator generator = new CompositeLottosGenerator(
+                    new ManualLottosGenerator(readManualLottos(lottoCount)),
+                    new AutoLottosGenerator());
+            return new Lottos(generator.generate(purchaseAmount.getAmount()));
         } catch (RuntimeException exception) {
             ResultView.viewError(exception.getMessage());
-            return readLottos(lottoCount);
+            return readLottos(purchaseAmount, lottoCount);
         }
     }
 
