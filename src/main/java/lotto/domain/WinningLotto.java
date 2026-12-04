@@ -11,6 +11,10 @@ public class WinningLotto {
         this.bonusBall = bonusBall;
     }
 
+    public Rank match(Lotto lotto) {
+        return Rank.valueOf(lotto.countMatches(winningNumbers), lotto.contains(bonusBall));
+    }
+
     private void validateBonusBall(Lotto winningNumbers, LottoNumber bonusBall) {
         if (winningNumbers.contains(bonusBall)) {
             throw new IllegalArgumentException("Bonus ball must not be one of the winning numbers: " + bonusBall.value());
