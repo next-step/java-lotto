@@ -21,6 +21,13 @@ public class Lottos {
         return lottos;
     }
 
+    public LottoResult getResult(WinningLotto winningLotto) {
+        List<Rank> ranks = lottos.stream()
+                .map(winningLotto::match)
+                .toList();
+        return new LottoResult(ranks);
+    }
+
     public LottoResult getResult(Lotto winningLotto, LottoNumber bonusBall) {
         List<Rank> ranks = lottos.stream()
                 .map(lotto -> lotto.match(winningLotto, bonusBall))
