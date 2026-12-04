@@ -40,4 +40,9 @@ public class LottoNumberTest {
         assertThat(LottoNumber.valueOf(7)).isEqualTo(LottoNumber.valueOf(7));
         assertThat(LottoNumber.valueOf(7)).hasSameHashCodeAs(LottoNumber.valueOf(7));
     }
+
+    @Test
+    void 같은_번호는_같은_인스턴스를_재사용한다() {
+        assertThat(LottoNumber.valueOf(7)).isSameAs(LottoNumber.valueOf(7));
+    }
 }
