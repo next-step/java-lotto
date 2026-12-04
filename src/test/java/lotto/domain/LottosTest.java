@@ -27,6 +27,18 @@ class LottosTest {
     }
 
     @Test
+    void 수동_로또_뒤에_남은_금액만큼_자동_로또를_생성해_가진다() {
+        Lotto firstManual = new Lotto(8, 21, 23, 41, 42, 43);
+        Lotto secondManual = new Lotto(3, 5, 11, 16, 32, 38);
+        Lotto auto = new Lotto(1, 2, 3, 4, 5, 6);
+        LottoGenerator fixedGenerator = () -> auto;
+
+        Lottos lottos = new Lottos(new PurchaseAmount(5000), List.of(firstManual, secondManual), fixedGenerator);
+
+        assertThat(lottos.getLottos()).containsExactly(firstManual, secondManual, auto, auto, auto);
+    }
+
+    @Test
     void 당첨_로또를_입력받아_로또_결과를_반환한다() {
         Lottos lottos = new Lottos(List.of(
                 new Lotto(1, 2, 3, 4, 5, 7),
