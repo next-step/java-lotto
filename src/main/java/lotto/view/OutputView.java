@@ -10,8 +10,9 @@ public class OutputView {
     private OutputView() {
     }
 
-    public static void printLottos(List<Lotto> lottos) {
-        System.out.println(OutputFormatter.formatPurchaseCount(lottos.size()));
+    public static void printLottos(List<Lotto> lottos, int manualLottoCount) {
+        System.out.println();
+        System.out.println(OutputFormatter.formatPurchaseCount(manualLottoCount, lottos.size() - manualLottoCount));
         lottos.forEach(lotto -> System.out.println(OutputFormatter.formatLotto(lotto)));
     }
 

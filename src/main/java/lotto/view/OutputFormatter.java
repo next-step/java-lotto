@@ -7,6 +7,7 @@ import lotto.domain.Rank;
 
 public class OutputFormatter {
 
+    private static final String PURCHASE_COUNT_FORMAT = "수동으로 %d장, 자동으로 %d개를 구매했습니다.";
     private static final String STATISTICS_FORMAT = "%d개 일치 (%d원)- %d개";
     private static final String BONUS_STATISTICS_FORMAT = "%d개 일치, 보너스 볼 일치(%d원) - %d개";
     private static final String PROFIT_RATE_FORMAT = "총 수익률은 %.2f입니다.";
@@ -16,8 +17,8 @@ public class OutputFormatter {
     private OutputFormatter() {
     }
 
-    public static String formatPurchaseCount(int count) {
-        return count + "개를 구매했습니다.";
+    public static String formatPurchaseCount(int manualLottoCount, int autoLottoCount) {
+        return String.format(PURCHASE_COUNT_FORMAT, manualLottoCount, autoLottoCount);
     }
 
     public static String formatLotto(Lotto lotto) {

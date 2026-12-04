@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.LottoResult;
@@ -14,8 +15,12 @@ public class LottoApplication {
 
     public static void main(String[] args) {
         PurchaseAmount purchaseAmount = new PurchaseAmount(InputView.readPurchaseAmount());
-        Lottos lottos = new Lottos(purchaseAmount, new RandomLottoGenerator());
-        OutputView.printLottos(lottos.getLottos());
+        int manualLottoCount = InputView.readManualLottoCount();
+        List<Lotto> manualLottos = InputView.readManualLottoNumbers(manualLottoCount).stream()
+                .map(Lotto::new)
+                .toList();
+        Lottos lottos = new Lottos(purchaseAmount, manualLottos, new RandomLottoGenerator());
+        OutputView.printLottos(lottos.getLottos(), manualLottos.size());
 
         Lotto winningNumbers = new Lotto(InputView.readWinningNumbers());
         LottoNumber bonusBall = LottoNumber.of(InputView.readBonusBall());
