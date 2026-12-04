@@ -17,6 +17,10 @@ public class PurchaseAmount {
         return amount / LOTTO_PRICE;
     }
 
+    public int getAutoLottoCount(int manualLottoCount) {
+        return getLottoCount() - manualLottoCount;
+    }
+
     public int getSpentAmount() {
         return getLottoCount() * LOTTO_PRICE;
     }

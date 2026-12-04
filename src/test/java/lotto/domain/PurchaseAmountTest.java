@@ -42,4 +42,14 @@ class PurchaseAmountTest {
     void 실제_사용_금액을_반환한다(int amount, int expected) {
         assertThat(new PurchaseAmount(amount).getSpentAmount()).isEqualTo(expected);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "14000, 0,  14",
+            "14000, 3,  11",
+            "14000, 14, 0"
+    })
+    void 수동_구매_개수를_전달받아_자동_구매_개수를_반환한다(int amount, int manualLottoCount, int expected) {
+        assertThat(new PurchaseAmount(amount).getAutoLottoCount(manualLottoCount)).isEqualTo(expected);
+    }
 }
