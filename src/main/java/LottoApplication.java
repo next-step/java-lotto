@@ -6,23 +6,26 @@ public class LottoApplication {
 
     public static void main(String[] args) {
 
-        PurchaseAmount purchaseAmount = inputPurchaseAmount();
-        LottoCount totalCount = purchaseAmount.ticketCount();
+        Money money = inputMoney();
+        LottoCount totalCount = money.ticketCount();
         LottoCount manualCount = inputManualCount(totalCount);
-        Lottos manual = inputManualLottos(manualCount.value());
+        ManualLottosGenerator manualGenerator = inputManualGenerator(manualCount.value());
 
-        Lottos lottos = purchase(totalCount.minus(manualCount), manual);
+
+        LottosGenerator generator = CompositeLottosGenerator.manualFirst(manualGenerator, new AutoLottosGenerator());
+        Lottos lottos = purchase(money, generator);
+        printPurchase(lottos, manualCount);
 
         Lotto winningNumbers = inputWinningNumbers();
         WinningLotto winningLotto = inputWinningLotto(winningNumbers);
 
-        printResult(lottos, winningLotto, purchaseAmount);
+        printResult(lottos, winningLotto, money);
     }
 
-    private static PurchaseAmount inputPurchaseAmount() {
+    private static Money inputMoney() {
         while (true) {
             try {
-                return new PurchaseAmount(InputView.inputAmount());
+                return Money.forPurchase(InputView.inputAmount());
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -41,10 +44,10 @@ public class LottoApplication {
         }
     }
 
-    private static Lottos inputManualLottos(int manualCount) {
+    private static ManualLottosGenerator inputManualGenerator(int manualCount) {
         while (true) {
             try {
-                return Lottos.manual(InputView.inputManualNumbers(manualCount));
+                return new ManualLottosGenerator(InputView.inputManualNumbers(manualCount));
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
@@ -71,19 +74,25 @@ public class LottoApplication {
         }
     }
 
-    private static Lottos purchase(LottoCount autoCount, Lottos manual) {
-        Lottos auto = Lottos.auto(autoCount);
-        Lottos lottos = manual.merge(auto);
 
-        ResultView.printPurchaseCount(manual.size(), auto.size());
-        ResultView.printLottos(lottos.getLottoList());
-        return lottos;
+    private static Lottos purchase(Money money, LottosGenerator generator) {
+        return generator.generate(money);
     }
 
-    private static void printResult(Lottos lottos, WinningLotto winningLotto, PurchaseAmount purchaseAmount) {
+
+
+    private static void printPurchase(Lottos lottos, LottoCount manualCount) {
+        LottoCount autoCount = new LottoCount(lottos.size()).minus(manualCount);
+
+        ResultView.printPurchaseCount(manualCount.value(), autoCount.value());
+        ResultView.printLottos(lottos.getLottoList());
+    }
+
+
+    private static void printResult(Lottos lottos, WinningLotto winningLotto, Money money) {
         WinningStatistics winningStatistics = new WinningStatistics(lottos.checkResult(winningLotto));
 
         ResultView.printStatistics(winningStatistics);
-        ResultView.printProfitRate(winningStatistics.profitRate(purchaseAmount));
+        ResultView.printProfitRate(winningStatistics.profitRate(money));
     }
 }

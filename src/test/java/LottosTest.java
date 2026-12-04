@@ -1,34 +1,14 @@
 import domain.Lotto;
 import domain.LottoNumber;
 import domain.Lottos;
-import domain.PurchaseAmount;
 import domain.Rank;
 import domain.WinningLotto;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class LottosTest {
 
-
-    @Test
-    void 구입_금액만큼_로또가_생성된다() {
-        PurchaseAmount purchaseAmount = new PurchaseAmount(14000);
-        Lottos lottos = Lottos.auto(purchaseAmount.ticketCount());
-        assertThat(lottos.size()).isEqualTo(14);
-    }
-
-    @Test
-    void 입력한_번호_그대로_수동_로또가_생성된다() {
-        Lottos manual = Lottos.manual(List.of("1, 2, 3, 4, 5, 6", "7, 8, 9, 10, 11, 12"));
-
-        assertThat(manual.getLottoList()).containsExactly(
-                new Lotto(1, 2, 3, 4, 5, 6),
-                new Lotto(7, 8, 9, 10, 11, 12)
-        );
-    }
 
     @Test
     void 두_로또_묶음을_합치면_앞의_묶음이_먼저_온다() {

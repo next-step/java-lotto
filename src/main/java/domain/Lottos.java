@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Lottos {
 
-    private List<Lotto> lottoList;
+    private final List<Lotto> lottoList;
 
     public Lottos(Lotto... lottos) {
         this(Arrays.stream(lottos).toList());
@@ -17,28 +17,10 @@ public class Lottos {
         this.lottoList = lottoList;
     }
 
-    public static Lottos manual(List<String> numbers) {
-        return new Lottos(numbers.stream()
-                .map(Lotto::new)
-                .toList());
-    }
-
-    public static Lottos auto(LottoCount count) {
-        return new Lottos(generate(count.value()));
-    }
-
     public Lottos merge(Lottos other) {
         List<Lotto> merged = new ArrayList<>(this.lottoList);
         merged.addAll(other.lottoList);
         return new Lottos(merged);
-    }
-
-    private static List<Lotto> generate(int ticketSize) {
-        List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < ticketSize; i++) {
-            lottos.add(new Lotto());
-        }
-        return lottos;
     }
 
 
