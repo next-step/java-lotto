@@ -5,7 +5,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public record LottoNumber(int value) implements Comparable<LottoNumber> {
+public final class LottoNumber implements Comparable<LottoNumber> {
 
     public static final int MIN = 1;
     public static final int MAX = 45;
@@ -14,8 +14,10 @@ public record LottoNumber(int value) implements Comparable<LottoNumber> {
             .mapToObj(LottoNumber::new)
             .collect(Collectors.toUnmodifiableMap(LottoNumber::value, Function.identity()));
 
-    public LottoNumber {
-        validateRange(value);
+    private final int value;
+
+    private LottoNumber(int value) {
+        this.value = value;
     }
 
     public static LottoNumber of(int value) {
@@ -27,6 +29,10 @@ public record LottoNumber(int value) implements Comparable<LottoNumber> {
         if (value < MIN || value > MAX) {
             throw new IllegalArgumentException("Lotto number must be between " + MIN + " and " + MAX + ".");
         }
+    }
+
+    public int value() {
+        return value;
     }
 
     @Override
