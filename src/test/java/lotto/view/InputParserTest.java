@@ -45,4 +45,16 @@ class InputParserTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> InputParser.parseBonusBall(input));
     }
+
+    @Test
+    void 수동으로_구매할_로또_수를_숫자로_변환한다() {
+        assertThat(InputParser.parseManualLottoCount(" 3 ")).isEqualTo(3);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"a", "", "3장"})
+    void 수동으로_구매할_로또_수가_숫자가_아니면_예외가_발생한다(String input) {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> InputParser.parseManualLottoCount(input));
+    }
 }

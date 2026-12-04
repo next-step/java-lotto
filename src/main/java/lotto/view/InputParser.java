@@ -19,6 +19,10 @@ public class InputParser {
                 .toArray();
     }
 
+    public static int parseManualLottoCount(String input) {
+        return toInt(input);
+    }
+
     public static int parseBonusBall(String input) {
         return toInt(input);
     }
