@@ -17,7 +17,7 @@ class WinningLottoTest {
         Lotto winningNumbers = new Lotto(1, 2, 3, 4, 5, 6);
 
         assertThatNoException()
-                .isThrownBy(() -> new WinningLotto(winningNumbers, new LottoNumber(7)));
+                .isThrownBy(() -> new WinningLotto(winningNumbers, LottoNumber.of(7)));
     }
 
     @ParameterizedTest
@@ -26,7 +26,7 @@ class WinningLottoTest {
         Lotto winningNumbers = new Lotto(1, 2, 3, 4, 5, 6);
 
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new WinningLotto(winningNumbers, new LottoNumber(bonusBall)));
+                .isThrownBy(() -> new WinningLotto(winningNumbers, LottoNumber.of(bonusBall)));
     }
 
     @ParameterizedTest
@@ -38,7 +38,7 @@ class WinningLottoTest {
             "1, 2, 10, 11, 12, 13   | MISS"
     })
     void 로또를_전달받아_등수를_반환한다(String userNumbers, Rank expected) {
-        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), new LottoNumber(7));
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.of(7));
         Lotto userLotto = new Lotto(toNumbers(userNumbers));
 
         assertThat(winningLotto.match(userLotto)).isEqualTo(expected);

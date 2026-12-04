@@ -33,7 +33,7 @@ class LottosTest {
                 new Lotto(1, 2, 3, 4, 5, 8),
                 new Lotto(1, 2, 3, 13, 14, 15)
         ));
-        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), new LottoNumber(7));
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.of(7));
 
         LottoResult result = lottos.getResult(winningLotto);
 

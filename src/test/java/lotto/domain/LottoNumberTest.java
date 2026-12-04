@@ -13,11 +13,16 @@ class LottoNumberTest {
     @ValueSource(ints = {-1, 0, 46})
     void 범위를_벗어나면_예외가_발생한다(int number) {
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new LottoNumber(number));
+                .isThrownBy(() -> LottoNumber.of(number));
     }
 
     @Test
     void 같은_숫자면_같은_로또_번호다() {
-        assertThat(new LottoNumber(7)).isEqualTo(new LottoNumber(7));
+        assertThat(LottoNumber.of(7)).isEqualTo(LottoNumber.of(7));
+    }
+
+    @Test
+    void 같은_숫자의_로또_번호는_미리_생성해_둔_인스턴스를_재사용한다() {
+        assertThat(LottoNumber.of(7)).isSameAs(LottoNumber.of(7));
     }
 }

@@ -15,7 +15,7 @@ class LottoTest {
 
     @Test
     void 로또_번호_목록으로_생성한다() {
-        List<LottoNumber> numbers = IntStream.rangeClosed(1, 6).mapToObj(LottoNumber::new).toList();
+        List<LottoNumber> numbers = IntStream.rangeClosed(1, 6).mapToObj(LottoNumber::of).toList();
 
         assertThat(new Lotto(numbers).getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
     }
@@ -69,7 +69,7 @@ class LottoTest {
     void 특정_로또_번호를_포함하는지_반환한다(int number, boolean expected) {
         Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(lotto.contains(new LottoNumber(number))).isEqualTo(expected);
+        assertThat(lotto.contains(LottoNumber.of(number))).isEqualTo(expected);
     }
 
     private int[] toNumbers(String numbers) {
