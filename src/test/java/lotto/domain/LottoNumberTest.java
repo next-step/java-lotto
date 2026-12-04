@@ -30,8 +30,7 @@ public class LottoNumberTest {
     @DisplayName("같은 숫자면 같은 로또 번호다. (3 과 3 → 같음, 3 과 4 → 다름)")
     @Test
     public void test_3() {
-        assertThat(LottoNumber.valueOf(3)).isEqualTo(LottoNumber.valueOf(3));
-        assertThat(LottoNumber.valueOf(3)).hasSameHashCodeAs(LottoNumber.valueOf(3));
+        assertThat(LottoNumber.valueOf(3)).isSameAs(LottoNumber.valueOf(3));
         assertThat(LottoNumber.valueOf(3)).isNotEqualTo(LottoNumber.valueOf(4));
     }
 
