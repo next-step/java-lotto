@@ -16,6 +16,10 @@ public class OutputView {
         lottos.forEach(lotto -> System.out.println(OutputFormatter.formatLotto(lotto)));
     }
 
+    public static void printError(String message) {
+        System.out.println("[ERROR] " + message);
+    }
+
     public static void printResult(LottoResult result, PurchaseAmount purchaseAmount) {
         System.out.println();
         System.out.println("당첨 통계");

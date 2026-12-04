@@ -1,8 +1,6 @@
 package lotto.view;
 
-import java.util.List;
 import java.util.Scanner;
-import java.util.stream.Stream;
 
 public class InputView {
 
@@ -22,12 +20,13 @@ public class InputView {
         return InputParser.parseManualLottoCount(SCANNER.nextLine());
     }
 
-    public static List<int[]> readManualLottoNumbers(int manualLottoCount) {
+    public static void printManualLottoNumbersGuide() {
         System.out.println();
         System.out.println("수동으로 구매할 번호를 입력해 주세요.");
-        return Stream.generate(() -> InputParser.parseNumbers(SCANNER.nextLine()))
-                .limit(manualLottoCount)
-                .toList();
+    }
+
+    public static int[] readLottoNumbers() {
+        return InputParser.parseNumbers(SCANNER.nextLine());
     }
 
     public static int[] readWinningNumbers() {
