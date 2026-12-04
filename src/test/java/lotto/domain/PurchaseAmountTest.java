@@ -52,4 +52,13 @@ class PurchaseAmountTest {
     void 수동_구매_개수를_전달받아_자동_구매_개수를_반환한다(int amount, int manualLottoCount, int expected) {
         assertThat(new PurchaseAmount(amount).getAutoLottoCount(new ManualLottoCount(manualLottoCount))).isEqualTo(expected);
     }
+
+    @ParameterizedTest
+    @ValueSource(ints = {15, 100})
+    void 수동_구매_개수가_구매_가능한_로또_개수보다_많으면_예외가_발생한다(int manualLottoCount) {
+        PurchaseAmount purchaseAmount = new PurchaseAmount(14000);
+
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> purchaseAmount.getAutoLottoCount(new ManualLottoCount(manualLottoCount)));
+    }
 }

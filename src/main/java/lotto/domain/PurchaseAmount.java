@@ -18,7 +18,14 @@ public class PurchaseAmount {
     }
 
     public int getAutoLottoCount(ManualLottoCount manualLottoCount) {
+        validateManualLottoCount(manualLottoCount);
         return getLottoCount() - manualLottoCount.value();
+    }
+
+    private void validateManualLottoCount(ManualLottoCount manualLottoCount) {
+        if (manualLottoCount.value() > getLottoCount()) {
+            throw new IllegalArgumentException("Manual lotto count must not exceed " + getLottoCount() + ".");
+        }
     }
 
     public int getSpentAmount() {
