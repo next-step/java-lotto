@@ -1,7 +1,6 @@
 package lotto.view;
 
 import java.util.Scanner;
-import lotto.domain.Lotto;
 
 public class InputView {
 
@@ -21,8 +20,8 @@ public class InputView {
         return InputParser.parseNumbers(SCANNER.nextLine());
     }
 
-    public static int readBonusBall(Lotto winningLotto) {
+    public static int readBonusBall() {
         System.out.println("보너스 볼을 입력해 주세요.");
-        return InputParser.parseBonusBall(SCANNER.nextLine(), winningLotto);
+        return InputParser.parseBonusBall(SCANNER.nextLine());
     }
 }
