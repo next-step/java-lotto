@@ -50,6 +50,6 @@ class PurchaseAmountTest {
             "14000, 14, 0"
     })
     void 수동_구매_개수를_전달받아_자동_구매_개수를_반환한다(int amount, int manualLottoCount, int expected) {
-        assertThat(new PurchaseAmount(amount).getAutoLottoCount(manualLottoCount)).isEqualTo(expected);
+        assertThat(new PurchaseAmount(amount).getAutoLottoCount(new ManualLottoCount(manualLottoCount))).isEqualTo(expected);
     }
 }
