@@ -1,4 +1,5 @@
 import domain.Lotto;
+import domain.LottoNumber;
 import domain.Lottos;
 import domain.Rank;
 import domain.WinningLotto;
@@ -10,9 +11,16 @@ public class LottosTest {
 
 
     @Test
-    void 구입_금액만큼_로또가_생성된다() {
-        Lottos lottos = new Lottos(14000);
-        assertThat(lottos.size()).isEqualTo(14);
+    void 두_로또_묶음을_합치면_앞의_묶음이_먼저_온다() {
+        Lottos manual = new Lottos(new Lotto(1, 2, 3, 4, 5, 6));
+        Lottos auto = new Lottos(new Lotto(7, 8, 9, 10, 11, 12));
+
+        Lottos merged = manual.merge(auto);
+
+        assertThat(merged.getLottoList()).containsExactly(
+                new Lotto(1, 2, 3, 4, 5, 6),
+                new Lotto(7, 8, 9, 10, 11, 12)
+        );
     }
 
 
@@ -23,7 +31,7 @@ public class LottosTest {
                 new Lotto("1,2,3,10,11,12"),
                 new Lotto("40,41,42,43,44,45")
         );
-        WinningLotto winningLotto = new WinningLotto(7, 1, 2, 3, 4, 5, 6);
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.valueOf(7));
 
         assertThat(lottos.checkResult(winningLotto)).containsExactly(Rank.FIRST, Rank.FIFTH, Rank.MISS);
     }

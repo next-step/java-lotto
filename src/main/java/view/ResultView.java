@@ -10,8 +10,9 @@ import java.util.List;
 public class ResultView {
 
 
-    public static void printPurchaseCount(int count) {
-        System.out.println(count + "개를 구매했습니다.");
+    public static void printPurchaseCount(int manualCount, int autoCount) {
+        System.out.println();
+        System.out.println("수동으로 " + manualCount + "장, 자동으로 " + autoCount + "개를 구매했습니다.");
     }
 
     public static void printLottos(List<Lotto> lottos) {

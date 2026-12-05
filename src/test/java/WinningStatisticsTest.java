@@ -1,4 +1,5 @@
 import domain.Lotto;
+import domain.LottoNumber;
 import domain.Lottos;
 import domain.Rank;
 import domain.WinningLotto;
@@ -31,7 +32,7 @@ public class WinningStatisticsTest {
 
     @Test
     void 총_수익률은_총_상금_나누기_구입_금액이다() {
-        WinningLotto winningLotto = new WinningLotto(7, 1, 2, 3, 4, 5, 6);
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.valueOf(7));
         Lottos lottos = new Lottos(new Lotto(1, 2, 3, 10, 11, 12));
 
         WinningStatistics statistics = new WinningStatistics(lottos.checkResult(winningLotto));

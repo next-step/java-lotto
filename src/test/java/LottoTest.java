@@ -63,8 +63,8 @@ public class LottoTest {
 
         assertThat(lotto.getNumbers())
                 .containsExactly(
-                        new LottoNumber(1), new LottoNumber(2), new LottoNumber(3),
-                        new LottoNumber(4), new LottoNumber(5), new LottoNumber(6)
+                        LottoNumber.valueOf(1), LottoNumber.valueOf(2), LottoNumber.valueOf(3),
+                        LottoNumber.valueOf(4), LottoNumber.valueOf(5), LottoNumber.valueOf(6)
                 );
     }
 
@@ -72,8 +72,8 @@ public class LottoTest {
     void 특정_번호_포함_여부를_반환한다() {
         Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(lotto.contains(new LottoNumber(1))).isTrue();
-        assertThat(lotto.contains(new LottoNumber(7))).isFalse();
+        assertThat(lotto.contains(LottoNumber.valueOf(1))).isTrue();
+        assertThat(lotto.contains(LottoNumber.valueOf(7))).isFalse();
     }
 
     @Test
