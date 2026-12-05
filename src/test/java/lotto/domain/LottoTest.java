@@ -54,7 +54,7 @@ public class LottoTest {
     public void test_6() {
         Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(lotto.contains(new LottoNumber(3))).isTrue();
-        assertThat(lotto.contains(new LottoNumber(7))).isFalse();
+        assertThat(lotto.contains(LottoNumber.valueOf(3))).isTrue();
+        assertThat(lotto.contains(LottoNumber.valueOf(7))).isFalse();
     }
 }

@@ -16,17 +16,17 @@ public class WinningLottoTest {
     @DisplayName("보너스 볼은 당첨 번호 6개와 다른 숫자이다. ([1~6] + 6 → 실패 / [1~6] + 7 → 성공)")
     @Test
     public void test_1() {
-        assertThatThrownBy(() -> new WinningLotto(WINNING_NUMBERS, new LottoNumber(6)))
+        assertThatThrownBy(() -> new WinningLotto(WINNING_NUMBERS, LottoNumber.valueOf(6)))
                 .isInstanceOf(RuntimeException.class);
         assertThatNoException()
-                .isThrownBy(() -> new WinningLotto(WINNING_NUMBERS, new LottoNumber(7)));
+                .isThrownBy(() -> new WinningLotto(WINNING_NUMBERS, LottoNumber.valueOf(7)));
     }
 
     @DisplayName("보너스 볼은 1~45 외의 숫자를 가질 수 없다. ([1~6] + 0 → 실패 / [1~6] + 46 → 실패) (LottoNumber가 검증)")
     @ParameterizedTest
     @ValueSource(ints = {0, 46})
     public void test_2(int bonusNumber) {
-        assertThatThrownBy(() -> new WinningLotto(WINNING_NUMBERS, new LottoNumber(bonusNumber)))
+        assertThatThrownBy(() -> new WinningLotto(WINNING_NUMBERS, LottoNumber.valueOf(bonusNumber)))
                 .isInstanceOf(RuntimeException.class);
     }
 

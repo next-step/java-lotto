@@ -15,7 +15,7 @@ public class LottoNumberTest {
     @ParameterizedTest
     @ValueSource(ints = {1, 45})
     public void test_1(int number) {
-        assertThatCode(() -> new LottoNumber(number))
+        assertThatCode(() -> LottoNumber.valueOf(number))
                 .doesNotThrowAnyException();
     }
 
@@ -23,27 +23,26 @@ public class LottoNumberTest {
     @ParameterizedTest
     @ValueSource(ints = {0, 46})
     public void test_2(int number) {
-        assertThatThrownBy(() -> new LottoNumber(number))
+        assertThatThrownBy(() -> LottoNumber.valueOf(number))
                 .isInstanceOf(RuntimeException.class);
     }
 
     @DisplayName("같은 숫자면 같은 로또 번호다. (3 과 3 → 같음, 3 과 4 → 다름)")
     @Test
     public void test_3() {
-        assertThat(new LottoNumber(3)).isEqualTo(new LottoNumber(3));
-        assertThat(new LottoNumber(3)).hasSameHashCodeAs(new LottoNumber(3));
-        assertThat(new LottoNumber(3)).isNotEqualTo(new LottoNumber(4));
+        assertThat(LottoNumber.valueOf(3)).isSameAs(LottoNumber.valueOf(3));
+        assertThat(LottoNumber.valueOf(3)).isNotEqualTo(LottoNumber.valueOf(4));
     }
 
     @DisplayName("숫자 그대로 출력된다. (7 → \"7\")")
     @Test
     public void test_4() {
-        assertThat(new LottoNumber(7)).hasToString("7");
+        assertThat(LottoNumber.valueOf(7)).hasToString("7");
     }
 
     @DisplayName("번호끼리 크기를 비교할 수 있다. (3 < 4)")
     @Test
     public void test_5() {
-        assertThat(new LottoNumber(3)).isLessThan(new LottoNumber(4));
+        assertThat(LottoNumber.valueOf(3)).isLessThan(LottoNumber.valueOf(4));
     }
 }

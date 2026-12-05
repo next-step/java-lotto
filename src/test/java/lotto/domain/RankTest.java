@@ -16,7 +16,7 @@ public class RankTest {
     public void test_1(int matchCount, boolean matchBonus) {
         Rank rank = Rank.from(matchCount, matchBonus);
         assertThat(rank).isEqualTo(Rank.MISS);
-        assertThat(rank.getMoney()).isEqualTo(0);
+        assertThat(rank.getMoney()).isEqualTo(new Money(0));
     }
 
     @DisplayName("당첨 번호 3개 일치 5등, 5_000원 당첨 (3, false → 5등 / 3, true → 5등)")
@@ -25,7 +25,7 @@ public class RankTest {
     public void test_2(boolean matchBonus) {
         Rank rank = Rank.from(3, matchBonus);
         assertThat(rank).isEqualTo(Rank.FIFTH);
-        assertThat(rank.getMoney()).isEqualTo(5_000);
+        assertThat(rank.getMoney()).isEqualTo(new Money(5_000));
     }
 
     @DisplayName("당첨 번호 4개 일치 4등, 50_000원 당첨 (4, false → 4등 / 4, true → 4등)")
@@ -34,7 +34,7 @@ public class RankTest {
     public void test_3(boolean matchBonus) {
         Rank rank = Rank.from(4, matchBonus);
         assertThat(rank).isEqualTo(Rank.FOURTH);
-        assertThat(rank.getMoney()).isEqualTo(50_000);
+        assertThat(rank.getMoney()).isEqualTo(new Money(50_000));
     }
 
     @DisplayName("당첨 번호 5개 일치 + 보너스 볼 불일치 3등, 1_500_000원 당첨 (5, false → 3등)")
@@ -42,7 +42,7 @@ public class RankTest {
     public void test_4() {
         Rank rank = Rank.from(5, false);
         assertThat(rank).isEqualTo(Rank.THIRD);
-        assertThat(rank.getMoney()).isEqualTo(1_500_000);
+        assertThat(rank.getMoney()).isEqualTo(new Money(1_500_000));
     }
 
     @DisplayName("당첨 번호 5개 일치 + 보너스 볼 일치 2등, 30_000_000원 당첨 (5, true → 2등)")
@@ -50,7 +50,7 @@ public class RankTest {
     public void test_5() {
         Rank rank = Rank.from(5, true);
         assertThat(rank).isEqualTo(Rank.SECOND);
-        assertThat(rank.getMoney()).isEqualTo(30_000_000);
+        assertThat(rank.getMoney()).isEqualTo(new Money(30_000_000));
     }
 
     @DisplayName("당첨 번호 6개 일치 1등, 2_000_000_000원 당첨 (6, false → 1등)")
@@ -58,6 +58,6 @@ public class RankTest {
     public void test_6() {
         Rank rank = Rank.from(6, false);
         assertThat(rank).isEqualTo(Rank.FIRST);
-        assertThat(rank.getMoney()).isEqualTo(2_000_000_000);
+        assertThat(rank.getMoney()).isEqualTo(new Money(2_000_000_000));
     }
 }

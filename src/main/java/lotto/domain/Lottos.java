@@ -1,31 +1,14 @@
 package lotto.domain;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 public class Lottos {
 
-    private static final LottoNumberGenerator GENERATOR = new LottoNumberGenerator();
-
     private final List<Lotto> lottos;
-
-    public Lottos(int purchaseAmount) {
-        this(new PurchaseAmount(purchaseAmount));
-    }
-
-    public Lottos(PurchaseAmount purchaseAmount) {
-        this(createLottos(purchaseAmount));
-    }
 
     public Lottos(List<Lotto> lottos) {
         validateNotEmpty(lottos);
         this.lottos = List.copyOf(lottos);
-    }
-
-    private static List<Lotto> createLottos(PurchaseAmount purchaseAmount) {
-        return Stream.generate(() -> new Lotto(GENERATOR.generate()))
-                .limit(purchaseAmount.lottoCount())
-                .toList();
     }
 
     private static void validateNotEmpty(List<Lotto> lottos) {

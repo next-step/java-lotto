@@ -7,13 +7,13 @@ import java.util.List;
 public class Lotto {
 
     public static final int NUMBERS_SIZE = 6;
-    public static final int PRICE = 1000;
+    public static final Money PRICE = new Money(1000);
 
     private final List<LottoNumber> numbers;
 
     public Lotto(int... numbers) {
         this(Arrays.stream(numbers)
-                .mapToObj(LottoNumber::new)
+                .mapToObj(LottoNumber::valueOf)
                 .toList());
     }
 

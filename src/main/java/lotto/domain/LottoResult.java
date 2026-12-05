@@ -23,18 +23,17 @@ public class LottoResult {
                 .count();
     }
 
-    public long totalPrize() {
+    public Money totalPrize() {
         return ranks.stream()
-                .mapToLong(Rank::getMoney)
-                .sum();
+                .map(Rank::getMoney)
+                .reduce(Money.ZERO, Money::plus);
     }
 
-    public double profitRate() {
-        double profitRate = (double) totalPrize() / purchaseAmount();
-        return Math.floor(profitRate * 100) / 100;
+    public ProfitRate profitRate() {
+        return new ProfitRate(totalPrize(), purchaseAmount());
     }
 
-    private int purchaseAmount() {
-        return ranks.size() * Lotto.PRICE;
+    private Money purchaseAmount() {
+        return Lotto.PRICE.times(ranks.size());
     }
 }

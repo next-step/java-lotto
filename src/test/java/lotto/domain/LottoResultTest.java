@@ -3,8 +3,6 @@ package lotto.domain;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,7 +24,7 @@ public class LottoResultTest {
     public void test_2() {
         LottoResult result = new LottoResult(List.of(Rank.FIFTH));
 
-        assertThat(result.totalPrize()).isEqualTo(5_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(5_000L));
     }
 
     @DisplayName("총 상금은 long으로 계산한다. (1등 2장 → 4000000000원)")
@@ -34,40 +32,30 @@ public class LottoResultTest {
     public void test_3() {
         LottoResult result = new LottoResult(List.of(Rank.FIRST, Rank.FIRST));
 
-        assertThat(result.totalPrize()).isEqualTo(4_000_000_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(4_000_000_000L));
     }
 
-    @DisplayName("수익률은 총 상금 / (구입 장수 × 1000) (5000 / 14000 → 0.35, 버림)")
+    @DisplayName("구입 장수로 구입 금액을 계산해 수익률을 만든다. (5등 1장 → 1000원 기준 5.0)")
     @Test
     public void test_4() {
-        List<Rank> ranks = new ArrayList<>(Collections.nCopies(13, Rank.MISS));
-        ranks.add(Rank.FIFTH);
-        LottoResult result = new LottoResult(ranks);
+        LottoResult result = new LottoResult(List.of(Rank.FIFTH));
 
-        assertThat(result.profitRate()).isEqualTo(0.35);
-    }
-
-    @DisplayName("당첨이 없을 때 수익률 (0원 → 0.0)")
-    @Test
-    public void test_5() {
-        LottoResult result = new LottoResult(List.of(Rank.MISS));
-
-        assertThat(result.profitRate()).isEqualTo(0.0);
+        assertThat(result.profitRate().getRate()).isEqualTo(5.0);
     }
 
     @DisplayName("등수 목록이 비어 있으면 예외 ([] → 실패)")
     @Test
-    public void test_6() {
+    public void test_5() {
         assertThatThrownBy(() -> new LottoResult(List.of()))
                 .isInstanceOf(RuntimeException.class);
     }
 
     @DisplayName("2등도 총 상금에 포함된다. (2등 1장 → 30000000원)")
     @Test
-    public void test_7() {
+    public void test_6() {
         LottoResult result = new LottoResult(List.of(Rank.SECOND));
 
         assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
-        assertThat(result.totalPrize()).isEqualTo(30_000_000L);
+        assertThat(result.totalPrize()).isEqualTo(new Money(30_000_000L));
     }
 }
