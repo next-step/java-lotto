@@ -12,7 +12,9 @@ public class ResultView {
 
     public static void viewLottos(LottoCount lottoCount, Lottos lottos) {
         System.out.println();
-        System.out.println("수동으로 " + lottoCount.manualCount() + "장, 자동으로 " + lottoCount.autoCount() + "개를 구매했습니다.");
+        int manualCount = lottoCount.manualCount();
+        int autoCount = lottos.count() - manualCount;
+        System.out.println("수동으로 " + manualCount + "장, 자동으로 " + autoCount + "개를 구매했습니다.");
         lottos.getLottos().forEach(lotto -> System.out.println(lotto.getNumbers()));
     }
 

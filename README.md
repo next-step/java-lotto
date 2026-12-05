@@ -64,7 +64,6 @@
 #### PurchaseAmount가 수동 장수까지 맡던 것을 분리 (금액은 PurchaseAmount, 장수는 LottoCount)
 - [x] 수동 장수가 0 미만이면 예외 (14장 중 수동 -1장 → 실패)
 - [x] 수동 장수가 전체 장수보다 많으면 예외 (14장 중 수동 15장 → 실패)
-- [x] 자동 장수를 알 수 있다. (14장 중 수동 3장 → 자동 11장 / 수동 0장 → 14장 / 수동 14장 → 0장)
 
 ### Lottos
 #### 생성 책임은 LottosGenerator로 분리하고, Lottos는 만들어진 로또 목록만 담당 (리뷰 반영)
@@ -185,10 +184,8 @@ classDiagram
         -List~LottosGenerator~ generators
     }
     class LottoCount {
-        -int totalCount
         -int manualCount
         +manualCount() int
-        +autoCount() int
     }
 
     Lottos "1" *-- "1..*" Lotto

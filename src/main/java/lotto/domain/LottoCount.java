@@ -2,7 +2,6 @@ package lotto.domain;
 
 public class LottoCount {
 
-    private final int totalCount;
     private final int manualCount;
 
     public LottoCount(PurchaseAmount purchaseAmount, int manualCount) {
@@ -11,7 +10,6 @@ public class LottoCount {
 
     public LottoCount(int totalCount, int manualCount) {
         validateManualCount(totalCount, manualCount);
-        this.totalCount = totalCount;
         this.manualCount = manualCount;
     }
 
@@ -23,9 +21,5 @@ public class LottoCount {
 
     public int manualCount() {
         return manualCount;
-    }
-
-    public int autoCount() {
-        return totalCount - manualCount;
     }
 }
