@@ -57,13 +57,19 @@ public class LottoTest {
 	void 로또가_번호를_포함하면_true를_반환한다() {
 		Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-		assertThat(lotto.contains(new LottoNumber(6))).isTrue();
+		assertThat(lotto.contains(LottoNumber.of(6))).isTrue();
 	}
 
 	@Test
 	void 로또가_번호를_포함하지_않으면_false를_반환한다() {
 		Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-		assertThat(lotto.contains(new LottoNumber(7))).isFalse();
+		assertThat(lotto.contains(LottoNumber.of(7))).isFalse();
+	}
+
+	@Test
+	void 로또_번호_문자열이_null이면_예외를_발생한다() {
+		assertThatThrownBy(() -> new Lotto((String)null))
+			.isInstanceOf(IllegalArgumentException.class);
 	}
 }

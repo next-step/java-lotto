@@ -5,6 +5,8 @@ import static java.util.Collections.*;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 public class Lotto {
 
@@ -35,8 +37,10 @@ public class Lotto {
 
 	private static List<LottoNumber> parse(String numbers) {
 		List<LottoNumber> lottoNumberList = new ArrayList<>();
-		for (String lottoNumber : numbers.split(",")) {
-			lottoNumberList.add(new LottoNumber(lottoNumber));
+		String nonNullNumbers = Optional.ofNullable(numbers)
+			.orElseThrow(() -> new IllegalArgumentException("로또 번호를 입력해야 합니다."));
+		for (String lottoNumber : nonNullNumbers.split(",")) {
+			lottoNumberList.add(LottoNumber.of(lottoNumber));
 		}
 		return lottoNumberList;
 	}
@@ -44,7 +48,7 @@ public class Lotto {
 	private static List<LottoNumber> toLottoNumbers(int... numbers) {
 		List<LottoNumber> lottoNumbers = new ArrayList<>();
 		for (int number : numbers) {
-			lottoNumbers.add(new LottoNumber(number));
+			lottoNumbers.add(LottoNumber.of(number));
 		}
 		return lottoNumbers;
 	}
@@ -72,4 +76,17 @@ public class Lotto {
 		return lottoNumbers.contains(number);
 	}
 
+	@Override
+	public boolean equals(Object other) {
+		if (other == null || getClass() != other.getClass()) {
+			return false;
+		}
+		Lotto lotto = (Lotto)other;
+		return lottoNumbers.equals(lotto.lottoNumbers);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hashCode(lottoNumbers);
+	}
 }

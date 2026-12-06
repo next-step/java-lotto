@@ -10,8 +10,8 @@ public class LottoGenerator {
 	private static final List<LottoNumber> ALL_NUMBERS = new ArrayList<>();
 
 	static {
-		for (int i = 1; i < 46; i++) {
-			ALL_NUMBERS.add(new LottoNumber(i));
+		for (int number = 1; number < 46; number++) {
+			ALL_NUMBERS.add(LottoNumber.of(number));
 		}
 	}
 

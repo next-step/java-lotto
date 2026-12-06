@@ -17,7 +17,7 @@ public class LottoResultTest {
 			ranks.add(Rank.MISS);
 		}
 		LottoResult result = new LottoResult(ranks);
-		assertThat(result.profitRate(14000)).isEqualTo(0.35);
+		assertThat(result.profitRate(new Money(14000))).isEqualTo(0.35);
 	}
 
 	@Test

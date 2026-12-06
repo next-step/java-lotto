@@ -7,12 +7,15 @@ import domain.lotto.Lotto;
 import domain.lotto.LottoNumber;
 import domain.lotto.LottoResult;
 import domain.lotto.Lottos;
+import domain.lotto.Money;
+import domain.lotto.PurchaseCount;
 import domain.lotto.Rank;
 
 public class ResultView {
 
-	public static void printLottos(Lottos lottos) {
-		System.out.println(lottos.size() + "개를 구매했습니다.");
+	public static void printLottos(Lottos lottos, PurchaseCount purchaseCount) {
+		System.out.println();
+		System.out.println("수동으로 " + purchaseCount.manualCount() + "장, 자동으로 " + purchaseCount.autoCount() + "개를 구매했습니다.");
 		for (Lotto lotto : lottos.getLottos()) {
 			printLotto(lotto);
 		}
@@ -26,7 +29,7 @@ public class ResultView {
 		System.out.println(numbers);
 	}
 
-	public static void printResult(LottoResult result, int money) {
+	public static void printResult(LottoResult result, Money money) {
 		System.out.println();
 		System.out.println("당첨 통계");
 		System.out.println("---------");
@@ -42,6 +45,10 @@ public class ResultView {
 			return;
 		}
 		System.out.println(rank.getMatchCount() + "개 일치 (" + rank.getPrize() + "원)- " + count + "개");
+	}
+
+	public static void printError(String message) {
+		System.out.println("[ERROR] " + message);
 	}
 
 	private static void printProfitRate(double profitRate) {

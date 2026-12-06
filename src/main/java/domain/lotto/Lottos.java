@@ -7,24 +7,35 @@ public class Lottos {
 
 	private final List<Lotto> lottos;
 
-	private static final int LOTTO_PRICE = 1000;
-
-	public Lottos(int money) {
-		this(buy(money));
+	public Lottos(Money money) {
+		this(buy(money.lottoCount()));
 	}
 
 	public Lottos(List<Lotto> lottos) {
 		this.lottos = lottos;
 	}
 
-	private static List<Lotto> buy(int money) {
+	public static Lottos manual(List<String> manualNumbers) {
 		List<Lotto> lottos = new ArrayList<>();
-		int lottoCount = money / LOTTO_PRICE;
+		for (String numbers : manualNumbers) {
+			lottos.add(new Lotto(numbers));
+		}
+		return new Lottos(lottos);
+	}
+
+	private static List<Lotto> buy(int lottoCount) {
+		List<Lotto> lottos = new ArrayList<>();
 		LottoGenerator lottoGenerator = new LottoGenerator();
 		for (int i = 0; i < lottoCount; i++) {
 			lottos.add(lottoGenerator.generate());
 		}
 		return lottos;
+	}
+
+	public Lottos addAuto(int autoCount) {
+		List<Lotto> merged = new ArrayList<>(lottos);
+		merged.addAll(buy(autoCount));
+		return new Lottos(merged);
 	}
 
 	public List<Lotto> getLottos() {
