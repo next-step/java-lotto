@@ -20,15 +20,8 @@ public class LottoNumber implements Comparable<LottoNumber>{
 
 	private final int number;
 
-	public LottoNumber(int number) {
-		if (number < MIN_NUMBER || number > MAX_NUMBER) {
-			throw new IllegalArgumentException(OUT_OF_RANGE_MESSAGE);
-		}
+	private LottoNumber(int number) {
 		this.number = number;
-	}
-
-	public LottoNumber(String number) {
-		this(Integer.parseInt(number.trim()));
 	}
 
 	public static LottoNumber of(int number) {

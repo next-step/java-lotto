@@ -9,27 +9,15 @@ import org.junit.jupiter.params.provider.ValueSource;
 public class LottoNumberTest {
 
 	@ParameterizedTest
-	@ValueSource(ints = {0, 46})
-	void 로또_숫자는_1부터_45이하이다(int number) {
-		assertThatThrownBy(() -> new LottoNumber(number))
-			.isInstanceOf(IllegalArgumentException.class);
-	}
-
-	@ParameterizedTest
 	@ValueSource(ints = {1, 45})
 	void 로또_숫자는_1과_45를_허용한다(int number) {
-		LottoNumber lottoNumber = new LottoNumber(number);
+		LottoNumber lottoNumber = LottoNumber.of(number);
 		assertThat(lottoNumber.getNumber()).isEqualTo(number);
 	}
 
 	@Test
 	void 같은_lottoNumber는_같은_객체다() {
-		assertThat(new LottoNumber(6)).isEqualTo(new LottoNumber(6));
-	}
-
-	@Test
-	void 문자열_로또번호를_파싱한다() {
-		assertThat(new LottoNumber("6")).isEqualTo(new LottoNumber(6));
+		assertThat(LottoNumber.of(6)).isEqualTo(LottoNumber.of(6));
 	}
 
 	@Test

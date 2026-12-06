@@ -11,7 +11,7 @@ public class LottoGenerator {
 
 	static {
 		for (int i = 1; i < 46; i++) {
-			ALL_NUMBERS.add(new LottoNumber(i));
+			ALL_NUMBERS.add(LottoNumber.of(i));
 		}
 	}
 

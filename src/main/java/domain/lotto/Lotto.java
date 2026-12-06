@@ -36,7 +36,7 @@ public class Lotto {
 	private static List<LottoNumber> parse(String numbers) {
 		List<LottoNumber> lottoNumberList = new ArrayList<>();
 		for (String lottoNumber : numbers.split(",")) {
-			lottoNumberList.add(new LottoNumber(lottoNumber));
+			lottoNumberList.add(LottoNumber.of(lottoNumber));
 		}
 		return lottoNumberList;
 	}
@@ -44,7 +44,7 @@ public class Lotto {
 	private static List<LottoNumber> toLottoNumbers(int... numbers) {
 		List<LottoNumber> lottoNumbers = new ArrayList<>();
 		for (int number : numbers) {
-			lottoNumbers.add(new LottoNumber(number));
+			lottoNumbers.add(LottoNumber.of(number));
 		}
 		return lottoNumbers;
 	}
