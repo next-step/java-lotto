@@ -32,7 +32,7 @@ class LottoMachineTest {
     void resultOf() {
         LottoMachine machine = new LottoMachine(new Money(14000));
 
-        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), new LottoNumber(7));
+        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.of(7));
         LottoResult result = machine.resultOf(winningLotto);
 
         int counted = 0;

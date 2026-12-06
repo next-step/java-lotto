@@ -29,7 +29,7 @@ public class InputView {
 
     public static LottoNumber readBonusBallNumber() {
         System.out.println("보너스 볼을 입력해 주세요.");
-        return new LottoNumber(parseNumber(SCANNER.nextLine()));
+        return LottoNumber.of(parseNumber(SCANNER.nextLine()));
     }
 
     static int[] parseNumbers(String input) {

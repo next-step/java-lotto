@@ -3,7 +3,6 @@ package lotto.domain;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class LottoNumber implements Comparable<LottoNumber> {
@@ -11,19 +10,25 @@ public class LottoNumber implements Comparable<LottoNumber> {
     private static final int MIN_NUMBER = 1;
     private static final int MAX_NUMBER = 45;
 
+    private static final List<LottoNumber> CACHE = IntStream.rangeClosed(MIN_NUMBER, MAX_NUMBER)
+            .mapToObj(LottoNumber::new)
+            .toList();
+
     private final int number;
 
-    public LottoNumber(int number) {
-        if (isOutOfRange(number)) {
-            throw new IllegalArgumentException("로또 번호는 " + MIN_NUMBER + "부터 " + MAX_NUMBER + " 사이여야 합니다: " + number);
-        }
+    private LottoNumber(int number) {
         this.number = number;
     }
 
+    public static LottoNumber of(int number) {
+        if (isOutOfRange(number)) {
+            throw new IllegalArgumentException("로또 번호는 " + MIN_NUMBER + "부터 " + MAX_NUMBER + " 사이여야 합니다: " + number);
+        }
+        return CACHE.get(number - MIN_NUMBER);
+    }
+
     public static List<LottoNumber> all() {
-        return IntStream.rangeClosed(MIN_NUMBER, MAX_NUMBER)
-                .mapToObj(LottoNumber::new)
-                .collect(Collectors.toCollection(ArrayList::new));
+        return new ArrayList<>(CACHE);
     }
 
     public int getNumber() {

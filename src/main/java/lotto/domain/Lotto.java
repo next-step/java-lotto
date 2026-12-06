@@ -61,7 +61,7 @@ public class Lotto {
     private static List<LottoNumber> toLottoNumbers(int... numbers) {
         List<LottoNumber> lottoNumbers = new ArrayList<>();
         for (int number : numbers) {
-            lottoNumbers.add(new LottoNumber(number));
+            lottoNumbers.add(LottoNumber.of(number));
         }
         return lottoNumbers;
     }
