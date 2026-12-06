@@ -1,7 +1,9 @@
 package lotto.manual.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
@@ -10,11 +12,24 @@ import org.junit.jupiter.api.Test;
 public class LottoTicketTest {
 
     @Test
-    @DisplayName("구입 금액으로 살 수 있는 장수만큼 로또를 발급한다.")
-    void 구입_금액으로_로또_발급() {
-        LottoTicket lottoTicket = new LottoTicket(5_500);
+    @DisplayName("발급된 로또 목록을 수정할 수 없도록 보관한다.")
+    void 발급된_로또_보관() {
+        Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
+        List<Lotto> lottos = new ArrayList<>(List.of(lotto));
+        LottoTicket lottoTicket = new LottoTicket(lottos);
 
-        assertThat(lottoTicket.getLottos()).hasSize(5);
+        lottos.clear();
+        assertThat(lottoTicket.getLottos()).containsExactly(lotto);
+        assertThatThrownBy(() -> lottoTicket.getLottos().clear()).isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    @DisplayName("발급된 로또가 없으면 수익률은 0이다.")
+    void 발급된_로또가_없는_경우() {
+        WinningLotto winningLotto = new WinningLotto(List.of(1, 2, 3, 4, 5, 6), 7);
+        LottoTicket emptyTicket = new LottoTicket(List.of());
+
+        assertThat(emptyTicket.statistics(winningLotto).returnRate()).isZero();
     }
 
     @Test
@@ -34,9 +49,9 @@ public class LottoTicketTest {
                 new Lotto(10, 2, 20, 4, 30, 6)
             )
         );
-        LottoDrawResult drawResult = new LottoDrawResult(List.of(1, 2, 3, 4, 5, 6), 7);
+        WinningLotto winningLotto = new WinningLotto(List.of(1, 2, 3, 4, 5, 6), 7);
 
-        LottoStatistics sut = lottoTicket.match(drawResult);
+        LottoStatistics sut = lottoTicket.statistics(winningLotto);
 
         assertThat(sut.getStatistics()).isEqualTo(Map.of(
             LottoRank.FIFTH, 2,
@@ -46,5 +61,6 @@ public class LottoTicketTest {
             LottoRank.FIRST, 1,
             LottoRank.MISS, 3
         ));
+        assertThat(sut.returnRate()).isEqualTo(2_031_610_000.0 / 10_000);
     }
 }

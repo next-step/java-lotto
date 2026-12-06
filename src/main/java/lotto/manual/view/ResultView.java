@@ -17,9 +17,11 @@ public final class ResultView {
     private ResultView() {
     }
 
-    public static void printLottoTicket(LottoTicket lottoTicket) {
+    public static void printLottoTicket(LottoTicket lottoTicket, int manualCount) {
         List<Lotto> lottos = lottoTicket.getLottos();
-        System.out.printf("%d개를 구매했습니다.%n", lottos.size());
+        int autoCount = lottos.size() - manualCount;
+        System.out.println();
+        System.out.printf("수동으로 %d장, 자동으로 %d개를 구매했습니다.%n", manualCount, autoCount);
         for (Lotto lotto : lottos) {
             System.out.println(lotto);
         }
@@ -39,7 +41,7 @@ public final class ResultView {
         }
 
         double returnRate = statistics.returnRate();
-        String displayedRate = BigDecimal.valueOf(returnRate).setScale(2, RoundingMode.DOWN).toPlainString();
+        String displayedRate = BigDecimal.valueOf(returnRate).setScale(2, RoundingMode.HALF_UP).toPlainString();
         String note = returnRate < 1 ? "(기준이 1이기 때문에 결과적으로 손해라는 의미임)" : "";
         System.out.printf("총 수익률은 %s입니다.%s%n", displayedRate, note);
     }

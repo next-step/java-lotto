@@ -9,10 +9,6 @@ public class Lotto {
 
     private final List<LottoNumber> numbers;
 
-    public static int calculateQuantity(int amount) {
-        return amount / PRICE;
-    }
-
     public Lotto(LottoNumberGenerator lottoNumberGenerator) {
         this(lottoNumberGenerator.generate());
     }
@@ -35,10 +31,10 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public LottoRank rank(LottoDrawResult lottoDrawResult) {
+    public LottoRank rank(WinningLotto winningLotto) {
         return LottoRank.valueOf(
-            countMatchingNumbers(lottoDrawResult.getWinningLotto()),
-            isContain(lottoDrawResult.getBonusNumber())
+            countMatchingNumbers(winningLotto.getLotto()),
+            isContain(winningLotto.getBonusNumber())
         );
     }
 

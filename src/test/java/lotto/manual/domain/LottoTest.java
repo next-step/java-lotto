@@ -22,21 +22,13 @@ public class LottoTest {
     @Test
     @DisplayName("당첨 번호와 보너스 번호를 비교해 등수를 반환한다.")
     void 당첨_번호_비교() {
-        LottoDrawResult drawResult = new LottoDrawResult(List.of(1, 2, 3, 4, 5, 6), 7);
+        WinningLotto winningLotto = new WinningLotto(List.of(1, 2, 3, 4, 5, 6), 7);
 
-        assertThat(new Lotto(1, 2, 3, 4, 5, 6).rank(drawResult)).isEqualTo(LottoRank.FIRST);
-        assertThat(new Lotto(1, 2, 3, 4, 5, 7).rank(drawResult)).isEqualTo(LottoRank.SECOND);
-        assertThat(new Lotto(1, 2, 3, 4, 5, 8).rank(drawResult)).isEqualTo(LottoRank.THIRD);
-        assertThat(new Lotto(1, 2, 3, 7, 8, 9).rank(drawResult)).isEqualTo(LottoRank.FIFTH);
-        assertThat(new Lotto(10, 11, 12, 13, 14, 15).rank(drawResult)).isEqualTo(LottoRank.MISS);
-    }
-
-    @Test
-    @DisplayName("가격을 입력받아 해당 금액에 맞는 로또 개수를 반환한다.")
-    void 로또_개수_계산() {
-        assertThat(Lotto.calculateQuantity(1000)).isEqualTo(1);
-        assertThat(Lotto.calculateQuantity(5000)).isEqualTo(5);
-        assertThat(Lotto.calculateQuantity(10000)).isEqualTo(10);
+        assertThat(new Lotto(1, 2, 3, 4, 5, 6).rank(winningLotto)).isEqualTo(LottoRank.FIRST);
+        assertThat(new Lotto(1, 2, 3, 4, 5, 7).rank(winningLotto)).isEqualTo(LottoRank.SECOND);
+        assertThat(new Lotto(1, 2, 3, 4, 5, 8).rank(winningLotto)).isEqualTo(LottoRank.THIRD);
+        assertThat(new Lotto(1, 2, 3, 7, 8, 9).rank(winningLotto)).isEqualTo(LottoRank.FIFTH);
+        assertThat(new Lotto(10, 11, 12, 13, 14, 15).rank(winningLotto)).isEqualTo(LottoRank.MISS);
     }
 
     @Test
