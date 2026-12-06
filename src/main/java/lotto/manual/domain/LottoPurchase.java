@@ -1,7 +1,5 @@
 package lotto.manual.domain;
 
-import java.util.List;
-
 public final class LottoPurchase {
 
     private final LottoBudget budget;
@@ -16,11 +14,11 @@ public final class LottoPurchase {
         this.machine = machine;
     }
 
-    public LottoTicket ticket(List<Lotto> manualLottos) {
-        int manualCount = manualLottos.size();
+    public LottoTicket ticket(Lottos manualLottos) {
+        int manualCount = manualLottos.count();
         budget.validateManualCount(manualCount);
 
         int autoCount = budget.affordableCount() - manualCount;
-        return machine.ticket(manualLottos, autoCount);
+        return new LottoTicket(manualLottos, machine.autoLottos(autoCount));
     }
 }

@@ -11,6 +11,7 @@ import lotto.manual.domain.LottoNumbers;
 import lotto.manual.domain.LottoPurchase;
 import lotto.manual.domain.LottoStatistics;
 import lotto.manual.domain.LottoTicket;
+import lotto.manual.domain.Lottos;
 import lotto.manual.domain.WinningNumbers;
 import lotto.manual.view.InputView;
 import lotto.manual.view.ResultView;
@@ -26,7 +27,7 @@ public class LottoApplication {
             budget.validateManualCount(count);
             return count;
         });
-        List<Lotto> manualLottos = readManualLottos(inputView, manualCount);
+        Lottos manualLottos = readManualLottos(inputView, manualCount);
         LottoPurchase purchase = new LottoPurchase(budget);
         LottoTicket lottoTicket = purchase.ticket(manualLottos);
         ResultView.printLottoTicket(lottoTicket);
@@ -40,9 +41,9 @@ public class LottoApplication {
         ResultView.printWinningStatistics(statistics);
     }
 
-    private static List<Lotto> readManualLottos(InputView inputView, int manualCount) {
+    private static Lottos readManualLottos(InputView inputView, int manualCount) {
         if (manualCount == 0) {
-            return List.of();
+            return new Lottos(List.of());
         }
 
         inputView.printManualNumbersPrompt();
@@ -50,7 +51,7 @@ public class LottoApplication {
         for (int i = 0; i < manualCount; i++) {
             manualLottos.add(readWithRetry(() -> new Lotto(toLottoNumbers(inputView.readLottoNumbers()))));
         }
-        return manualLottos;
+        return new Lottos(manualLottos);
     }
 
     private static LottoNumbers toLottoNumbers(int[] values) {

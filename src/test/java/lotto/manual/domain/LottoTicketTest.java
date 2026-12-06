@@ -17,14 +17,15 @@ public class LottoTicketTest {
         Lotto lotto = new Lotto(new LottoNumbers(IntStream.of(1, 2, 3, 4, 5, 6).mapToObj(LottoNumber::of).toList()));
         List<Lotto> manualLottos = new ArrayList<>(List.of(lotto));
         List<Lotto> autoLottos = new ArrayList<>(List.of(lotto));
-        LottoTicket lottoTicket = new LottoTicket(manualLottos, autoLottos);
+        LottoTicket lottoTicket = new LottoTicket(new Lottos(manualLottos), new Lottos(autoLottos));
 
         manualLottos.clear();
         autoLottos.clear();
         assertThat(lottoTicket.manualLottos()).containsExactly(lotto);
         assertThat(lottoTicket.autoLottos()).containsExactly(lotto);
-        assertThatThrownBy(() -> lottoTicket.manualLottos().clear()).isInstanceOf(UnsupportedOperationException.class);
-        assertThatThrownBy(() -> lottoTicket.autoLottos().clear()).isInstanceOf(UnsupportedOperationException.class);
+        var iterator = lottoTicket.manualLottos().iterator();
+        iterator.next();
+        assertThatThrownBy(iterator::remove).isInstanceOf(UnsupportedOperationException.class);
     }
 
     @Test
@@ -32,7 +33,8 @@ public class LottoTicketTest {
     void 발급된_로또가_없는_경우() {
         LottoNumbers drawnNumbers = new LottoNumbers(IntStream.of(1, 2, 3, 4, 5, 6).mapToObj(LottoNumber::of).toList());
         WinningNumbers winningNumbers = new WinningNumbers(drawnNumbers, LottoNumber.of(7));
-        LottoTicket emptyTicket = new LottoTicket(List.of(), List.of());
+        Lottos emptyLottos = new Lottos(List.of());
+        LottoTicket emptyTicket = new LottoTicket(emptyLottos, emptyLottos);
 
         assertThat(emptyTicket.statistics(winningNumbers).returnRate()).isZero();
     }
@@ -54,7 +56,9 @@ public class LottoTicketTest {
         ).stream()
             .map(values -> new Lotto(new LottoNumbers(values.mapToObj(LottoNumber::of).toList())))
             .toList();
-        LottoTicket lottoTicket = new LottoTicket(lottos.subList(0, 3), lottos.subList(3, lottos.size()));
+        Lottos manualLottos = new Lottos(lottos.subList(0, 3));
+        Lottos autoLottos = new Lottos(lottos.subList(3, lottos.size()));
+        LottoTicket lottoTicket = new LottoTicket(manualLottos, autoLottos);
         LottoNumbers drawnNumbers = new LottoNumbers(IntStream.of(1, 2, 3, 4, 5, 6).mapToObj(LottoNumber::of).toList());
         WinningNumbers winningNumbers = new WinningNumbers(drawnNumbers, LottoNumber.of(7));
 

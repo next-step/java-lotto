@@ -18,16 +18,16 @@ public final class LottoMachine {
         this.selectionCount = selectionCount;
     }
 
-    public LottoTicket ticket(List<Lotto> manualLottos, int autoCount) {
-        if (autoCount < 0) {
+    public Lottos autoLottos(int count) {
+        if (count < 0) {
             throw new IllegalArgumentException("자동 로또 장수는 0 이상이어야 합니다.");
         }
 
-        List<Lotto> autoLottos = new ArrayList<>();
-        for (int i = 0; i < autoCount; i++) {
-            autoLottos.add(lotto());
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            lottos.add(lotto());
         }
-        return new LottoTicket(manualLottos, autoLottos);
+        return new Lottos(lottos);
     }
 
     private Lotto lotto() {

@@ -18,7 +18,7 @@ class LottoPurchaseTest {
     void 구입_금액으로_자동_로또_발급(int paymentAmount, int expectedCount) {
         LottoPurchase purchase = new LottoPurchase(new LottoBudget(paymentAmount));
 
-        assertThat(purchase.ticket(List.of()).autoLottos()).hasSize(expectedCount);
+        assertThat(purchase.ticket(new Lottos(List.of())).autoCount()).isEqualTo(expectedCount);
     }
 
     @Test
@@ -33,7 +33,7 @@ class LottoPurchaseTest {
             .map(values -> new Lotto(new LottoNumbers(values.mapToObj(LottoNumber::of).toList())))
             .toList();
 
-        LottoTicket ticket = purchase.ticket(manualLottos);
+        LottoTicket ticket = purchase.ticket(new Lottos(manualLottos));
 
         assertThat(ticket.manualLottos()).containsExactlyElementsOf(manualLottos);
         assertThat(ticket.autoLottos()).hasSize(11);
@@ -45,7 +45,7 @@ class LottoPurchaseTest {
         LottoPurchase purchase = new LottoPurchase(new LottoBudget(1_000));
         Lotto manualLotto = new Lotto(new LottoNumbers(IntStream.of(1, 2, 3, 4, 5, 6).mapToObj(LottoNumber::of).toList()));
 
-        LottoTicket ticket = purchase.ticket(List.of(manualLotto));
+        LottoTicket ticket = purchase.ticket(new Lottos(List.of(manualLotto)));
 
         assertThat(ticket.manualLottos()).containsExactly(manualLotto);
         assertThat(ticket.autoLottos()).isEmpty();
@@ -60,7 +60,7 @@ class LottoPurchaseTest {
             new Lotto(new LottoNumbers(IntStream.of(7, 8, 9, 10, 11, 12).mapToObj(LottoNumber::of).toList()))
         );
 
-        assertThatThrownBy(() -> purchase.ticket(manualLottos)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> purchase.ticket(new Lottos(manualLottos))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -68,7 +68,7 @@ class LottoPurchaseTest {
     void 잔돈을_제외한_수익률() {
         List<LottoNumber> candidates = IntStream.of(1, 2, 3, 4, 5, 6).mapToObj(LottoNumber::of).toList();
         LottoMachine machine = new LottoMachine(candidates, 6);
-        LottoTicket ticket = new LottoPurchase(new LottoBudget(5_500), machine).ticket(List.of());
+        LottoTicket ticket = new LottoPurchase(new LottoBudget(5_500), machine).ticket(new Lottos(List.of()));
         LottoNumbers drawnNumbers = new LottoNumbers(IntStream.of(1, 2, 3, 8, 9, 10).mapToObj(LottoNumber::of).toList());
         WinningNumbers winningNumbers = new WinningNumbers(drawnNumbers, LottoNumber.of(11));
 
