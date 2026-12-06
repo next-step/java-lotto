@@ -68,12 +68,11 @@ public class InputView {
     }
 
     private static <T> T readUntilValid(Supplier<T> reader) {
-        while (true) {
-            try {
-                return reader.get();
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
+        try {
+            return reader.get();
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return readUntilValid(reader);
         }
     }
 
