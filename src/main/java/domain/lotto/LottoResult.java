@@ -24,8 +24,8 @@ public class LottoResult {
 
 	public int countOf(Rank rank) {
 		int count = 0;
-		for (Rank r : ranks) {
-			count += r.matchRank(rank);
+		for (Rank each : ranks) {
+			count += each.matchRank(rank);
 		}
 		return count;
 	}

@@ -32,7 +32,7 @@
 
 ## 리팩터링 (테스트 추가 없음)
 
-- [ ] 축약된 이름을 풀어 쓴다 (LottoResult의 r -> rank, equals의 o -> other)
+- [x] 축약된 이름을 풀어 쓴다 (LottoResult의 r -> rank, equals의 o -> other)
 
 ## UI (테스트 제외)
 
