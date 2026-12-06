@@ -16,4 +16,10 @@ public class PurchaseCountTest {
 		assertThatThrownBy(() -> new PurchaseCount(14, 15))
 			.isInstanceOf(IllegalArgumentException.class);
 	}
+
+	@Test
+	void 수동_개수가_음수면_예외를_발생한다() {
+		assertThatThrownBy(() -> new PurchaseCount(14, -1))
+			.isInstanceOf(IllegalArgumentException.class);
+	}
 }
