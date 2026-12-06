@@ -5,6 +5,7 @@ import static java.util.Collections.*;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 
 public class Lotto {
 
@@ -72,4 +73,17 @@ public class Lotto {
 		return lottoNumbers.contains(number);
 	}
 
+	@Override
+	public boolean equals(Object other) {
+		if (other == null || getClass() != other.getClass()) {
+			return false;
+		}
+		Lotto lotto = (Lotto)other;
+		return lottoNumbers.equals(lotto.lottoNumbers);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hashCode(lottoNumbers);
+	}
 }

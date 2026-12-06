@@ -27,4 +27,14 @@ public class LottosTest {
 		assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
 		assertThat(result.profitRate(new Money(2000))).isEqualTo(15000.0);
 	}
+
+	@Test
+	void 수동_번호_문자열들로_로또들을_만든다() {
+		Lottos lottos = Lottos.manual(List.of("1, 2, 3, 4, 5, 6", "7, 8, 9, 10, 11, 12"));
+
+		assertThat(lottos.getLottos()).containsExactly(
+			new Lotto(1, 2, 3, 4, 5, 6),
+			new Lotto(7, 8, 9, 10, 11, 12)
+		);
+	}
 }

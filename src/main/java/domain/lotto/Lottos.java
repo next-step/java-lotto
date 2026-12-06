@@ -15,6 +15,14 @@ public class Lottos {
 		this.lottos = lottos;
 	}
 
+	public static Lottos manual(List<String> manualNumbers) {
+		List<Lotto> lottos = new ArrayList<>();
+		for (String numbers : manualNumbers) {
+			lottos.add(new Lotto(numbers));
+		}
+		return new Lottos(lottos);
+	}
+
 	private static List<Lotto> buy(int lottoCount) {
 		List<Lotto> lottos = new ArrayList<>();
 		LottoGenerator lottoGenerator = new LottoGenerator();
