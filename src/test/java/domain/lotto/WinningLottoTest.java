@@ -27,4 +27,11 @@ public class WinningLottoTest {
 
 		assertThat(winningLotto.rank(new Lotto(1, 2, 3, 4, 5, 8))).isEqualTo(Rank.THIRD);
 	}
+
+	@Test
+	void 숫자_보너스_볼로_당첨_로또를_만든다() {
+		WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), 7);
+
+		assertThat(winningLotto.rank(new Lotto(1, 2, 3, 4, 5, 7))).isEqualTo(Rank.SECOND);
+	}
 }
