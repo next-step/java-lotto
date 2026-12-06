@@ -31,4 +31,9 @@ public class LottoNumberTest {
 	void 문자열_로또번호를_파싱한다() {
 		assertThat(new LottoNumber("6")).isEqualTo(new LottoNumber(6));
 	}
+
+	@Test
+	void 같은_숫자의_로또번호는_같은_인스턴스다() {
+		assertThat(LottoNumber.of(7)).isSameAs(LottoNumber.of(7));
+	}
 }
