@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public class Lotto {
 
@@ -36,7 +37,9 @@ public class Lotto {
 
 	private static List<LottoNumber> parse(String numbers) {
 		List<LottoNumber> lottoNumberList = new ArrayList<>();
-		for (String lottoNumber : numbers.split(",")) {
+		String nonNullNumbers = Optional.ofNullable(numbers)
+			.orElseThrow(() -> new IllegalArgumentException("로또 번호를 입력해야 합니다."));
+		for (String lottoNumber : nonNullNumbers.split(",")) {
 			lottoNumberList.add(LottoNumber.of(lottoNumber));
 		}
 		return lottoNumberList;

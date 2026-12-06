@@ -89,7 +89,7 @@
 
 #### 입력값 null 방어 (Optional)
 
-- [ ] 로또 번호 문자열이 null이면 예외를 발생한다 (null -> IllegalArgumentException)
+- [x] 로또 번호 문자열이 null이면 예외를 발생한다 (null -> IllegalArgumentException)
 
 #### 리팩터링 (테스트 추가 없음)
 

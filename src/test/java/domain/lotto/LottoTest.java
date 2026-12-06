@@ -66,4 +66,10 @@ public class LottoTest {
 
 		assertThat(lotto.contains(LottoNumber.of(7))).isFalse();
 	}
+
+	@Test
+	void 로또_번호_문자열이_null이면_예외를_발생한다() {
+		assertThatThrownBy(() -> new Lotto((String)null))
+			.isInstanceOf(IllegalArgumentException.class);
+	}
 }
