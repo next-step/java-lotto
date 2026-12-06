@@ -8,12 +8,14 @@ import domain.lotto.LottoNumber;
 import domain.lotto.LottoResult;
 import domain.lotto.Lottos;
 import domain.lotto.Money;
+import domain.lotto.PurchaseCount;
 import domain.lotto.Rank;
 
 public class ResultView {
 
-	public static void printLottos(Lottos lottos) {
-		System.out.println(lottos.size() + "개를 구매했습니다.");
+	public static void printLottos(Lottos lottos, PurchaseCount purchaseCount) {
+		System.out.println();
+		System.out.println("수동으로 " + purchaseCount.manualCount() + "장, 자동으로 " + purchaseCount.autoCount() + "개를 구매했습니다.");
 		for (Lotto lotto : lottos.getLottos()) {
 			printLotto(lotto);
 		}

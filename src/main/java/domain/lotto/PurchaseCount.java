@@ -16,6 +16,10 @@ public class PurchaseCount {
 		this.manualCount = manualCount;
 	}
 
+	public int manualCount() {
+		return manualCount;
+	}
+
 	public int autoCount() {
 		return totalCount - manualCount;
 	}
