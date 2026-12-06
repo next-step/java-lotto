@@ -36,6 +36,10 @@ public class LottoNumber implements Comparable<LottoNumber>{
 			.orElseThrow(() -> new IllegalArgumentException(OUT_OF_RANGE_MESSAGE));
 	}
 
+	public static LottoNumber of(String number) {
+		return of(Integer.parseInt(number.trim()));
+	}
+
 	public int getNumber() {
 		return number;
 	}

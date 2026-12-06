@@ -43,4 +43,9 @@ public class LottoNumberTest {
 		assertThatThrownBy(() -> LottoNumber.of(number))
 			.isInstanceOf(IllegalArgumentException.class);
 	}
+
+	@Test
+	void 문자열로_로또번호를_가져온다() {
+		assertThat(LottoNumber.of(" 7")).isSameAs(LottoNumber.of(7));
+	}
 }
