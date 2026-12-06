@@ -13,8 +13,18 @@ public class PurchaseCount {
         this.count = money.divideBy(LOTTO_PRICE);
     }
 
-    public int getCount() {
-        return count;
+    public void validateManualCount(int manualCount) {
+        if (manualCount < 0) {
+            throw new IllegalArgumentException("수동 로또 수는 0장 이상이어야 합니다: " + manualCount);
+        }
+        if (manualCount > count) {
+            throw new IllegalArgumentException("수동 로또는 " + count + "장을 넘을 수 없습니다: " + manualCount);
+        }
+    }
+
+    public int countOfAuto(int manualCount) {
+        validateManualCount(manualCount);
+        return count - manualCount;
     }
 
     public Money money() {

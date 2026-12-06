@@ -16,8 +16,8 @@ public class ResultView {
     private ResultView() {
     }
 
-    public static void printLottos(List<Lotto> lottos) {
-        System.out.println(toPurchaseMessage(lottos.size()));
+    public static void printLottos(int manualCount, List<Lotto> lottos) {
+        System.out.println(toPurchaseMessage(lottos.size() - manualCount, manualCount));
         for (Lotto lotto : lottos) {
             System.out.println(toLottoLine(lotto));
         }
@@ -34,8 +34,11 @@ public class ResultView {
         System.out.println(toProfitRateMessage(result.profitRate()));
     }
 
-    static String toPurchaseMessage(int count) {
-        return count + "개를 구매했습니다.";
+    static String toPurchaseMessage(int autoCount, int manualCount) {
+        if (manualCount > 0) {
+            return "수동으로 " + manualCount + "장, 자동으로 " + autoCount + "개를 구매했습니다.";
+        }
+        return autoCount + "개를 구매했습니다.";
     }
 
     static String toLottoLine(Lotto lotto) {

@@ -16,7 +16,13 @@ class ResultViewTest {
     @DisplayName("구매한 개수를 알린다")
     @Test
     void toPurchaseMessage() {
-        assertThat(ResultView.toPurchaseMessage(14)).isEqualTo("14개를 구매했습니다.");
+        assertThat(ResultView.toPurchaseMessage(14, 0)).isEqualTo("14개를 구매했습니다.");
+    }
+
+    @DisplayName("수동과 자동으로 구매한 수를 함께 나타낸다")
+    @Test
+    void toPurchaseMessageWithManual() {
+        assertThat(ResultView.toPurchaseMessage(11, 3)).isEqualTo("수동으로 3장, 자동으로 11개를 구매했습니다.");
     }
 
     @DisplayName("로또 번호를 한 줄로 나타낸다")

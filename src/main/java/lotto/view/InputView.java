@@ -2,6 +2,8 @@ package lotto.view;
 
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
+import lotto.domain.Lottos;
+import lotto.domain.PurchaseCount;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,6 +27,22 @@ public class InputView {
     public static Lotto readWinningLotto() {
         System.out.println("지난 주 당첨 번호를 입력해 주세요.");
         return new Lotto(parseNumbers(SCANNER.nextLine()));
+    }
+
+    public static int readManualLottoCount(PurchaseCount purchaseCount) {
+        System.out.println("수동으로 구매할 로또 수를 입력해 주세요.");
+        int manualLottoCount = parseNumber(SCANNER.nextLine());
+        purchaseCount.validateManualCount(manualLottoCount);
+        return manualLottoCount;
+    }
+
+    public static Lottos readManualLottos(int lottoCount) {
+        System.out.println("수동으로 구매할 번호를 입력해 주세요.");
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < lottoCount; i++) {
+            lottos.add(new Lotto(parseNumbers(SCANNER.nextLine())));
+        }
+        return new Lottos(lottos);
     }
 
     public static LottoNumber readBonusBallNumber() {

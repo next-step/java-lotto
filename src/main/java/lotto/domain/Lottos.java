@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,12 @@ public class Lottos {
 
     public List<Lotto> getLottos() {
         return lottos;
+    }
+
+    public Lottos add(Lottos other) {
+        List<Lotto> merged = new ArrayList<>(lottos);
+        merged.addAll(other.lottos);
+        return new Lottos(merged);
     }
 
     public int size() {

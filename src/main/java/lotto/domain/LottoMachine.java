@@ -8,9 +8,9 @@ public class LottoMachine {
     private final PurchaseCount purchaseCount;
     private final Lottos lottos;
 
-    public LottoMachine(PurchaseCount purchaseCount) {
+    public LottoMachine(PurchaseCount purchaseCount, Lottos manualLottos) {
         this.purchaseCount = purchaseCount;
-        this.lottos = issue(purchaseCount.getCount());
+        this.lottos = manualLottos.add(issue(purchaseCount.countOfAuto(manualLottos.size())));
     }
 
     public LottoResult resultOf(WinningLotto winningLotto) {
