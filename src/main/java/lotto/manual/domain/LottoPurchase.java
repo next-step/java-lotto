@@ -8,6 +8,10 @@ public final class LottoPurchase {
     private final LottoBudget budget;
     private final LottoNumberGenerator numberGenerator;
 
+    public LottoPurchase(LottoBudget budget) {
+        this(budget, new LottoNumberGenerator());
+    }
+
     public LottoPurchase(LottoBudget budget, LottoNumberGenerator numberGenerator) {
         this.budget = budget;
         this.numberGenerator = numberGenerator;
