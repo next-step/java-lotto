@@ -36,4 +36,11 @@ public class LottoNumberTest {
 	void 같은_숫자의_로또번호는_같은_인스턴스다() {
 		assertThat(LottoNumber.of(7)).isSameAs(LottoNumber.of(7));
 	}
+
+	@ParameterizedTest
+	@ValueSource(ints = {0, 46})
+	void 범위_밖의_숫자로_로또번호를_가져오면_예외를_발생한다(int number) {
+		assertThatThrownBy(() -> LottoNumber.of(number))
+			.isInstanceOf(IllegalArgumentException.class);
+	}
 }

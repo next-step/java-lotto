@@ -3,11 +3,13 @@ package domain.lotto;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 public class LottoNumber implements Comparable<LottoNumber>{
 
 	private static final int MIN_NUMBER = 1;
 	private static final int MAX_NUMBER = 45;
+	private static final String OUT_OF_RANGE_MESSAGE = "로또 숫자는 1부터 45이하여야 합니다.";
 	private static final Map<Integer, LottoNumber> CACHE = new HashMap<>();
 
 	static {
@@ -20,7 +22,7 @@ public class LottoNumber implements Comparable<LottoNumber>{
 
 	public LottoNumber(int number) {
 		if (number < MIN_NUMBER || number > MAX_NUMBER) {
-			throw new IllegalArgumentException("로또 숫자는 1부터 45이하여야 합니다.");
+			throw new IllegalArgumentException(OUT_OF_RANGE_MESSAGE);
 		}
 		this.number = number;
 	}
@@ -30,7 +32,8 @@ public class LottoNumber implements Comparable<LottoNumber>{
 	}
 
 	public static LottoNumber of(int number) {
-		return CACHE.get(number);
+		return Optional.ofNullable(CACHE.get(number))
+			.orElseThrow(() -> new IllegalArgumentException(OUT_OF_RANGE_MESSAGE));
 	}
 
 	public int getNumber() {

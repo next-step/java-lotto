@@ -64,7 +64,7 @@
 #### LottoNumber — 인스턴스 재사용 (2단계 피드백)
 
 - [x] 같은 숫자의 로또 번호는 같은 인스턴스다 (LottoNumber.of(7) == LottoNumber.of(7) -> true)
-- [ ] 1~45 밖의 숫자는 예외를 발생한다 (LottoNumber.of(46) -> 예외)
+- [x] 1~45 밖의 숫자는 예외를 발생한다 (LottoNumber.of(46) -> 예외)
 - [ ] 문자열로 로또 번호를 가져온다 (LottoNumber.of(" 7") -> LottoNumber.of(7)과 같은 인스턴스)
 
 #### WinningLotto — 숫자 보너스 볼 부생성자 (2단계 피드백)
