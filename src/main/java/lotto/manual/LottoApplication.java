@@ -1,15 +1,17 @@
 package lotto.manual;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 import lotto.manual.domain.Lotto;
 import lotto.manual.domain.LottoBudget;
 import lotto.manual.domain.LottoNumber;
+import lotto.manual.domain.LottoNumbers;
 import lotto.manual.domain.LottoPurchase;
 import lotto.manual.domain.LottoStatistics;
 import lotto.manual.domain.LottoTicket;
-import lotto.manual.domain.WinningLotto;
+import lotto.manual.domain.WinningNumbers;
 import lotto.manual.view.InputView;
 import lotto.manual.view.ResultView;
 
@@ -19,23 +21,22 @@ public class LottoApplication {
         InputView inputView = new InputView();
         int paymentAmount = readWithRetry(inputView::readPurchaseAmount);
         LottoBudget budget = new LottoBudget(paymentAmount);
-        LottoPurchase purchase = new LottoPurchase(budget);
-
         int manualCount = readWithRetry(() -> {
             int count = inputView.readManualCount();
-            purchase.validateManualCount(count);
+            budget.validateManualCount(count);
             return count;
         });
         List<Lotto> manualLottos = readManualLottos(inputView, manualCount);
+        LottoPurchase purchase = new LottoPurchase(budget);
         LottoTicket lottoTicket = purchase.ticket(manualLottos);
-        ResultView.printLottoTicket(lottoTicket, manualCount);
+        ResultView.printLottoTicket(lottoTicket);
 
-        Lotto winningNumbers = readWithRetry(() -> new Lotto(inputView.readWinningNumbers()));
-        WinningLotto winningLotto = readWithRetry(() -> {
-            LottoNumber bonusNumber = new LottoNumber(inputView.readBonusNumber());
-            return new WinningLotto(winningNumbers, bonusNumber);
+        LottoNumbers drawnNumbers = readWithRetry(() -> toLottoNumbers(inputView.readWinningNumbers()));
+        WinningNumbers winningNumbers = readWithRetry(() -> {
+            LottoNumber bonusNumber = LottoNumber.of(inputView.readBonusNumber());
+            return new WinningNumbers(drawnNumbers, bonusNumber);
         });
-        LottoStatistics statistics = lottoTicket.statistics(winningLotto);
+        LottoStatistics statistics = lottoTicket.statistics(winningNumbers);
         ResultView.printWinningStatistics(statistics);
     }
 
@@ -47,9 +48,13 @@ public class LottoApplication {
         inputView.printManualNumbersPrompt();
         List<Lotto> manualLottos = new ArrayList<>();
         for (int i = 0; i < manualCount; i++) {
-            manualLottos.add(readWithRetry(() -> new Lotto(inputView.readLottoNumbers())));
+            manualLottos.add(readWithRetry(() -> new Lotto(toLottoNumbers(inputView.readLottoNumbers()))));
         }
         return manualLottos;
+    }
+
+    private static LottoNumbers toLottoNumbers(int[] values) {
+        return new LottoNumbers(Arrays.stream(values).mapToObj(LottoNumber::of).toList());
     }
 
     private static <T> T readWithRetry(Supplier<T> input) {

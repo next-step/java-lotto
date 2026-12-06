@@ -1,59 +1,34 @@
 package lotto.manual.domain;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
+import java.util.Objects;
 
 public class Lotto {
-    public static final int PRICE = 1_000;
 
-    private final List<LottoNumber> numbers;
+    private final LottoNumbers numbers;
+    private final LottoPrice price;
 
-    public Lotto(LottoNumberGenerator lottoNumberGenerator) {
-        this(lottoNumberGenerator.generate());
+    public Lotto(LottoNumbers numbers) {
+        this(numbers, LottoPrice.DEFAULT);
     }
 
-    public Lotto(int... numbers) {
-        this(Arrays.stream(numbers)
-            .mapToObj(LottoNumber::new)
-            .toList());
+    public Lotto(LottoNumbers numbers, LottoPrice price) {
+        this.numbers = Objects.requireNonNull(numbers);
+        this.price = Objects.requireNonNull(price);
     }
 
-    public Lotto(List<LottoNumber> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
-        }
-
-        if (new HashSet<>(numbers).size() < numbers.size()) {
-            throw new IllegalArgumentException("로또 번호는 중복될 수 없습니다.");
-        }
-
-        this.numbers = numbers;
+    public int price() {
+        return price.value();
     }
 
-    public LottoRank rank(WinningLotto winningLotto) {
+    public LottoRank rank(WinningNumbers winningNumbers) {
         return LottoRank.valueOf(
-            countMatchingNumbers(winningLotto.getLotto()),
-            isContain(winningLotto.getBonusNumber())
+            numbers.countMatchingNumbers(winningNumbers.numbers()),
+            numbers.contains(winningNumbers.bonusNumber())
         );
-    }
-
-    public boolean isContain(LottoNumber number) {
-        return numbers.contains(number);
-    }
-
-    private int countMatchingNumbers(Lotto lotto) {
-        return (int) numbers.stream()
-            .filter(lotto::isContain)
-            .count();
     }
 
     @Override
     public String toString() {
-        return numbers.stream()
-            .map(LottoNumber::value)
-            .sorted()
-            .toList()
-            .toString();
+        return numbers.toString();
     }
 }

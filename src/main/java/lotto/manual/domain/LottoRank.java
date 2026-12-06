@@ -11,7 +11,7 @@ public enum LottoRank {
     private final int matchCount;
     private final int winningPrice;
 
-    LottoRank(int matchCount, int winningPrice) {
+    private LottoRank(int matchCount, int winningPrice) {
         this.matchCount = matchCount;
         this.winningPrice = winningPrice;
     }

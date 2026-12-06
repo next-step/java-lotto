@@ -3,29 +3,47 @@ package lotto.manual.domain;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 public class LottoTicket {
 
-    private final List<Lotto> lottos;
+    private final List<Lotto> manualLottos;
+    private final List<Lotto> autoLottos;
 
-    public LottoTicket(List<Lotto> lottos) {
-        this.lottos = List.copyOf(lottos);
+    public LottoTicket(List<Lotto> manualLottos, List<Lotto> autoLottos) {
+        this.manualLottos = List.copyOf(manualLottos);
+        this.autoLottos = List.copyOf(autoLottos);
     }
 
-    public List<Lotto> getLottos() {
-        return lottos;
+    public List<Lotto> manualLottos() {
+        return manualLottos;
     }
 
-    public LottoStatistics statistics(WinningLotto winningLotto) {
+    public List<Lotto> autoLottos() {
+        return autoLottos;
+    }
+
+    public int manualCount() {
+        return manualLottos.size();
+    }
+
+    public int autoCount() {
+        return autoLottos.size();
+    }
+
+    public LottoStatistics statistics(WinningNumbers winningNumbers) {
         Map<LottoRank, Integer> matchCounts = new EnumMap<>(LottoRank.class);
         for (LottoRank rank : LottoRank.values()) {
             matchCounts.put(rank, 0);
         }
 
-        for (Lotto lotto : lottos) {
-            matchCounts.merge(lotto.rank(winningLotto), 1, Integer::sum);
-        }
+        lottos().forEach(lotto -> matchCounts.merge(lotto.rank(winningNumbers), 1, Integer::sum));
 
-        return new LottoStatistics(matchCounts, lottos.size() * Lotto.PRICE);
+        int totalPrice = lottos().mapToInt(Lotto::price).sum();
+        return new LottoStatistics(matchCounts, totalPrice);
+    }
+
+    private Stream<Lotto> lottos() {
+        return Stream.concat(manualLottos.stream(), autoLottos.stream());
     }
 }

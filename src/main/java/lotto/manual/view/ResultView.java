@@ -3,7 +3,6 @@ package lotto.manual.view;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-import lotto.manual.domain.Lotto;
 import lotto.manual.domain.LottoRank;
 import lotto.manual.domain.LottoStatistics;
 import lotto.manual.domain.LottoTicket;
@@ -21,14 +20,12 @@ public final class ResultView {
         System.out.println(message + " 다시 입력해 주세요.");
     }
 
-    public static void printLottoTicket(LottoTicket lottoTicket, int manualCount) {
-        List<Lotto> lottos = lottoTicket.getLottos();
-        int autoCount = lottos.size() - manualCount;
+    public static void printLottoTicket(LottoTicket lottoTicket) {
         System.out.println();
-        System.out.printf("수동으로 %d장, 자동으로 %d개를 구매했습니다.%n", manualCount, autoCount);
-        for (Lotto lotto : lottos) {
-            System.out.println(lotto);
-        }
+        System.out.printf("수동으로 %d장, 자동으로 %d개를 구매했습니다.%n",
+            lottoTicket.manualCount(), lottoTicket.autoCount());
+        lottoTicket.manualLottos().forEach(System.out::println);
+        lottoTicket.autoLottos().forEach(System.out::println);
     }
 
     public static void printWinningStatistics(LottoStatistics statistics) {
@@ -37,7 +34,7 @@ public final class ResultView {
         System.out.println("---------");
 
         for (LottoRank rank : DISPLAY_RANKS) {
-            int count = statistics.getStatistics().getOrDefault(rank, 0);
+            int count = statistics.count(rank);
             String format = rank == LottoRank.SECOND
                 ? "%d개 일치, 보너스 볼 일치(%d원) - %d개%n"
                 : "%d개 일치 (%d원)- %d개%n";

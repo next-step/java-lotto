@@ -8,12 +8,12 @@ public final class LottoStatistics {
     private final int purchaseAmount;
 
     public LottoStatistics(Map<LottoRank, Integer> statistics, int purchaseAmount) {
-        this.statistics = statistics;
+        this.statistics = Map.copyOf(statistics);
         this.purchaseAmount = purchaseAmount;
     }
 
-    public Map<LottoRank, Integer> getStatistics() {
-        return statistics;
+    public int count(LottoRank rank) {
+        return statistics.getOrDefault(rank, 0);
     }
 
     public double returnRate() {
