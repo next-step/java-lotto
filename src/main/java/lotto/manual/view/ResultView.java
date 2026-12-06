@@ -17,6 +17,10 @@ public final class ResultView {
     private ResultView() {
     }
 
+    public static void printInputError(String message) {
+        System.out.println(message + " 다시 입력해 주세요.");
+    }
+
     public static void printLottoTicket(LottoTicket lottoTicket, int manualCount) {
         List<Lotto> lottos = lottoTicket.getLottos();
         int autoCount = lottos.size() - manualCount;
