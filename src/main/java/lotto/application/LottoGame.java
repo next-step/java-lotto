@@ -8,7 +8,7 @@ public class LottoGame {
 
     public void run() {
         Money money = new Money(InputView.readPurchaseAmount());
-        LottoMachine machine = new LottoMachine(money);
+        LottoMachine machine = new LottoMachine(new PurchaseCount(money));
         ResultView.printLottos(machine.getLottos());
         WinningLotto winningLotto = new WinningLotto(InputView.readWinningLotto(), InputView.readBonusBallNumber());
         LottoResult result = machine.resultOf(winningLotto);
