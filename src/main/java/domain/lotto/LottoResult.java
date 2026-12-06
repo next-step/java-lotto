@@ -10,9 +10,8 @@ public class LottoResult {
 		this.ranks = ranks;
 	}
 
-	public double profitRate(int money) {
-		double rate = (double) totalPrize() / money;
-		return Math.floor(rate * 100) / 100;
+	public double profitRate(Money money) {
+		return money.profitRate(totalPrize());
 	}
 
 	private long totalPrize() {

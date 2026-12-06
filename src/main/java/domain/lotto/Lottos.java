@@ -7,19 +7,16 @@ public class Lottos {
 
 	private final List<Lotto> lottos;
 
-	private static final int LOTTO_PRICE = 1000;
-
-	public Lottos(int money) {
-		this(buy(money));
+	public Lottos(Money money) {
+		this(buy(money.lottoCount()));
 	}
 
 	public Lottos(List<Lotto> lottos) {
 		this.lottos = lottos;
 	}
 
-	private static List<Lotto> buy(int money) {
+	private static List<Lotto> buy(int lottoCount) {
 		List<Lotto> lottos = new ArrayList<>();
-		int lottoCount = money / LOTTO_PRICE;
 		LottoGenerator lottoGenerator = new LottoGenerator();
 		for (int i = 0; i < lottoCount; i++) {
 			lottos.add(lottoGenerator.generate());

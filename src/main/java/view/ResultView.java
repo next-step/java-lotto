@@ -7,6 +7,7 @@ import domain.lotto.Lotto;
 import domain.lotto.LottoNumber;
 import domain.lotto.LottoResult;
 import domain.lotto.Lottos;
+import domain.lotto.Money;
 import domain.lotto.Rank;
 
 public class ResultView {
@@ -26,7 +27,7 @@ public class ResultView {
 		System.out.println(numbers);
 	}
 
-	public static void printResult(LottoResult result, int money) {
+	public static void printResult(LottoResult result, Money money) {
 		System.out.println();
 		System.out.println("당첨 통계");
 		System.out.println("---------");

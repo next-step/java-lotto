@@ -16,4 +16,9 @@ public class Money {
 	public int lottoCount() {
 		return amount / LOTTO_PRICE;
 	}
+
+	public double profitRate(long totalPrize) {
+		double rate = (double) totalPrize / amount;
+		return Math.floor(rate * 100) / 100;
+	}
 }

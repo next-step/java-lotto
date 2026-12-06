@@ -10,7 +10,7 @@ public class LottosTest {
 
 	@Test
 	void 금액만큼_로또를_구입한다() {
-		Lottos lottos = new Lottos(14000);
+		Lottos lottos = new Lottos(new Money(14000));
 		assertThat(lottos.size()).isEqualTo(14);
 	}
 
@@ -25,6 +25,6 @@ public class LottosTest {
 		LottoResult result = lottos.result(winningLotto);
 
 		assertThat(result.countOf(Rank.SECOND)).isEqualTo(1);
-		assertThat(result.profitRate(2000)).isEqualTo(15000.0);
+		assertThat(result.profitRate(new Money(2000))).isEqualTo(15000.0);
 	}
 }

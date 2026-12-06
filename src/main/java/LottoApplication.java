@@ -2,6 +2,7 @@ import domain.lotto.Lotto;
 import domain.lotto.LottoNumber;
 import domain.lotto.LottoResult;
 import domain.lotto.Lottos;
+import domain.lotto.Money;
 import domain.lotto.WinningLotto;
 import view.InputView;
 import view.ResultView;
@@ -9,7 +10,7 @@ import view.ResultView;
 public class LottoApplication {
 
 	public static void main(String[] args) {
-		int money = InputView.inputMoney();
+		Money money = new Money(InputView.inputMoney());
 		Lottos lottos = new Lottos(money);
 		ResultView.printLottos(lottos);
 
