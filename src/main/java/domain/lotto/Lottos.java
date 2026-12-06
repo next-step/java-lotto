@@ -32,6 +32,12 @@ public class Lottos {
 		return lottos;
 	}
 
+	public Lottos addAuto(int autoCount) {
+		List<Lotto> merged = new ArrayList<>(lottos);
+		merged.addAll(buy(autoCount));
+		return new Lottos(merged);
+	}
+
 	public List<Lotto> getLottos() {
 		return lottos;
 	}

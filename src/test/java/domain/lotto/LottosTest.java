@@ -37,4 +37,18 @@ public class LottosTest {
 			new Lotto(7, 8, 9, 10, 11, 12)
 		);
 	}
+
+	@Test
+	void 수동_로또_뒤에_자동_로또를_붙여_구매한다() {
+		Lottos manualLottos = Lottos.manual(List.of(
+			"1, 2, 3, 4, 5, 6",
+			"7, 8, 9, 10, 11, 12",
+			"13, 14, 15, 16, 17, 18"
+		));
+
+		Lottos lottos = manualLottos.addAuto(11);
+
+		assertThat(lottos.size()).isEqualTo(14);
+		assertThat(lottos.getLottos().subList(0, 3)).containsExactlyElementsOf(manualLottos.getLottos());
+	}
 }
