@@ -7,6 +7,9 @@ public class Money {
 	private final int amount;
 
 	public Money(int amount) {
+		if (amount < LOTTO_PRICE) {
+			throw new IllegalArgumentException("구입 금액은 로또 1장 가격(1000원) 이상이어야 합니다.");
+		}
 		this.amount = amount;
 	}
 
