@@ -47,6 +47,10 @@ public class ResultView {
 		System.out.println(rank.getMatchCount() + "개 일치 (" + rank.getPrize() + "원)- " + count + "개");
 	}
 
+	public static void printError(String message) {
+		System.out.println("[ERROR] " + message);
+	}
+
 	private static void printProfitRate(double profitRate) {
 		String message = "총 수익률은 " + profitRate + "입니다.";
 		if (profitRate < 1) {

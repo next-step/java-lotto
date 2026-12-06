@@ -35,8 +35,8 @@ public class InputView {
 		return SCANNER.nextLine();
 	}
 
-	public static String inputBonusNumber() {
+	public static int inputBonusNumber() {
 		System.out.println("보너스 볼을 입력해 주세요.");
-		return SCANNER.nextLine();
+		return Integer.parseInt(SCANNER.nextLine().trim());
 	}
 }
