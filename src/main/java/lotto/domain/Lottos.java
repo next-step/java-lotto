@@ -7,9 +7,8 @@ public class Lottos {
 
     private final List<Lotto> lottos;
 
-    public Lottos(PurchaseAmount purchaseAmount, LottoGenerator lottoGenerator) {
-        this(Stream.generate(lottoGenerator::generate)
-                .limit(purchaseAmount.getLottoCount())
+    public Lottos(LottoPurchase lottoPurchase, List<Lotto> manualLottos, LottoGenerator lottoGenerator) {
+        this(Stream.concat(manualLottos.stream(), generateAutoLottos(lottoPurchase, lottoGenerator))
                 .toList());
     }
 
@@ -21,10 +20,15 @@ public class Lottos {
         return lottos;
     }
 
-    public LottoResult getResult(Lotto winningLotto, LottoNumber bonusBall) {
+    public LottoResult getResult(WinningLotto winningLotto) {
         List<Rank> ranks = lottos.stream()
-                .map(lotto -> lotto.match(winningLotto, bonusBall))
+                .map(winningLotto::match)
                 .toList();
         return new LottoResult(ranks);
+    }
+
+    private static Stream<Lotto> generateAutoLottos(LottoPurchase lottoPurchase, LottoGenerator lottoGenerator) {
+        return Stream.generate(lottoGenerator::generate)
+                .limit(lottoPurchase.getAutoLottoCount());
     }
 }

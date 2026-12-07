@@ -1,8 +1,6 @@
 package lotto.view;
 
 import java.util.Arrays;
-import lotto.domain.Lotto;
-import lotto.domain.LottoNumber;
 
 public class InputParser {
 
@@ -21,12 +19,12 @@ public class InputParser {
                 .toArray();
     }
 
-    public static int parseBonusBall(String input, Lotto winningLotto) {
-        int bonusBall = toInt(input);
-        if (winningLotto.contains(new LottoNumber(bonusBall))) {
-            throw new IllegalArgumentException("Bonus ball must not be one of the winning numbers: " + bonusBall);
-        }
-        return bonusBall;
+    public static int parseManualLottoCount(String input) {
+        return toInt(input);
+    }
+
+    public static int parseBonusBall(String input) {
+        return toInt(input);
     }
 
     private static int toInt(String value) {

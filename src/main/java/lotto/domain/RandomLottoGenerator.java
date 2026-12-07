@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 public class RandomLottoGenerator implements LottoGenerator {
 
     private static final List<LottoNumber> CANDIDATES =
-            IntStream.rangeClosed(LottoNumber.MIN, LottoNumber.MAX).mapToObj(LottoNumber::new).toList();
+            IntStream.rangeClosed(LottoNumber.MIN, LottoNumber.MAX).mapToObj(LottoNumber::of).toList();
 
     @Override
     public Lotto generate() {

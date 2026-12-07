@@ -12,7 +12,7 @@ public class Lotto {
 
     public Lotto(int... numbers) {
         this(Arrays.stream(numbers)
-                .mapToObj(LottoNumber::new)
+                .mapToObj(LottoNumber::of)
                 .toList());
     }
 
@@ -28,10 +28,6 @@ public class Lotto {
         return numbers.stream()
                 .map(LottoNumber::value)
                 .toList();
-    }
-
-    public Rank match(Lotto winningLotto, LottoNumber bonusBall) {
-        return Rank.valueOf(countMatches(winningLotto), contains(bonusBall));
     }
 
     public int countMatches(Lotto other) {

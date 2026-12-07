@@ -1,14 +1,34 @@
 package lotto.domain;
 
-public record LottoNumber(int value) implements Comparable<LottoNumber> {
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+public final class LottoNumber implements Comparable<LottoNumber> {
 
     public static final int MIN = 1;
     public static final int MAX = 45;
 
-    public LottoNumber {
-        if (value < MIN || value > MAX) {
-            throw new IllegalArgumentException("Lotto number must be between " + MIN + " and " + MAX + ".");
-        }
+    private static final Map<Integer, LottoNumber> CACHE = IntStream.rangeClosed(MIN, MAX)
+            .mapToObj(LottoNumber::new)
+            .collect(Collectors.toUnmodifiableMap(LottoNumber::value, Function.identity()));
+
+    private final int value;
+
+    private LottoNumber(int value) {
+        this.value = value;
+    }
+
+    public static LottoNumber of(int value) {
+        return Optional.ofNullable(CACHE.get(value))
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Lotto number must be between " + MIN + " and " + MAX + "."));
+    }
+
+    public int value() {
+        return value;
     }
 
     @Override

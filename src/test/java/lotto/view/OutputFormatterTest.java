@@ -15,8 +15,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 class OutputFormatterTest {
 
     @Test
-    void 구매한_로또_개수를_출력한다() {
-        assertThat(OutputFormatter.formatPurchaseCount(14)).isEqualTo("14개를 구매했습니다.");
+    void 수동과_자동_구매_개수를_출력한다() {
+        assertThat(OutputFormatter.formatPurchaseCount(3, 11)).isEqualTo("수동으로 3장, 자동으로 11개를 구매했습니다.");
     }
 
     @Test

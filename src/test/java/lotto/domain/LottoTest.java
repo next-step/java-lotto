@@ -15,7 +15,7 @@ class LottoTest {
 
     @Test
     void 로또_번호_목록으로_생성한다() {
-        List<LottoNumber> numbers = IntStream.rangeClosed(1, 6).mapToObj(LottoNumber::new).toList();
+        List<LottoNumber> numbers = IntStream.rangeClosed(1, 6).mapToObj(LottoNumber::of).toList();
 
         assertThat(new Lotto(numbers).getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
     }
@@ -69,23 +69,7 @@ class LottoTest {
     void 특정_로또_번호를_포함하는지_반환한다(int number, boolean expected) {
         Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(lotto.contains(new LottoNumber(number))).isEqualTo(expected);
-    }
-
-    @ParameterizedTest
-    @CsvSource(delimiter = '|', value = {
-            "1, 2, 3, 4, 5, 6       | FIRST",
-            "1, 2, 3, 4, 5, 7       | SECOND",
-            "1, 2, 3, 4, 5, 8       | THIRD",
-            "1, 2, 3, 4, 7, 8       | FOURTH",
-            "1, 2, 10, 11, 12, 13   | MISS"
-    })
-    void 당첨_로또와_보너스_볼을_입력받아_등수를_반환한다(String userNumbers, Rank expected) {
-        Lotto winningLotto = new Lotto(1, 2, 3, 4, 5, 6);
-        LottoNumber bonusBall = new LottoNumber(7);
-        Lotto userLotto = new Lotto(toNumbers(userNumbers));
-
-        assertThat(userLotto.match(winningLotto, bonusBall)).isEqualTo(expected);
+        assertThat(lotto.contains(LottoNumber.of(number))).isEqualTo(expected);
     }
 
     private int[] toNumbers(String numbers) {
