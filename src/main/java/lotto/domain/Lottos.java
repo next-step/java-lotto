@@ -7,10 +7,6 @@ public class Lottos {
 
     private final List<Lotto> lottos;
 
-    public Lottos(PurchaseAmount purchaseAmount, LottoGenerator lottoGenerator) {
-        this(new LottoPurchase(purchaseAmount, new ManualLottoCount(0)), List.of(), lottoGenerator);
-    }
-
     public Lottos(LottoPurchase lottoPurchase, List<Lotto> manualLottos, LottoGenerator lottoGenerator) {
         this(Stream.concat(manualLottos.stream(), generateAutoLottos(lottoPurchase, lottoGenerator))
                 .toList());

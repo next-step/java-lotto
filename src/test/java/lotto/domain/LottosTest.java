@@ -16,10 +16,11 @@ class LottosTest {
     }
 
     @Test
-    void 생성_방법과_구입_금액을_전달받아_구입_금액만큼_로또를_생성한다() {
+    void 수동_구매가_없으면_구입_금액만큼_자동_로또를_생성한다() {
         LottoGenerator fixedGenerator = () -> new Lotto(1, 2, 3, 4, 5, 6);
+        LottoPurchase lottoPurchase = new LottoPurchase(new PurchaseAmount(14000), new ManualLottoCount(0));
 
-        Lottos lottos = new Lottos(new PurchaseAmount(14000), fixedGenerator);
+        Lottos lottos = new Lottos(lottoPurchase, List.of(), fixedGenerator);
 
         assertThat(lottos.getLottos())
                 .hasSize(14)
