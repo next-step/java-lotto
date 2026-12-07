@@ -33,7 +33,8 @@ class LottosTest {
         Lotto auto = new Lotto(1, 2, 3, 4, 5, 6);
         LottoGenerator fixedGenerator = () -> auto;
 
-        Lottos lottos = new Lottos(new PurchaseAmount(5000), List.of(firstManual, secondManual), fixedGenerator);
+        Lottos lottos = new Lottos(new LottoPurchase(new PurchaseAmount(5000), new ManualLottoCount(2)),
+                List.of(firstManual, secondManual), fixedGenerator);
 
         assertThat(lottos.getLottos()).containsExactly(firstManual, secondManual, auto, auto, auto);
     }

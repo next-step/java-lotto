@@ -37,4 +37,11 @@ class LottoPurchaseTest {
 
         assertThat(lottoPurchase.getAutoLottoCount()).isEqualTo(expected);
     }
+
+    @Test
+    void 수동_구매_개수를_반환한다() {
+        LottoPurchase lottoPurchase = new LottoPurchase(new PurchaseAmount(14000), new ManualLottoCount(3));
+
+        assertThat(lottoPurchase.getManualLottoCount()).isEqualTo(3);
+    }
 }

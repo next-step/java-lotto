@@ -11,6 +11,10 @@ public class LottoPurchase {
         this.manualLottoCount = manualLottoCount;
     }
 
+    public int getManualLottoCount() {
+        return manualLottoCount.value();
+    }
+
     public int getAutoLottoCount() {
         return purchaseAmount.getLottoCount() - manualLottoCount.value();
     }

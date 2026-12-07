@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
+import lotto.domain.LottoPurchase;
 import lotto.domain.Lottos;
 import lotto.domain.ManualLottoCount;
 import lotto.domain.PurchaseAmount;
@@ -17,25 +18,20 @@ public class LottoApplication {
 
     public static void main(String[] args) {
         PurchaseAmount purchaseAmount = retry(() -> new PurchaseAmount(InputView.readPurchaseAmount()));
-        ManualLottoCount manualLottoCount = retry(() -> readManualLottoCount(purchaseAmount));
-        List<Lotto> manualLottos = readManualLottos(manualLottoCount);
-        Lottos lottos = new Lottos(purchaseAmount, manualLottos, new RandomLottoGenerator());
+        LottoPurchase lottoPurchase = retry(() ->
+                new LottoPurchase(purchaseAmount, new ManualLottoCount(InputView.readManualLottoCount())));
+        List<Lotto> manualLottos = readManualLottos(lottoPurchase.getManualLottoCount());
+        Lottos lottos = new Lottos(lottoPurchase, manualLottos, new RandomLottoGenerator());
         OutputView.printLottos(lottos.getLottos(), manualLottos.size());
 
         WinningLotto winningLotto = readWinningLotto();
         OutputView.printResult(lottos.getResult(winningLotto), purchaseAmount);
     }
 
-    private static ManualLottoCount readManualLottoCount(PurchaseAmount purchaseAmount) {
-        ManualLottoCount manualLottoCount = new ManualLottoCount(InputView.readManualLottoCount());
-        purchaseAmount.validateManualLottoCount(manualLottoCount);
-        return manualLottoCount;
-    }
-
-    private static List<Lotto> readManualLottos(ManualLottoCount manualLottoCount) {
+    private static List<Lotto> readManualLottos(int manualLottoCount) {
         InputView.printManualLottoNumbersGuide();
         return Stream.generate(() -> retry(() -> new Lotto(InputView.readLottoNumbers())))
-                .limit(manualLottoCount.value())
+                .limit(manualLottoCount)
                 .toList();
     }
 
