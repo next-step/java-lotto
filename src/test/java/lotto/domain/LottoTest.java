@@ -84,7 +84,7 @@ class LottoTest {
     void contains(int number, boolean expected) {
         Lotto lotto = new Lotto(1, 2, 3, 4, 5, 6);
 
-        assertThat(lotto.contains(new LottoNumber(number))).isEqualTo(expected);
+        assertThat(lotto.contains(LottoNumber.of(number))).isEqualTo(expected);
     }
 
     @DisplayName("로또와 당첨 번호가 몇 개 일치하는지 센다")

@@ -4,15 +4,25 @@ import lotto.domain.*;
 import lotto.view.InputView;
 import lotto.view.ResultView;
 
+import java.util.List;
+
 public class LottoGame {
 
     public void run() {
-        Money money = new Money(InputView.readPurchaseAmount());
-        LottoMachine machine = new LottoMachine(money);
-        ResultView.printLottos(machine.getLottos());
-        WinningLotto winningLotto = new WinningLotto(InputView.readWinningLotto(), InputView.readBonusBallNumber());
-        LottoResult result = machine.resultOf(winningLotto);
+        Purchase purchase = InputView.readPurchase();
+        int manualLottoCount = InputView.readManualLottoCount(purchase);
+        Lottos manualLottos = InputView.readManualLottos(manualLottoCount);
 
+        LottoMachine machine = new LottoMachine(purchase.money(), generator(manualLottos));
+        ResultView.printLottos(manualLottoCount, machine.getLottos());
+
+        LottoResult result = machine.resultOf(InputView.readWinningLotto());
         ResultView.printStatistics(result);
+    }
+
+    private static LottosGenerator generator(Lottos manualLottos) {
+        return new LottosGenerators(List.of(
+                new ManualLottosGenerator(manualLottos),
+                new AutoLottosGenerator()));
     }
 }
