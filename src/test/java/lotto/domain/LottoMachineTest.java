@@ -9,57 +9,46 @@ import static org.assertj.core.api.Assertions.*;
 
 class LottoMachineTest {
 
-    private static final Lottos NO_MANUAL_LOTTOS = new Lottos(List.of());
+    private static final Lotto LOTTO = new Lotto(1, 2, 3, 4, 5, 6);
 
-    @DisplayName("구매할 수 있는 수만큼 로또를 발급한다")
+    @DisplayName("생성기가 만든 로또를 그대로 보관한다")
     @Test
-    void issue() {
-        LottoMachine machine = new LottoMachine(new PurchaseCount(new Money(14000)), NO_MANUAL_LOTTOS);
+    void generate() {
+        LottoMachine machine = new LottoMachine(new Money(1000), money -> new Lottos(List.of(LOTTO)));
 
-        assertThat(machine.getLottos()).hasSize(14);
+        assertThat(machine.getLottos()).containsExactly(LOTTO);
     }
 
-    @DisplayName("수동으로 사고 남은 수만큼 자동으로 채운다")
+    @DisplayName("생성기에 구입 금액을 그대로 넘긴다")
     @Test
-    void fillsRemainingWithAuto() {
-        Lottos manualLottos = new Lottos(List.of(new Lotto(1, 2, 3, 4, 5, 6), new Lotto(7, 8, 9, 10, 11, 12)));
-
-        LottoMachine machine = new LottoMachine(new PurchaseCount(new Money(14000)), manualLottos);
-
-        assertThat(machine.getLottos()).hasSize(14);
-    }
-
-    @DisplayName("수동으로 산 로또가 자동으로 산 로또보다 앞에 온다")
-    @Test
-    void manualLottosComeFirst() {
-        Lotto manualLotto = new Lotto(1, 2, 3, 4, 5, 6);
-
-        LottoMachine machine = new LottoMachine(new PurchaseCount(new Money(3000)), new Lottos(List.of(manualLotto)));
-
-        assertThat(machine.getLottos().get(0)).isSameAs(manualLotto);
-    }
-
-    @DisplayName("살 수 있는 수보다 많은 수동 로또는 발급할 수 없다")
-    @Test
-    void cannotIssueMoreManualThanPurchasable() {
-        Lottos manualLottos = new Lottos(List.of(new Lotto(1, 2, 3, 4, 5, 6), new Lotto(7, 8, 9, 10, 11, 12)));
-
-        assertThatThrownBy(() -> new LottoMachine(new PurchaseCount(new Money(1000)), manualLottos))
-                .isInstanceOf(IllegalArgumentException.class);
+    void passesMoneyToGenerator() {
+        new LottoMachine(new Money(14500), money -> {
+            assertThat(money).isEqualTo(new Money(14500));
+            return new Lottos(List.of(LOTTO));
+        });
     }
 
     @DisplayName("구매한 로또를 모두 당첨 결과로 집계한다")
     @Test
     void resultOf() {
-        LottoMachine machine = new LottoMachine(new PurchaseCount(new Money(14000)), NO_MANUAL_LOTTOS);
+        LottoMachine machine = new LottoMachine(new Money(3000),
+                money -> new Lottos(List.of(LOTTO, new Lotto(1, 2, 3, 4, 5, 7), new Lotto(40, 41, 42, 43, 44, 45))));
 
-        WinningLotto winningLotto = new WinningLotto(new Lotto(1, 2, 3, 4, 5, 6), LottoNumber.of(7));
-        LottoResult result = machine.resultOf(winningLotto);
+        LottoResult result = machine.resultOf(new WinningLotto(LOTTO, LottoNumber.of(7)));
 
-        int counted = 0;
-        for (Prize prize : Prize.values()) {
-            counted += result.countOf(prize);
-        }
-        assertThat(counted).isEqualTo(14);
+        assertThat(result.countOf(Prize.FIRST)).isEqualTo(1);
+        assertThat(result.countOf(Prize.SECOND_WITH_BONUS)).isEqualTo(1);
+        assertThat(result.countOf(Prize.NONE)).isEqualTo(1);
+    }
+
+    @DisplayName("구입 금액은 발급한 장수만큼이다")
+    @Test
+    void purchaseAmountFollowsIssuedCount() {
+        LottoMachine machine = new LottoMachine(new Money(14500),
+                money -> new Lottos(List.of(new Lotto(1, 2, 3, 4, 5, 7))));
+
+        LottoResult result = machine.resultOf(new WinningLotto(LOTTO, LottoNumber.of(7)));
+
+        assertThat(result.profitRate()).isEqualTo(30000.0);
     }
 }

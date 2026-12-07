@@ -7,6 +7,8 @@ import java.util.List;
 
 public class Lotto {
 
+    public static final Money PRICE = new Money(1000);
+
     private static final int SIZE = 6;
 
     private final List<LottoNumber> numbers;

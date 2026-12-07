@@ -4,7 +4,7 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoNumber;
 import lotto.domain.Lottos;
 import lotto.domain.Money;
-import lotto.domain.PurchaseCount;
+import lotto.domain.Purchase;
 import lotto.domain.WinningLotto;
 
 import java.util.ArrayList;
@@ -22,18 +22,18 @@ public class InputView {
     private InputView() {
     }
 
-    public static PurchaseCount readPurchaseCount() {
+    public static Purchase readPurchase() {
         return readUntilValid(() -> {
             System.out.println("구입금액을 입력해 주세요.");
-            return new PurchaseCount(new Money(parseNumber(SCANNER.nextLine())));
+            return new Purchase(new Money(parseNumber(SCANNER.nextLine())));
         });
     }
 
-    public static int readManualLottoCount(PurchaseCount purchaseCount) {
+    public static int readManualLottoCount(Purchase purchase) {
         return readUntilValid(() -> {
             System.out.println("수동으로 구매할 로또 수를 입력해 주세요.");
             int manualLottoCount = parseNumber(SCANNER.nextLine());
-            purchaseCount.validateManualCount(manualLottoCount);
+            purchase.validateManualCount(manualLottoCount);
             return manualLottoCount;
         });
     }

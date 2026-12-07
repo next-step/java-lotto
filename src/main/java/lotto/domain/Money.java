@@ -21,6 +21,10 @@ public class Money {
         return (int) (amount / unit.amount);
     }
 
+    public Money minus(Money money) {
+        return new Money(amount - money.amount);
+    }
+
     public Money multiplyBy(int multiplier) {
         return new Money(amount * multiplier);
     }
