@@ -4,20 +4,12 @@ import java.util.Objects;
 
 public class Lotto {
 
+    public static final int PRICE = 1_000;
+
     private final LottoNumbers numbers;
-    private final LottoPrice price;
 
     public Lotto(LottoNumbers numbers) {
-        this(numbers, LottoPrice.DEFAULT);
-    }
-
-    public Lotto(LottoNumbers numbers, LottoPrice price) {
         this.numbers = Objects.requireNonNull(numbers);
-        this.price = Objects.requireNonNull(price);
-    }
-
-    public int price() {
-        return price.value();
     }
 
     public LottoRank rank(WinningNumbers winningNumbers) {

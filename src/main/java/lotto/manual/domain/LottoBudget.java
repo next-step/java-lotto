@@ -9,7 +9,7 @@ public final class LottoBudget {
     }
 
     public int affordableCount() {
-        return Math.max(0, paymentAmount / LottoPrice.DEFAULT.value());
+        return Math.max(0, paymentAmount / Lotto.PRICE);
     }
 
     public void validateManualCount(int manualCount) {

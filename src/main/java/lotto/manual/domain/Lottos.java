@@ -16,7 +16,7 @@ public final class Lottos implements Iterable<Lotto> {
     }
 
     public int totalPrice() {
-        return lottos.stream().mapToInt(Lotto::price).sum();
+        return count() * Lotto.PRICE;
     }
 
     @Override
