@@ -1,5 +1,6 @@
 package lotto.manual.domain;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
@@ -8,6 +9,10 @@ public final class LottoNumbers {
     public static final int SIZE = 6;
 
     private final List<LottoNumber> numbers;
+
+    public LottoNumbers(int... numbers) {
+        this(Arrays.stream(numbers).mapToObj(LottoNumber::of).toList());
+    }
 
     public LottoNumbers(List<LottoNumber> numbers) {
         this.numbers = List.copyOf(numbers);

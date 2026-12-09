@@ -1,7 +1,6 @@
 package lotto.manual;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 import lotto.manual.domain.Lotto;
@@ -32,7 +31,7 @@ public class LottoApplication {
         LottoTicket lottoTicket = purchase.ticket(manualLottos);
         ResultView.printLottoTicket(lottoTicket);
 
-        LottoNumbers drawnNumbers = readWithRetry(() -> toLottoNumbers(inputView.readWinningNumbers()));
+        LottoNumbers drawnNumbers = readWithRetry(() -> new LottoNumbers(inputView.readWinningNumbers()));
         WinningNumbers winningNumbers = readWithRetry(() -> {
             LottoNumber bonusNumber = LottoNumber.of(inputView.readBonusNumber());
             return new WinningNumbers(drawnNumbers, bonusNumber);
@@ -49,13 +48,9 @@ public class LottoApplication {
         inputView.printManualNumbersPrompt();
         List<Lotto> manualLottos = new ArrayList<>();
         for (int i = 0; i < manualCount; i++) {
-            manualLottos.add(readWithRetry(() -> new Lotto(toLottoNumbers(inputView.readLottoNumbers()))));
+            manualLottos.add(readWithRetry(() -> new Lotto(new LottoNumbers(inputView.readLottoNumbers()))));
         }
         return new Lottos(manualLottos);
-    }
-
-    private static LottoNumbers toLottoNumbers(int[] values) {
-        return new LottoNumbers(Arrays.stream(values).mapToObj(LottoNumber::of).toList());
     }
 
     private static <T> T readWithRetry(Supplier<T> input) {
