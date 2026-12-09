@@ -10,13 +10,13 @@ public class LottoTicket {
     private final List<Lotto> lottos;
     private final int price;
 
-    public LottoTicket(int purchaseAmount) {
-        this(generateLottos(purchaseAmount));
-    }
-
     public LottoTicket(List<Lotto> lottos) {
         this.lottos = List.copyOf(lottos);
         this.price = this.lottos.size() * Lotto.PRICE;
+    }
+
+    public LottoTicket(int purchaseAmount) {
+        this(generateLottos(purchaseAmount));
     }
 
     private static List<Lotto> generateLottos(int purchaseAmount) {

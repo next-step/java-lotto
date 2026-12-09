@@ -13,16 +13,6 @@ public class Lotto {
         return amount / PRICE;
     }
 
-    public Lotto(LottoNumberGenerator lottoNumberGenerator) {
-        this(lottoNumberGenerator.generate());
-    }
-
-    public Lotto(int... numbers) {
-        this(Arrays.stream(numbers)
-            .mapToObj(LottoNumber::new)
-            .toList());
-    }
-
     public Lotto(List<LottoNumber> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("로또 번호는 6개여야 합니다.");
@@ -33,6 +23,16 @@ public class Lotto {
         }
 
         this.numbers = numbers;
+    }
+
+    public Lotto(LottoNumberGenerator lottoNumberGenerator) {
+        this(lottoNumberGenerator.generate());
+    }
+
+    public Lotto(int... numbers) {
+        this(Arrays.stream(numbers)
+            .mapToObj(LottoNumber::new)
+            .toList());
     }
 
     public LottoRank rank(LottoDrawResult lottoDrawResult) {
