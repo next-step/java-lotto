@@ -18,8 +18,10 @@ class LottoNumberTest {
     }
 
     @Test
-    @DisplayName("번호 조회와 전체 목록은 같은 번호 객체를 재사용한다.")
+    @DisplayName("같은 번호를 반복 조회하거나 전체 목록에서 조회하면 같은 인스턴스를 반환한다.")
     void 로또_번호_재사용() {
+        assertThat(LottoNumber.of(3)).isSameAs(LottoNumber.of(3));
+
         assertThat(LottoNumber.all()).hasSize(45);
         for (LottoNumber number : LottoNumber.all()) {
             assertThat(LottoNumber.of(number.value())).isSameAs(number);
