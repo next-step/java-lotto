@@ -1,6 +1,5 @@
 package lotto.manual.domain;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Iterator;
 import java.util.List;
@@ -19,13 +18,7 @@ public final class Lottos implements Iterable<Lotto> {
     }
 
     public int totalPrice() {
-        return count() * Lotto.PRICE;
-    }
-
-    public Lottos concat(Lottos other) {
-        List<Lotto> combined = new ArrayList<>(lottos);
-        combined.addAll(other.lottos);
-        return new Lottos(combined);
+        return Math.multiplyExact(count(), Lotto.PRICE);
     }
 
     public LottoStatistics statistics(WinningNumbers winningNumbers) {

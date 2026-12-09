@@ -4,25 +4,23 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public final class LottoMachine {
+public final class AutoLottosGenerator implements LottosGenerator {
 
     private final List<LottoNumber> candidates;
     private final int selectionCount;
 
-    public LottoMachine() {
+    public AutoLottosGenerator() {
         this(LottoNumber.all(), LottoNumbers.SIZE);
     }
 
-    public LottoMachine(List<LottoNumber> candidates, int selectionCount) {
+    public AutoLottosGenerator(List<LottoNumber> candidates, int selectionCount) {
         this.candidates = List.copyOf(candidates);
         this.selectionCount = selectionCount;
     }
 
-    public Lottos autoLottos(int count) {
-        if (count < 0) {
-            throw new IllegalArgumentException("자동 로또 장수는 0 이상이어야 합니다.");
-        }
-
+    @Override
+    public Lottos generate(Money money) {
+        int count = money.affordableLottoCount();
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             lottos.add(lotto());

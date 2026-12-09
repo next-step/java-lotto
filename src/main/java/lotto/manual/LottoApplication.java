@@ -3,13 +3,16 @@ package lotto.manual;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import lotto.manual.domain.AutoLottosGenerator;
+import lotto.manual.domain.CompositeLottosGenerator;
 import lotto.manual.domain.Lotto;
-import lotto.manual.domain.LottoBudget;
 import lotto.manual.domain.LottoNumber;
 import lotto.manual.domain.LottoNumbers;
-import lotto.manual.domain.LottoPurchase;
 import lotto.manual.domain.LottoStatistics;
 import lotto.manual.domain.Lottos;
+import lotto.manual.domain.LottosGenerator;
+import lotto.manual.domain.ManualLottosGenerator;
+import lotto.manual.domain.Money;
 import lotto.manual.domain.WinningNumbers;
 import lotto.manual.view.InputView;
 import lotto.manual.view.ResultView;
@@ -19,15 +22,18 @@ public class LottoApplication {
     public static void main(String[] args) {
         InputView inputView = new InputView();
         int paymentAmount = readWithRetry(inputView::readPurchaseAmount);
-        LottoBudget budget = new LottoBudget(paymentAmount);
+        Money money = new Money(paymentAmount);
         int manualCount = readWithRetry(() -> {
             int count = inputView.readManualCount();
-            budget.validateManualCount(count);
+            money.validateManualLottoCount(count);
             return count;
         });
-        Lottos manualLottos = readManualLottos(inputView, manualCount);
-        LottoPurchase purchase = new LottoPurchase(budget);
-        Lottos purchasedLottos = purchase.buy(manualLottos);
+        List<Lotto> manualLottos = readManualLottos(inputView, manualCount);
+        LottosGenerator generator = new CompositeLottosGenerator(List.of(
+            new ManualLottosGenerator(manualLottos),
+            new AutoLottosGenerator()
+        ));
+        Lottos purchasedLottos = generator.generate(money);
         ResultView.printPurchasedLottos(purchasedLottos, manualCount);
 
         LottoNumbers drawnNumbers = readWithRetry(() -> new LottoNumbers(inputView.readWinningNumbers()));
@@ -39,9 +45,9 @@ public class LottoApplication {
         ResultView.printWinningStatistics(statistics);
     }
 
-    private static Lottos readManualLottos(InputView inputView, int manualCount) {
+    private static List<Lotto> readManualLottos(InputView inputView, int manualCount) {
         if (manualCount == 0) {
-            return new Lottos(List.of());
+            return List.of();
         }
 
         inputView.printManualNumbersPrompt();
@@ -49,7 +55,7 @@ public class LottoApplication {
         for (int i = 0; i < manualCount; i++) {
             manualLottos.add(readWithRetry(() -> new Lotto(new LottoNumbers(inputView.readLottoNumbers()))));
         }
-        return new Lottos(manualLottos);
+        return manualLottos;
     }
 
     private static <T> T readWithRetry(Supplier<T> input) {
