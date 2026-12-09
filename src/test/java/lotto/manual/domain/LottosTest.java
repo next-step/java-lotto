@@ -8,21 +8,18 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class LottoTicketTest {
+public class LottosTest {
 
     @Test
-    @DisplayName("발급된 수동·자동 로또 목록을 수정할 수 없도록 보관한다.")
+    @DisplayName("발급된 로또 목록을 수정할 수 없도록 보관한다.")
     void 발급된_로또_보관() {
         Lotto lotto = new Lotto(new LottoNumbers(1, 2, 3, 4, 5, 6));
-        List<Lotto> manualLottos = new ArrayList<>(List.of(lotto));
-        List<Lotto> autoLottos = new ArrayList<>(List.of(lotto));
-        LottoTicket lottoTicket = new LottoTicket(new Lottos(manualLottos), new Lottos(autoLottos));
+        List<Lotto> source = new ArrayList<>(List.of(lotto));
+        Lottos lottos = new Lottos(source);
 
-        manualLottos.clear();
-        autoLottos.clear();
-        assertThat(lottoTicket.manualLottos()).containsExactly(lotto);
-        assertThat(lottoTicket.autoLottos()).containsExactly(lotto);
-        var iterator = lottoTicket.manualLottos().iterator();
+        source.clear();
+        assertThat(lottos).containsExactly(lotto);
+        var iterator = lottos.iterator();
         iterator.next();
         assertThatThrownBy(iterator::remove).isInstanceOf(UnsupportedOperationException.class);
     }
@@ -33,15 +30,13 @@ public class LottoTicketTest {
         LottoNumbers drawnNumbers = new LottoNumbers(1, 2, 3, 4, 5, 6);
         WinningNumbers winningNumbers = new WinningNumbers(drawnNumbers, LottoNumber.of(7));
         Lottos emptyLottos = new Lottos(List.of());
-        LottoTicket emptyTicket = new LottoTicket(emptyLottos, emptyLottos);
-
-        assertThat(emptyTicket.statistics(winningNumbers).returnRate()).isZero();
+        assertThat(emptyLottos.statistics(winningNumbers).returnRate()).isZero();
     }
 
     @Test
     @DisplayName("당첨 번호를 입력받아 당첨 통계를 계산한다.")
     void 등수별_당첨_장수_집계() {
-        List<Lotto> lottos = List.of(
+        Lottos lottos = new Lottos(List.of(
             new Lotto(new LottoNumbers(1, 2, 3, 4, 5, 6)),
             new Lotto(new LottoNumbers(1, 2, 7, 4, 5, 6)),
             new Lotto(new LottoNumbers(12, 2, 3, 18, 5, 6)),
@@ -52,14 +47,11 @@ public class LottoTicketTest {
             new Lotto(new LottoNumbers(13, 2, 3, 4, 5, 6)),
             new Lotto(new LottoNumbers(1, 21, 3, 4, 5, 42)),
             new Lotto(new LottoNumbers(10, 2, 20, 4, 30, 6))
-        );
-        Lottos manualLottos = new Lottos(lottos.subList(0, 3));
-        Lottos autoLottos = new Lottos(lottos.subList(3, lottos.size()));
-        LottoTicket lottoTicket = new LottoTicket(manualLottos, autoLottos);
+        ));
         LottoNumbers drawnNumbers = new LottoNumbers(1, 2, 3, 4, 5, 6);
         WinningNumbers winningNumbers = new WinningNumbers(drawnNumbers, LottoNumber.of(7));
 
-        LottoStatistics sut = lottoTicket.statistics(winningNumbers);
+        LottoStatistics sut = lottos.statistics(winningNumbers);
 
         assertThat(sut.count(LottoRank.FIFTH)).isEqualTo(2);
         assertThat(sut.count(LottoRank.FOURTH)).isEqualTo(2);

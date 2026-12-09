@@ -14,11 +14,11 @@ public final class LottoPurchase {
         this.machine = machine;
     }
 
-    public LottoTicket ticket(Lottos manualLottos) {
+    public Lottos buy(Lottos manualLottos) {
         int manualCount = manualLottos.count();
         budget.validateManualCount(manualCount);
 
         int autoCount = budget.affordableCount() - manualCount;
-        return new LottoTicket(manualLottos, machine.autoLottos(autoCount));
+        return manualLottos.concat(machine.autoLottos(autoCount));
     }
 }

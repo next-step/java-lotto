@@ -9,7 +9,6 @@ import lotto.manual.domain.LottoNumber;
 import lotto.manual.domain.LottoNumbers;
 import lotto.manual.domain.LottoPurchase;
 import lotto.manual.domain.LottoStatistics;
-import lotto.manual.domain.LottoTicket;
 import lotto.manual.domain.Lottos;
 import lotto.manual.domain.WinningNumbers;
 import lotto.manual.view.InputView;
@@ -28,15 +27,15 @@ public class LottoApplication {
         });
         Lottos manualLottos = readManualLottos(inputView, manualCount);
         LottoPurchase purchase = new LottoPurchase(budget);
-        LottoTicket lottoTicket = purchase.ticket(manualLottos);
-        ResultView.printLottoTicket(lottoTicket);
+        Lottos purchasedLottos = purchase.buy(manualLottos);
+        ResultView.printPurchasedLottos(purchasedLottos, manualCount);
 
         LottoNumbers drawnNumbers = readWithRetry(() -> new LottoNumbers(inputView.readWinningNumbers()));
         WinningNumbers winningNumbers = readWithRetry(() -> {
             LottoNumber bonusNumber = LottoNumber.of(inputView.readBonusNumber());
             return new WinningNumbers(drawnNumbers, bonusNumber);
         });
-        LottoStatistics statistics = lottoTicket.statistics(winningNumbers);
+        LottoStatistics statistics = purchasedLottos.statistics(winningNumbers);
         ResultView.printWinningStatistics(statistics);
     }
 

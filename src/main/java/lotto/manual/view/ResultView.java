@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 import java.util.List;
 import lotto.manual.domain.LottoRank;
 import lotto.manual.domain.LottoStatistics;
-import lotto.manual.domain.LottoTicket;
+import lotto.manual.domain.Lottos;
 
 public final class ResultView {
 
@@ -20,12 +20,12 @@ public final class ResultView {
         System.out.println(message + " 다시 입력해 주세요.");
     }
 
-    public static void printLottoTicket(LottoTicket lottoTicket) {
+    public static void printPurchasedLottos(Lottos lottos, int manualCount) {
+        int autoCount = lottos.count() - manualCount;
         System.out.println();
         System.out.printf("수동으로 %d장, 자동으로 %d개를 구매했습니다.%n",
-            lottoTicket.manualCount(), lottoTicket.autoCount());
-        lottoTicket.manualLottos().forEach(System.out::println);
-        lottoTicket.autoLottos().forEach(System.out::println);
+            manualCount, autoCount);
+        lottos.forEach(System.out::println);
     }
 
     public static void printWinningStatistics(LottoStatistics statistics) {

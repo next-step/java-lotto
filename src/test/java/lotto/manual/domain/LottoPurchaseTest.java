@@ -18,7 +18,7 @@ class LottoPurchaseTest {
     void 구입_금액으로_자동_로또_발급(int paymentAmount, int expectedCount) {
         LottoPurchase purchase = new LottoPurchase(new LottoBudget(paymentAmount));
 
-        assertThat(purchase.ticket(new Lottos(List.of())).autoCount()).isEqualTo(expectedCount);
+        assertThat(purchase.buy(new Lottos(List.of()))).hasSize(expectedCount);
     }
 
     @Test
@@ -31,10 +31,9 @@ class LottoPurchaseTest {
             new Lotto(new LottoNumbers(7, 11, 16, 35, 36, 44))
         );
 
-        LottoTicket ticket = purchase.ticket(new Lottos(manualLottos));
+        Lottos purchasedLottos = purchase.buy(new Lottos(manualLottos));
 
-        assertThat(ticket.manualLottos()).containsExactlyElementsOf(manualLottos);
-        assertThat(ticket.autoLottos()).hasSize(11);
+        assertThat(purchasedLottos).hasSize(14).startsWith(manualLottos.toArray(Lotto[]::new));
     }
 
     @Test
@@ -43,10 +42,9 @@ class LottoPurchaseTest {
         LottoPurchase purchase = new LottoPurchase(new LottoBudget(1_000));
         Lotto manualLotto = new Lotto(new LottoNumbers(1, 2, 3, 4, 5, 6));
 
-        LottoTicket ticket = purchase.ticket(new Lottos(List.of(manualLotto)));
+        Lottos purchasedLottos = purchase.buy(new Lottos(List.of(manualLotto)));
 
-        assertThat(ticket.manualLottos()).containsExactly(manualLotto);
-        assertThat(ticket.autoLottos()).isEmpty();
+        assertThat(purchasedLottos).containsExactly(manualLotto);
     }
 
     @Test
@@ -58,7 +56,7 @@ class LottoPurchaseTest {
             new Lotto(new LottoNumbers(7, 8, 9, 10, 11, 12))
         );
 
-        assertThatThrownBy(() -> purchase.ticket(new Lottos(manualLottos))).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> purchase.buy(new Lottos(manualLottos))).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -66,10 +64,10 @@ class LottoPurchaseTest {
     void 잔돈을_제외한_수익률() {
         List<LottoNumber> candidates = IntStream.of(1, 2, 3, 4, 5, 6).mapToObj(LottoNumber::of).toList();
         LottoMachine machine = new LottoMachine(candidates, 6);
-        LottoTicket ticket = new LottoPurchase(new LottoBudget(5_500), machine).ticket(new Lottos(List.of()));
+        Lottos purchasedLottos = new LottoPurchase(new LottoBudget(5_500), machine).buy(new Lottos(List.of()));
         LottoNumbers drawnNumbers = new LottoNumbers(1, 2, 3, 8, 9, 10);
         WinningNumbers winningNumbers = new WinningNumbers(drawnNumbers, LottoNumber.of(11));
 
-        assertThat(ticket.statistics(winningNumbers).returnRate()).isEqualTo(25_000.0 / 5_000);
+        assertThat(purchasedLottos.statistics(winningNumbers).returnRate()).isEqualTo(25_000.0 / 5_000);
     }
 }
