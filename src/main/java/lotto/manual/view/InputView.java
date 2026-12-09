@@ -5,7 +5,15 @@ import java.util.Scanner;
 
 public final class InputView {
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
+
+    public InputView() {
+        this(new Scanner(System.in));
+    }
+
+    private InputView(Scanner scanner) {
+        this.scanner = scanner;
+    }
 
     public int readPurchaseAmount() {
         System.out.println("구입금액을 입력해 주세요.");

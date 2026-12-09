@@ -7,7 +7,11 @@ public final class ManualLottosGenerator implements LottosGenerator {
     private final Lottos lottos;
 
     public ManualLottosGenerator(List<Lotto> lottos) {
-        this.lottos = new Lottos(lottos);
+        this(new Lottos(lottos));
+    }
+
+    private ManualLottosGenerator(Lottos lottos) {
+        this.lottos = lottos;
     }
 
     @Override
