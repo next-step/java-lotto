@@ -19,9 +19,6 @@ import lotto.manual.view.ResultView;
 
 public class LottoApplication {
 
-    private LottoApplication() {
-    }
-
     public static void main(String[] args) {
         InputView inputView = new InputView();
         int paymentAmount = readWithRetry(inputView::readPurchaseAmount);
